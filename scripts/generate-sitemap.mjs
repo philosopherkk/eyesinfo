@@ -84,7 +84,15 @@ const STATIC_SOURCES = {
     "src/lib/iol-optics-studio/optics.ts",
     "public/iol-optics-studio.html",
   ],
-  "/tools/map": ["src/components/eye-map.tsx", "src/data/anatomy-related.ts"],
+  "/tools/map": [
+    "src/components/eye-map.tsx",
+    "src/components/eye-map-stage.tsx",
+    "src/components/eye-viewer-frame.tsx",
+    "src/components/human-eyeball-sim.tsx",
+    "src/data/anatomy-related.ts",
+    "public/eyeball/index.html",
+    "public/eye-viewer.html",
+  ],
   "/tools/procedures": [
     "src/routes/tools.procedures.tsx",
     "src/components/procedure-frames.tsx",

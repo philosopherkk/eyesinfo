@@ -727,9 +727,9 @@ export const SEO_DESCRIPTIONS: Record<string, SeoDescription> = {
     ja: "色あせ・霧・ライトの眩しさの図示。視力や眼底の検査の代わりにはなりません。市民教育であり、登録眼科専門医の対面診療の代わりにはなりません。"
   },
   "/tools/map": {
-    zh: "眼睛結構示意地圖：幫助理解解剖部位名稱與相對位置，屬教育工具而非檢查或診斷（公眾教育，不能代替面診。）",
-    en: "Illustrated eye-structure map for learning anatomy names and relative positions. Education tool only—not an examination or diagnosis.",
-    ja: "眼の構造マップの図示。部位の名前と位置を学ぶ教育ツールであり、検査や診断ではありません。市民教育であり、登録眼科専門医の対面診療の代わりにはなりません。"
+    zh: "眼圖：點選結構打開相關專題。電腦畫面可看立體眼球（巨觀、組織與分子；不顯示度數，不是調節幅度），亦可改回原有眼圖。教育示意，不是檢查或診斷。不預約不轉介，不是處方或手術建議。",
+    en: "Eye map: select a structure to open related topics. On a computer you can open the 3D atlas (macro, tissue and molecular scales; no diopter readout; not the amplitude of accommodation) or switch back to the original map. Education illustration, not an examination or a diagnosis. No booking or referral, and not a prescription or surgical advice.",
+    ja: "眼の図：構造を選ぶと関連トピックが開きます。パソコンでは立体眼球（巨視・組織・分子。度数は出さず、調節力の幅ではない）を開け、従来の眼図にも戻せます。教育用の示意であり、検査でも診断でもありません。予約・紹介はせず、処方や手術の助言でもありません。"
   },
   "/tools/outdoor": {
     zh: "兒童戶外日光時間記錄示意，呼應近視公共衞生教育中的戶外活動討論；這不是個人治療或處方計劃，詳見專題正文。",

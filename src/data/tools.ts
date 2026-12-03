@@ -40,7 +40,15 @@ export const TOOLS: ToolDef[] = [
     href: "/iol-optics",
     home: true,
   },
-  { id: "map", title: "眼圖", blurb: "撳部位打開相關專題", canto: "撳眼圖就明", href: "/tools/map", home: true },
+  {
+    id: "map",
+    title: "眼圖",
+    blurb:
+      "點選結構打開相關專題。電腦畫面預設是立體眼球，可改回原有眼圖。立體模型適合在電腦使用。教育示意，不是檢查。",
+    canto: "撳眼圖就明",
+    href: "/tools/map",
+    home: true,
+  },
   {
     id: "tissue-sections",
     title: "組織切面",

@@ -35,7 +35,8 @@ function SavedPage() {
         const topic = TOPICS.find((x) => x.id === parsed.id);
         return topic ? ({ kind: "topic" as const, key, topic }) : null;
       }
-      const tool = TOOLS.find((x) => x.id === parsed.id);
+      const toolId = parsed.id === "human-eyeball" ? "map" : parsed.id;
+      const tool = TOOLS.find((x) => x.id === toolId);
       return tool ? ({ kind: "tool" as const, key, tool }) : null;
     })
     .filter((x): x is NonNullable<typeof x> => x != null);

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- engine: philosopherkk/human-eyeball-3d@a09b327 ; Three.js r170 vendored locally -->
+  <title>立體眼球</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/build/three.module.js",
+        "three/addons/": "./vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="phone-gate" hidden>
+    <div class="phone-gate-card">
+      <p id="phone-gate-notice"></p>
+      <p id="phone-gate-hedge"></p>
+    </div>
+  </div>
+  <!-- WebGL 3D Viewport -->
+  <div id="canvas-container"></div>
+  <div id="dive-overlay"></div>
+
+  <!-- Top Scale & Magnification Header -->
+  <header id="top-bar">
+    <div class="glass-panel brand-pill">
+      <span class="brand-dot"></span>
+      <div>
+        <div class="brand-title" data-i18n="brandTitle">立體眼球</div>
+        <div class="brand-sub" data-i18n="brandSub">巨觀、組織與分子尺度 · 教育示意</div>
+        <div class="lang-switch" data-i18n-aria="langAria" aria-label="語言">
+          <button type="button" data-set-lang="zh-Hant">繁</button>
+          <button type="button" data-set-lang="zh-Hans">简</button>
+          <button type="button" data-set-lang="en">EN</button>
+          <button type="button" data-set-lang="ja">日</button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="glass-panel scale-stepper" data-i18n-aria="scaleAria" aria-label="尺度">
+      <button class="scale-tab active" data-scale="macro">
+        <span data-i18n="tabMacro">01 • 巨觀眼球</span>
+        <span class="scale-mag">24 mm</span>
+      </button>
+      <button class="scale-tab" data-scale="tissue">
+        <span data-i18n="tabTissue">02 • 組織與細胞</span>
+        <span class="scale-mag">~50 µm</span>
+      </button>
+      <button class="scale-tab" data-scale="molecular">
+        <span data-i18n="tabMolecular">03 • 分子與納米</span>
+        <span class="scale-mag">~3 nm</span>
+      </button>
+    </nav>
+
+    <div class="glass-panel readout-pill">
+      <div>
+        <div style="font-size:10px; color:#94a3b8;" data-i18n="magLabel">放大</div>
+        <div id="mag-value-text" style="font-weight:700; color:#e2e8f0;">4× 巨觀</div>
+      </div>
+      <div class="scale-ruler">
+        <span id="scale-value-text" style="font-family:monospace; font-size:11px; color:#7dd3fc;">10.0 mm</span>
+        <div class="ruler-bar"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Left Anatomical Explorer & Physiological Controls -->
+  <aside id="left-dock" class="glass-panel">
+    <div class="dock-section" id="macro-controls-section">
+      <div class="edu-callout" aria-label="教育示意，不是檢查">
+        <strong data-i18n="eduBadge">教育示意，不是檢查</strong>
+        <span data-i18n="eduLine">不是檢查或診斷。不預約不轉介。不是處方或手術建議。</span>
+      </div>
+      <div class="section-heading">
+        <span data-i18n="dissection">剖視方式</span>
+        <span data-i18n="globeLabel">立體眼球</span>
+      </div>
+      <div class="mode-row">
+        <button class="seg-btn active" data-viewmode="cutaway" data-i18n="cutaway">剖面</button>
+        <button class="seg-btn" data-viewmode="whole" data-i18n="whole">完整眼球</button>
+        <button class="seg-btn" data-viewmode="exploded" data-i18n="exploded">分解</button>
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-label">
+          <span data-i18n="pupil">瞳孔對光</span>
+          <span id="val-pupil" style="font-family:monospace; color:#7dd3fc;">5.3 mm</span>
+        </div>
+        <input id="slider-pupil" type="range" min="0" max="1" step="0.01" value="0.45" />
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-label">
+          <span data-i18n="focusHeading">看遠至看近</span>
+          <span id="val-accom" style="color:#7dd3fc;">遠</span>
+        </div>
+        <input id="slider-accom" type="range" min="0" max="1" step="0.01" value="0.18" />
+        <p class="focus-note" data-i18n="focusNote">示意由看遠到看近，畫面不顯示度數。這不是調節幅度。</p>
+      </div>
+
+      <div class="slider-row" style="margin-top:9px; padding-top:8px; border-top:1px solid rgba(148,163,184,0.16);">
+        <div class="section-heading" style="margin-bottom:6px;">
+          <span data-i18n="pathologyHeading">病理示意</span>
+          <span id="val-pathology" style="color:#fbbf24; text-transform:none; letter-spacing:0;"></span>
+        </div>
+        <div class="pathology-grid">
+          <button class="seg-btn path-active" data-pathology="none">正常</button>
+          <button class="seg-btn" data-pathology="pvd">飛蚊</button>
+          <button class="seg-btn" data-pathology="cataract">白內障</button>
+          <button class="seg-btn" data-pathology="retinal_detachment">視網膜脫離</button>
+          <button class="seg-btn" data-pathology="epiretinal_membrane">黃斑前膜</button>
+          <button class="seg-btn" data-pathology="macular_hole">黃斑裂孔</button>
+        </div>
+        <div class="slider-row" style="margin-top:7px;">
+          <div class="slider-label">
+            <span data-i18n="stageHeading">階段</span>
+          </div>
+          <input id="slider-pathology" type="range" min="0" max="1" step="0.01" value="0" style="accent-color:#fbbf24;" />
+        </div>
+      </div>
+    </div>
+
+    <div class="dock-section" style="padding-bottom:6px; border-bottom:none;">
+      <div class="section-heading" style="margin-bottom:0;">
+        <span data-i18n="structuresLabel">眼內結構（11）</span>
+        <span data-i18n="cursorClick">游標／點按</span>
+      </div>
+    </div>
+    <div id="structure-list"></div>
+  </aside>
+
+  <!-- Right Multi-Scale Structure Inspector -->
+  <aside id="right-inspector" class="glass-panel">
+    <div id="inspector-scroll"></div>
+  </aside>
+
+  <!-- Floating 3D Cursor Raycast Tooltip -->
+  <div id="cursor-tooltip"></div>
+
+  <!-- Continuous Scroll-Dive Progress Toast -->
+  <div id="scroll-dive-indicator" class="glass-panel">
+    <span id="dive-indicator-label">放大進入組織層 ·</span>
+    <div class="dive-meter-track">
+      <div class="dive-meter-fill" id="dive-meter-fill"></div>
+    </div>
+  </div>
+
+  <!-- Bottom Camera & Export Toolbar -->
+  <footer id="bottom-bar" class="glass-panel">
+    <button class="ctrl-btn" id="btn-zoom-in" data-i18n-title="zoomInTitle" data-i18n="zoomIn" title="放大">＋ 放大</button>
+    <button class="ctrl-btn" id="btn-zoom-out" data-i18n-title="zoomOutTitle" data-i18n="zoomOut" title="縮小">－ 縮小</button>
+    <div class="divider-v"></div>
+    <button class="ctrl-btn" id="btn-peek-layer" data-i18n-title="nextTitle" data-i18n="nextStructure" title="下一個結構">下一個結構</button>
+    <button class="ctrl-btn" id="btn-autorotate" data-i18n="autoRotate">自動旋轉</button>
+    <button class="ctrl-btn" id="btn-reset-cam" data-i18n="resetView">重設視角</button>
+    <div class="divider-v"></div>
+    <button class="ctrl-btn" id="btn-export-json" data-i18n-title="exportTitle" data-i18n="exportJson" title="下載 three.json">匯出 three.json</button>
+  </footer>
+
+  <script src="./js/three-json-schema.js"></script>
+  <script src="./js/anatomy-data.js"></script>
+  <script src="./js/dict-hant-1.js"></script>
+  <script src="./js/dict-hant-2.js"></script>
+  <script src="./js/dict-hant-3.js"></script>
+  <script src="./js/dict-hant-4.js"></script>
+  <script src="./js/dict-hans.js"></script>
+  <script src="./js/dict-ja-1.js"></script>
+  <script src="./js/dict-ja-2.js"></script>
+  <script src="./js/dict-ja-3.js"></script>
+  <script src="./js/dict-ja-4.js"></script>
+  <script src="./js/i18n.js"></script>
+  <script>
+    (function () {
+      var MQ = "(max-width: 767px)";
+      var booted = false;
+      var copy = {
+        "zh-Hant": {
+          notice: "此立體工具適合在電腦使用。立體模型較複雜，手機畫面較小，亦可能未能順暢運作。請用電腦開啟。",
+          hedge: "教育示意，不是檢查。不是檢查或診斷。不預約不轉介。不是處方或手術建議。"
+        },
+        "zh-Hans": {
+          notice: "此立体工具适合在电脑使用。立体模型较复杂，手机画面较小，也可能无法顺畅运作。请用电脑打开。",
+          hedge: "教育示意，不是检查。不是检查或诊断。不预约不转介。不是处方或手术建议。"
+        },
+        en: {
+          notice: "This 3D tool is meant for a computer. The model is complex, a phone screen is small, and it may not run smoothly. Please open it on a computer.",
+          hedge: "Education illustration, not an examination. Not an examination or a diagnosis. No booking and no referral. Not a prescription or surgical advice."
+        },
+        ja: {
+          notice: "この立体ツールはパソコンでの利用に向いています。モデルが複雑で、スマートフォンの画面は小さく、快適に動作しない場合があります。パソコンで開いてください。",
+          hedge: "教育用の示意であり、検査ではない。検査でも診断でもない。予約も紹介もしない。処方でも手術の助言でもない。"
+        }
+      };
+      function pack() {
+        var code = new URLSearchParams(location.search).get("lang") || "zh-Hant";
+        return copy[code] || copy["zh-Hant"];
+      }
+      function showGate() {
+        var text = pack();
+        document.body.classList.add("is-phone-gate");
+        var gate = document.getElementById("phone-gate");
+        gate.hidden = false;
+        document.getElementById("phone-gate-notice").textContent = text.notice;
+        document.getElementById("phone-gate-hedge").textContent = text.hedge;
+      }
+      function hideGate() {
+        document.body.classList.remove("is-phone-gate");
+        document.getElementById("phone-gate").hidden = true;
+      }
+      function loadScript(src) {
+        return new Promise(function (resolve, reject) {
+          var s = document.createElement("script");
+          s.src = src;
+          s.onload = function () { resolve(); };
+          s.onerror = function () { reject(new Error(src)); };
+          document.body.appendChild(s);
+        });
+      }
+      function boot() {
+        if (booted) return;
+        booted = true;
+        hideGate();
+        loadScript("./js/macro-eyeball.js")
+          .then(function () { return loadScript("./js/micro-scenes.js"); })
+          .then(function () { return loadScript("./js/app.js"); })
+          .then(function () {
+            var s = document.createElement("script");
+            s.type = "module";
+            s.src = "./js/boot.js";
+            document.body.appendChild(s);
+          });
+      }
+      function apply() {
+        if (window.matchMedia(MQ).matches) {
+          if (booted) {
+            window.location.reload();
+            return;
+          }
+          showGate();
+          return;
+        }
+        boot();
+      }
+      var siteExpanded = false;
+      window.addEventListener("message", function (event) {
+        if (event.origin !== window.location.origin) return;
+        if (!event.data || event.data.type !== "eyesinfo-eyeball-expanded") return;
+        siteExpanded = !!event.data.on;
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key !== "Escape" || !siteExpanded || window.parent === window) return;
+        event.preventDefault();
+        event.stopPropagation();
+        window.parent.postMessage({ type: "eyesinfo-eyeball-exit" }, window.location.origin);
+      }, true);
+      apply();
+      window.matchMedia(MQ).addEventListener("change", apply);
+    })();
+  </script>
+</body>
+</html>

@@ -259,6 +259,22 @@ html[data-theme="dark"] .urgent-on-danger {
   }
 }
 
+/* 眼圖: desktop switch between the atlas and the original viewer. */
+.eye-map-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.65rem;
+}
+.eye-fs-button.is-on {
+  border-color: var(--color-navy);
+  background: var(--color-navy);
+  color: var(--color-paper);
+}
+.eye-map-pending {
+  min-height: 24rem;
+}
+
 /* 眼圖 teaching chrome: viewer + related topics fullscreen together. */
 .eye-teaching-toolbar {
   display: none;

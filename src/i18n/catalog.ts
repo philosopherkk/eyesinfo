@@ -15,7 +15,12 @@ export const TOOL_TEXT: L<Record<ToolId, { title: string; blurb: string; canto: 
       blurb: "近軸光線、眼軸與散光矯正示意（不是臨床度數計算器）",
       canto: "3D 睇光線點聚焦",
     },
-    map: { title: "眼圖", blurb: "教育工具 · 自我察覺解剖部位", canto: "撳眼圖就明" },
+    map: {
+      title: "眼圖",
+      blurb:
+        "點選結構打開相關專題。電腦畫面預設是立體眼球，可改回原有眼圖。立體模型適合在電腦使用。教育示意，不是檢查。",
+      canto: "撳眼圖就明",
+    },
     procedures: {
       title: "手術教學示意",
       blurb: "白內障、視網膜脫離、注射、霰粒腫與五項雷射示意（不是檢查）",
@@ -65,7 +70,12 @@ export const TOOL_TEXT: L<Record<ToolId, { title: string; blurb: string; canto: 
       blurb: "近轴光线、眼轴与散光矫正示意（不是临床度数计算器）",
       canto: "3D 看光线如何聚焦",
     },
-    map: { title: "眼图", blurb: "教育工具 · 自我察觉解剖部位", canto: "点眼图就明白" },
+    map: {
+      title: "眼图",
+      blurb:
+        "点选结构打开相关专题。电脑画面默认是立体眼球，可改回原有眼图。立体模型适合在电脑使用。教育示意，不是检查。",
+      canto: "点眼图就明白",
+    },
     procedures: {
       title: "手术教学示意",
       blurb: "白内障、视网膜脱离、注射、霰粒肿与五项雷射示意（不是检查）",
@@ -115,7 +125,12 @@ export const TOOL_TEXT: L<Record<ToolId, { title: string; blurb: string; canto: 
       blurb: "Paraxial rays, axial length and toric correction (not a clinical power calculator)",
       canto: "See how rays focus in 3D",
     },
-    map: { title: "Eye map", blurb: "Education tool · self-awareness of eye parts", canto: "Tap the diagram" },
+    map: {
+      title: "Eye map",
+      blurb:
+        "Select a structure to open related topics. On a computer the page opens the 3D atlas, and you can switch back to the original map. The 3D model is meant for a computer. Education illustration, not an examination.",
+      canto: "Tap the diagram",
+    },
     procedures: {
       title: "Procedure teaching illustration",
       blurb: "Cataract, retinal detachment, injection, chalazion, and five laser illustrations (not a test)",
@@ -165,7 +180,12 @@ export const TOOL_TEXT: L<Record<ToolId, { title: string; blurb: string; canto: 
       blurb: "近軸光線・眼軸・乱視矯正の図示（臨床用の度数計算機ではない）",
       canto: "3Dで光線の焦点を見る",
     },
-    map: { title: "眼の図", blurb: "教育ツール · 部位の自己理解", canto: "図をタップ" },
+    map: {
+      title: "眼の図",
+      blurb:
+        "構造を選ぶと関連トピックが開きます。パソコンでは立体眼球が最初に開き、従来の眼図に戻せます。立体モデルはパソコンでの利用に向いています。教育用の示意であり、検査ではない。",
+      canto: "図をタップ",
+    },
     procedures: {
       title: "手術の示意図",
       blurb: "白内障・網膜剥離・注射・霰粒腫と五つのレーザー示意（検査ではない）",
