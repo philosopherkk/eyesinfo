@@ -1082,7 +1082,7 @@ window.EYEBALL_ANATOMY = {
       defaultSeverity: 0.76,
       focusTarget: [-0.08, -0.10, -0.25],
       cameraPos: [1.95, 0.55, 1.85],
-      stages: ["Healthy Gel", "Syneresis & Floaters", "Early Detachment", "Complete PVD + Weiss Ring"],
+      stages: ["Healthy Gel", "Syneresis & Floaters", "Early PVD", "Complete PVD + Weiss Ring"],
       symptoms: "Moving dark spots, cobwebs, or a ring-shaped floater (Weiss ring); brief peripheral light flashes (photopsia) while the gel separates.",
       urgentLink: true,
       macroMechanism: "Liquefied vitreous pockets collapse into drifting collagen clumps that cast shadows on the retina while the posterior hyaloid cortex peels away from the retina and optic disc.",

@@ -88,7 +88,7 @@ window.EYEBALL_DICT_JA.push({
   "Floaters / PVD": "飛蚊／後部硝子体剥離",
   "Healthy Gel": "ゲルは保たれている",
   "Syneresis & Floaters": "液化と飛蚊",
-  "Early Detachment": "早期の剥離",
+  "Early PVD": "早期の後部硝子体剥離",
   "Complete PVD + Weiss Ring": "完全な後部硝子体剥離とワイス環",
   "Moving dark spots, cobwebs, or a ring-shaped floater (Weiss ring); brief peripheral light flashes (photopsia) while the gel separates.": "動く黒い点、くも状、または輪状の飛蚊（ワイス環）。ゲルが離れるとき周辺に短い光視症が出ることがあります。",
   "Liquefied vitreous pockets collapse into drifting collagen clumps that cast shadows on the retina while the posterior hyaloid cortex peels away from the retina and optic disc.": "液化した硝子体が漂うコラーゲン塊になり、網膜に影を落とします。後方の硝子体皮質は網膜と視神経乳頭から剥がれます。",

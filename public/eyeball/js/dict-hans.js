@@ -470,7 +470,7 @@ window.EYEBALL_DICT_HANS.push({
   "Floaters / PVD": "飞蚊／玻璃体后脱离",
   "Healthy Gel": "凝胶仍完整",
   "Syneresis & Floaters": "液化与飞蚊",
-  "Early Detachment": "早期脱离",
+  "Early PVD": "早期玻璃体后脱离",
   "Complete PVD + Weiss Ring": "完全玻璃体后脱离与 Weiss 环",
   "Moving dark spots, cobwebs, or a ring-shaped floater (Weiss ring); brief peripheral light flashes (photopsia) while the gel separates.": "会移动的黑点、蛛网，或环形飞蚊（Weiss 环）；凝胶分离时周边可有短暂闪光（光视症）。",
   "Liquefied vitreous pockets collapse into drifting collagen clumps that cast shadows on the retina while the posterior hyaloid cortex peels away from the retina and optic disc.": "液化的玻璃体塌成会漂的胶原团，在视网膜上投下影子；后方玻璃体皮质同时从视网膜和视盘剥开。",
