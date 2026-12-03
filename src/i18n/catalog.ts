@@ -18,7 +18,7 @@ export const TOOL_TEXT: L<Record<ToolId, { title: string; blurb: string; canto: 
     map: {
       title: "眼圖",
       blurb:
-        "點選結構打開相關專題。電腦畫面預設是立體眼球，可改回原有眼圖。立體模型適合在電腦使用。教育示意，不是檢查。",
+        "點選結構打開相關專題。電腦寬度的畫面只顯示立體眼球，手機寬度的畫面只顯示原有眼圖。教育示意，不是檢查。",
       canto: "撳眼圖就明",
     },
     procedures: {
@@ -73,7 +73,7 @@ export const TOOL_TEXT: L<Record<ToolId, { title: string; blurb: string; canto: 
     map: {
       title: "眼图",
       blurb:
-        "点选结构打开相关专题。电脑画面默认是立体眼球，可改回原有眼图。立体模型适合在电脑使用。教育示意，不是检查。",
+        "点选结构打开相关专题。电脑宽度的画面只显示立体眼球，手机宽度的画面只显示原有眼图。教育示意，不是检查。",
       canto: "点眼图就明白",
     },
     procedures: {
@@ -128,7 +128,7 @@ export const TOOL_TEXT: L<Record<ToolId, { title: string; blurb: string; canto: 
     map: {
       title: "Eye map",
       blurb:
-        "Select a structure to open related topics. On a computer the page opens the 3D atlas, and you can switch back to the original map. The 3D model is meant for a computer. Education illustration, not an examination.",
+        "Select a structure to open related topics. A computer-width screen shows only the 3D atlas. A phone-width screen shows only the original map. Education illustration, not an examination.",
       canto: "Tap the diagram",
     },
     procedures: {
@@ -183,7 +183,7 @@ export const TOOL_TEXT: L<Record<ToolId, { title: string; blurb: string; canto: 
     map: {
       title: "眼の図",
       blurb:
-        "構造を選ぶと関連トピックが開きます。パソコンでは立体眼球が最初に開き、従来の眼図に戻せます。立体モデルはパソコンでの利用に向いています。教育用の示意であり、検査ではない。",
+        "構造を選ぶと関連トピックが開きます。パソコン幅の画面では立体眼球のみ、スマートフォン幅の画面では従来の眼図のみを表示します。教育用の示意であり、検査ではない。",
       canto: "図をタップ",
     },
     procedures: {
