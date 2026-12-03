@@ -26,6 +26,11 @@
       "source": "/t/ok-hygiene",
       "destination": "/t/t-cl#ok-hygiene",
       "permanent": true
+    },
+    {
+      "source": "/tools/human-eyeball",
+      "destination": "/tools/map",
+      "permanent": true
     }
   ],
   "headers": [

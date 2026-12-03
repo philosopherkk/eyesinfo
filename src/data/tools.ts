@@ -18,8 +18,7 @@ export type ToolId =
   | "shallow-ac"
   | "tear-film"
   | "spectacle-image"
-  | "tissue-sections"
-  | "human-eyeball";
+  | "tissue-sections";
 
 export type ToolDef = {
   id: ToolId;
@@ -41,20 +40,21 @@ export const TOOLS: ToolDef[] = [
     href: "/iol-optics",
     home: true,
   },
-  { id: "map", title: "眼圖", blurb: "撳部位打開相關專題", canto: "撳眼圖就明", href: "/tools/map", home: true },
+  {
+    id: "map",
+    title: "眼圖",
+    blurb:
+      "點選結構打開相關專題。電腦畫面預設是立體眼球，可改回原有眼圖。立體模型適合在電腦使用。教育示意，不是檢查。",
+    canto: "撳眼圖就明",
+    href: "/tools/map",
+    home: true,
+  },
   {
     id: "tissue-sections",
     title: "組織切面",
     blurb: "角膜、晶狀體、黃斑、視神經頭的活體切面，可改看水腫、瘢痕、白內障、黃斑前膜、全層裂孔、濕性與乾性老年黃斑退化、青光眼凹陷。教育示意，不是檢查。",
     canto: "細胞畫大了先讀到",
     href: "/tools/tissue-sections",
-  },
-  {
-    id: "human-eyeball",
-    title: "立體眼球",
-    blurb: "巨觀、組織與分子尺度的立體眼球。瞳孔、看遠至看近，以及飛蚊、白內障、視網膜脫離、黃斑前膜、黃斑裂孔的階段名稱。教育示意，不是檢查。此立體工具適合在電腦使用。",
-    canto: "立體示意，不是檢查",
-    href: "/tools/human-eyeball",
   },
   {
     id: "procedures",

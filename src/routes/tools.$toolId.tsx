@@ -6,7 +6,7 @@ import { EduToolCaveat } from "@/components/edu-tool-caveat";
 import { EditorialFooter } from "@/components/editorial-footer";
 import { SaveButton } from "@/components/save-button";
 import { ShareButton } from "@/components/share-button";
-import { EyeViewerFrame } from "@/components/eye-viewer-frame";
+import { EyeMapStage } from "@/components/eye-map-stage";
 import { FloaterDemo, HaloDemo, HazeDemo } from "@/components/tool-demos";
 import { GlaucomaFieldSim } from "@/components/glaucoma-field-sim";
 import { DropTrainer, OutdoorCard, WarmTimer } from "@/components/care-tools";
@@ -75,9 +75,9 @@ function ToolPage() {
         </div>
       </div>
       <div className="px-4 pt-3">
-        {showEduCaveat ? <EduToolCaveat /> : null}
+        {showEduCaveat && tool.id !== "map" ? <EduToolCaveat /> : null}
         <Panel id={tool.id} />
-        <SimDisclaimer />
+        {tool.id !== "map" ? <SimDisclaimer /> : null}
         <EditorialFooter />
       </div>
     </div>
@@ -87,7 +87,7 @@ function ToolPage() {
 function Panel({ id }: { id: ToolId }) {
   switch (id) {
     case "map":
-      return <EyeViewerFrame />;
+      return <EyeMapStage />;
     case "tunnel":
       return <GlaucomaFieldSim />;
     case "haze":
@@ -117,8 +117,7 @@ function Panel({ id }: { id: ToolId }) {
     case "tear-film":
     case "spectacle-image":
     case "tissue-sections":
-    case "human-eyeball":
-      // Dedicated file routes (`tools.pal-stairs`, `tools.shallow-ac`, `tools.tear-film`, `tools.spectacle-image`, `tools.tissue-sections`, `tools.human-eyeball`, …) own these.
+      // Dedicated file routes (`tools.pal-stairs`, `tools.shallow-ac`, `tools.tear-film`, `tools.spectacle-image`, `tools.tissue-sections`, …) own these.
       return null;
     default: {
       const _exhaustive: never = id;
