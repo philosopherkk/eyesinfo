@@ -16,6 +16,12 @@
   </script>
 </head>
 <body>
+  <div id="phone-gate" hidden>
+    <div class="phone-gate-card">
+      <p id="phone-gate-notice"></p>
+      <p id="phone-gate-hedge"></p>
+    </div>
+  </div>
   <!-- WebGL 3D Viewport -->
   <div id="canvas-container"></div>
   <div id="dive-overlay"></div>
@@ -54,7 +60,7 @@
     <div class="glass-panel readout-pill">
       <div>
         <div style="font-size:10px; color:#94a3b8;" data-i18n="magLabel">放大</div>
-        <div id="mag-value-text" style="font-weight:700; color:#e2e8f0;">4× Macro</div>
+        <div id="mag-value-text" style="font-weight:700; color:#e2e8f0;">4× 巨觀</div>
       </div>
       <div class="scale-ruler">
         <span id="scale-value-text" style="font-family:monospace; font-size:11px; color:#7dd3fc;">10.0 mm</span>
@@ -138,7 +144,7 @@
 
   <!-- Continuous Scroll-Dive Progress Toast -->
   <div id="scroll-dive-indicator" class="glass-panel">
-    <span id="dive-indicator-label">Zooming into Tissue Level...</span>
+    <span id="dive-indicator-label">放大進入組織層 ·</span>
     <div class="dive-meter-track">
       <div class="dive-meter-fill" id="dive-meter-fill"></div>
     </div>
@@ -168,16 +174,93 @@
   <script src="./js/dict-ja-3.js"></script>
   <script src="./js/dict-ja-4.js"></script>
   <script src="./js/i18n.js"></script>
-  <script src="./js/macro-eyeball.js"></script>
-  <script src="./js/micro-scenes.js"></script>
-  <script src="./js/app.js"></script>
-
-  <!-- Three.js ES Module Bootstrap -->
-  <script type="module">
-    import * as THREE from "three";
-    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-
-    window.EyeballApp.init({ THREE, OrbitControls });
+  <script>
+    (function () {
+      var MQ = "(max-width: 767px)";
+      var booted = false;
+      var copy = {
+        "zh-Hant": {
+          notice: "此立體工具適合在電腦使用。立體模型較複雜，手機畫面較小，亦可能未能順暢運作。請用電腦開啟。",
+          hedge: "教育示意，不是檢查。不是檢查或診斷。不預約不轉介。不是處方或手術建議。"
+        },
+        "zh-Hans": {
+          notice: "此立体工具适合在电脑使用。立体模型较复杂，手机画面较小，也可能无法顺畅运作。请用电脑打开。",
+          hedge: "教育示意，不是检查。不是检查或诊断。不预约不转介。不是处方或手术建议。"
+        },
+        en: {
+          notice: "This 3D tool is meant for a computer. The model is complex, a phone screen is small, and it may not run smoothly. Please open it on a computer.",
+          hedge: "Education illustration, not an examination. Not an examination or a diagnosis. No booking and no referral. Not a prescription or surgical advice."
+        },
+        ja: {
+          notice: "この立体ツールはパソコンでの利用に向いています。モデルが複雑で、スマートフォンの画面は小さく、快適に動作しない場合があります。パソコンで開いてください。",
+          hedge: "教育用の示意であり、検査ではない。検査でも診断でもない。予約も紹介もしない。処方でも手術の助言でもない。"
+        }
+      };
+      function pack() {
+        var code = new URLSearchParams(location.search).get("lang") || "zh-Hant";
+        return copy[code] || copy["zh-Hant"];
+      }
+      function showGate() {
+        var text = pack();
+        document.body.classList.add("is-phone-gate");
+        var gate = document.getElementById("phone-gate");
+        gate.hidden = false;
+        document.getElementById("phone-gate-notice").textContent = text.notice;
+        document.getElementById("phone-gate-hedge").textContent = text.hedge;
+      }
+      function hideGate() {
+        document.body.classList.remove("is-phone-gate");
+        document.getElementById("phone-gate").hidden = true;
+      }
+      function loadScript(src) {
+        return new Promise(function (resolve, reject) {
+          var s = document.createElement("script");
+          s.src = src;
+          s.onload = function () { resolve(); };
+          s.onerror = function () { reject(new Error(src)); };
+          document.body.appendChild(s);
+        });
+      }
+      function boot() {
+        if (booted) return;
+        booted = true;
+        hideGate();
+        loadScript("./js/macro-eyeball.js")
+          .then(function () { return loadScript("./js/micro-scenes.js"); })
+          .then(function () { return loadScript("./js/app.js"); })
+          .then(function () {
+            var s = document.createElement("script");
+            s.type = "module";
+            s.src = "./js/boot.js";
+            document.body.appendChild(s);
+          });
+      }
+      function apply() {
+        if (window.matchMedia(MQ).matches) {
+          if (booted) {
+            window.location.reload();
+            return;
+          }
+          showGate();
+          return;
+        }
+        boot();
+      }
+      var siteExpanded = false;
+      window.addEventListener("message", function (event) {
+        if (event.origin !== window.location.origin) return;
+        if (!event.data || event.data.type !== "eyesinfo-eyeball-expanded") return;
+        siteExpanded = !!event.data.on;
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key !== "Escape" || !siteExpanded || window.parent === window) return;
+        event.preventDefault();
+        event.stopPropagation();
+        window.parent.postMessage({ type: "eyesinfo-eyeball-exit" }, window.location.origin);
+      }, true);
+      apply();
+      window.matchMedia(MQ).addEventListener("change", apply);
+    })();
   </script>
 </body>
 </html>

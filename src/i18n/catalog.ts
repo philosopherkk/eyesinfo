@@ -58,7 +58,7 @@ export const TOOL_TEXT: L<Record<ToolId, { title: string; blurb: string; canto: 
     },
     "human-eyeball": {
       title: "立體眼球",
-      blurb: "巨觀、組織與分子尺度的立體眼球。瞳孔、看遠至看近，以及飛蚊、白內障、視網膜脫離、黃斑前膜、黃斑裂孔的階段名稱。教育示意，不是檢查。",
+      blurb: "巨觀、組織與分子尺度的立體眼球。瞳孔、看遠至看近，以及飛蚊、白內障、視網膜脫離、黃斑前膜、黃斑裂孔的階段名稱。教育示意，不是檢查。此立體工具適合在電腦使用。",
       canto: "立體示意，不是檢查",
     },
   },
@@ -113,7 +113,7 @@ export const TOOL_TEXT: L<Record<ToolId, { title: string; blurb: string; canto: 
     },
     "human-eyeball": {
       title: "立体眼球",
-      blurb: "宏观、组织与分子尺度的立体眼球。瞳孔、看远至看近，以及飞蚊、白内障、视网膜脱离、黄斑前膜、黄斑裂孔的阶段名称。教育示意，不是检查。",
+      blurb: "宏观、组织与分子尺度的立体眼球。瞳孔、看远至看近，以及飞蚊、白内障、视网膜脱离、黄斑前膜、黄斑裂孔的阶段名称。教育示意，不是检查。此立体工具适合在电脑使用。",
       canto: "立体示意，不是检查",
     },
   },
@@ -168,7 +168,7 @@ export const TOOL_TEXT: L<Record<ToolId, { title: string; blurb: string; canto: 
     },
     "human-eyeball": {
       title: "3D eyeball",
-      blurb: "A macro, tissue and molecular eyeball. Pupil, far to near, and stage names for floaters, cataract, retinal detachment, epiretinal membrane and macular hole. Education illustration, not an examination.",
+      blurb: "A macro, tissue and molecular eyeball. Pupil, far to near, and stage names for floaters, cataract, retinal detachment, epiretinal membrane and macular hole. Education illustration, not an examination. This 3D tool is meant for a computer.",
       canto: "A 3D illustration, not an examination",
     },
   },
@@ -223,7 +223,7 @@ export const TOOL_TEXT: L<Record<ToolId, { title: string; blurb: string; canto: 
     },
     "human-eyeball": {
       title: "立体眼球",
-      blurb: "巨視・組織・分子の立体眼球。瞳孔、遠くから近く、飛蚊・白内障・網膜剥離・網膜前膜・黄斑円孔の段階名。教育用の示意であり、検査ではない。",
+      blurb: "巨視・組織・分子の立体眼球。瞳孔、遠くから近く、飛蚊・白内障・網膜剥離・網膜前膜・黄斑円孔の段階名。教育用の示意であり、検査ではない。この立体ツールはパソコンでの利用に向いています。",
       canto: "立体の示意であり、検査ではない",
     },
   },

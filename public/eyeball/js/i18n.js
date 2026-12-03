@@ -76,7 +76,7 @@
       autoRotate: "自動旋轉",
       resetView: "重設視角",
       exportJson: "匯出 three.json",
-      exportTitle: "下載 Three.js ObjectLoader JSON"
+      exportTitle: "下載 three.json 檔"
     },
     "zh-Hans": {
       docTitle: "立体眼球",
@@ -148,7 +148,7 @@
       autoRotate: "自动旋转",
       resetView: "重设视角",
       exportJson: "导出 three.json",
-      exportTitle: "下载 Three.js ObjectLoader JSON"
+      exportTitle: "下载 three.json 文件"
     },
     en: {
       docTitle: "3D eyeball",
@@ -161,7 +161,7 @@
       tabTissue: "02 • Tissue / cellular",
       tabMolecular: "03 • Molecular / nanoscale",
       dissection: "Dissection",
-      globeLabel: "3D globe",
+      globeLabel: "3D eyeball",
       cutaway: "Cutaway",
       whole: "Whole eye",
       exploded: "Exploded",
@@ -220,7 +220,7 @@
       autoRotate: "Auto-rotate",
       resetView: "Reset view",
       exportJson: "Export three.json",
-      exportTitle: "Download Three.js ObjectLoader JSON"
+      exportTitle: "Download the three.json file"
     },
     ja: {
       docTitle: "立体眼球",
@@ -232,7 +232,7 @@
       tabMacro: "01 • 巨視の眼球",
       tabTissue: "02 • 組織と細胞",
       tabMolecular: "03 • 分子とナノ",
-      dissection: "剖視",
+      dissection: "表示",
       globeLabel: "立体の眼球",
       cutaway: "断面",
       whole: "眼球全体",
@@ -256,22 +256,22 @@
       resetHealthy: "正常な眼に戻す",
       macroBadge: "巨視の構造",
       zoomTissue: "組織へ拡大 →",
-      histology: "組織",
+      histology: "組織像",
       zoomMolecular: "分子へ拡大 →",
       nanoscale: "ナノ尺度",
       clinicalHeading: "生理の説明：",
-      microLevels: "入れる微視の層",
+      microLevels: "見られる細い層",
       scaleExplore: "尺度",
       diveDeeper: "さらに入る → 03 分子",
       stepOut: "↑ 02 組織へ戻る",
       ascend: "← 巨視の眼球へ（Esc）",
       scaleRef: "尺度の目安：",
-      subComponents: "動かせる3Dの部品",
-      cursorHover: "ホバー",
+      subComponents: "動かせる立体の部分",
+      cursorHover: "カーソルを合わせる",
       hidden: "非表示",
       show: "表示",
       view: "見る",
-      toggleVis: "この層の表示を切替",
+      toggleVis: "この層の表示を切り替える",
       magMacro: "巨視",
       magOptical: "光学",
       magCryo: "クライオ電顕の尺度",
@@ -288,11 +288,11 @@
       zoomInTitle: "拡大、またはより細かい尺度へ",
       zoomOutTitle: "縮小、または大きい尺度へ",
       nextStructure: "次の構造",
-      nextTitle: "構造を切替。重なるときは Tab",
+      nextTitle: "構造を切り替えます。重なるときは Tab",
       autoRotate: "自動回転",
       resetView: "視点を戻す",
       exportJson: "three.json を書き出す",
-      exportTitle: "Three.js ObjectLoader JSON をダウンロード"
+      exportTitle: "three.json をダウンロード"
     }
   };
 

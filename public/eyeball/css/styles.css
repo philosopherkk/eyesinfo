@@ -821,6 +821,53 @@ body.is-embed .lang-switch {
   display: none;
 }
 
+#phone-gate[hidden] {
+  display: none !important;
+}
+
+body.is-phone-gate #canvas-container,
+body.is-phone-gate #dive-overlay,
+body.is-phone-gate #top-bar,
+body.is-phone-gate #left-dock,
+body.is-phone-gate #right-inspector,
+body.is-phone-gate #bottom-bar,
+body.is-phone-gate #cursor-tooltip,
+body.is-phone-gate #scroll-dive-indicator {
+  display: none !important;
+}
+
+body.is-phone-gate #phone-gate {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: #0b1220;
+}
+
+.phone-gate-card {
+  max-width: 28rem;
+  padding: 1rem 1.05rem;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.92);
+  color: #e2e8f0;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.phone-gate-card p {
+  margin: 0;
+}
+
+#phone-gate-hedge {
+  margin-top: 0.75rem;
+  color: #fde68a;
+  font-size: 13px;
+}
+
 #val-pathology,
 #val-accom {
   font-family: inherit;
