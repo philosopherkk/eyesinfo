@@ -36,6 +36,7 @@ import { Route as JaSplatRouteImport } from './routes/ja.$'
 import { Route as TTopicIdRouteImport } from './routes/t.$topicId'
 import { Route as ToolsIndexRouteImport } from './routes/tools.index'
 import { Route as ToolsToolIdRouteImport } from './routes/tools.$toolId'
+import { Route as ToolsHumanEyeballRouteImport } from './routes/tools.human-eyeball'
 import { Route as ToolsPalStairsRouteImport } from './routes/tools.pal-stairs'
 import { Route as ToolsProceduresRouteImport } from './routes/tools.procedures'
 import { Route as ToolsShallowAcRouteImport } from './routes/tools.shallow-ac'
@@ -182,6 +183,11 @@ const ToolsToolIdRoute = ToolsToolIdRouteImport.update({
   path: '/$toolId',
   getParentRoute: () => ToolsRoute,
 } as any)
+const ToolsHumanEyeballRoute = ToolsHumanEyeballRouteImport.update({
+  id: '/human-eyeball',
+  path: '/human-eyeball',
+  getParentRoute: () => ToolsRoute,
+} as any)
 const ToolsPalStairsRoute = ToolsPalStairsRouteImport.update({
   id: '/pal-stairs',
   path: '/pal-stairs',
@@ -258,6 +264,7 @@ export interface FileRoutesByFullPath {
   '/ja/$': typeof JaSplatRoute
   '/t/$topicId': typeof TTopicIdRoute
   '/tools/$toolId': typeof ToolsToolIdRoute
+  '/tools/human-eyeball': typeof ToolsHumanEyeballRoute
   '/tools/pal-stairs': typeof ToolsPalStairsRoute
   '/tools/procedures': typeof ToolsProceduresRoute
   '/tools/shallow-ac': typeof ToolsShallowAcRoute
@@ -292,6 +299,7 @@ export interface FileRoutesByTo {
   '/ja/$': typeof JaSplatRoute
   '/t/$topicId': typeof TTopicIdRoute
   '/tools/$toolId': typeof ToolsToolIdRoute
+  '/tools/human-eyeball': typeof ToolsHumanEyeballRoute
   '/tools/pal-stairs': typeof ToolsPalStairsRoute
   '/tools/procedures': typeof ToolsProceduresRoute
   '/tools/shallow-ac': typeof ToolsShallowAcRoute
@@ -332,6 +340,7 @@ export interface FileRoutesById {
   '/ja/$': typeof JaSplatRoute
   '/t/$topicId': typeof TTopicIdRoute
   '/tools/$toolId': typeof ToolsToolIdRoute
+  '/tools/human-eyeball': typeof ToolsHumanEyeballRoute
   '/tools/pal-stairs': typeof ToolsPalStairsRoute
   '/tools/procedures': typeof ToolsProceduresRoute
   '/tools/shallow-ac': typeof ToolsShallowAcRoute
@@ -373,6 +382,7 @@ export interface FileRouteTypes {
     | '/ja/$'
     | '/t/$topicId'
     | '/tools/$toolId'
+    | '/tools/human-eyeball'
     | '/tools/pal-stairs'
     | '/tools/procedures'
     | '/tools/shallow-ac'
@@ -407,6 +417,7 @@ export interface FileRouteTypes {
     | '/ja/$'
     | '/t/$topicId'
     | '/tools/$toolId'
+    | '/tools/human-eyeball'
     | '/tools/pal-stairs'
     | '/tools/procedures'
     | '/tools/shallow-ac'
@@ -446,6 +457,7 @@ export interface FileRouteTypes {
     | '/ja/$'
     | '/t/$topicId'
     | '/tools/$toolId'
+    | '/tools/human-eyeball'
     | '/tools/pal-stairs'
     | '/tools/procedures'
     | '/tools/shallow-ac'
@@ -676,6 +688,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToolsToolIdRouteImport
       parentRoute: typeof ToolsRoute
     }
+    '/tools/human-eyeball': {
+      id: '/tools/human-eyeball'
+      path: '/human-eyeball'
+      fullPath: '/tools/human-eyeball'
+      preLoaderRoute: typeof ToolsHumanEyeballRouteImport
+      parentRoute: typeof ToolsRoute
+    }
     '/tools/pal-stairs': {
       id: '/tools/pal-stairs'
       path: '/pal-stairs'
@@ -775,6 +794,7 @@ const JaRouteWithChildren = JaRoute._addFileChildren(JaRouteChildren)
 
 interface ToolsRouteChildren {
   ToolsToolIdRoute: typeof ToolsToolIdRoute
+  ToolsHumanEyeballRoute: typeof ToolsHumanEyeballRoute
   ToolsPalStairsRoute: typeof ToolsPalStairsRoute
   ToolsProceduresRoute: typeof ToolsProceduresRoute
   ToolsShallowAcRoute: typeof ToolsShallowAcRoute
@@ -786,6 +806,7 @@ interface ToolsRouteChildren {
 
 const ToolsRouteChildren: ToolsRouteChildren = {
   ToolsToolIdRoute: ToolsToolIdRoute,
+  ToolsHumanEyeballRoute: ToolsHumanEyeballRoute,
   ToolsPalStairsRoute: ToolsPalStairsRoute,
   ToolsProceduresRoute: ToolsProceduresRoute,
   ToolsShallowAcRoute: ToolsShallowAcRoute,

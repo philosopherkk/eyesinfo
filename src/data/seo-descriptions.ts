@@ -511,6 +511,11 @@ export const SEO_DESCRIPTIONS: Record<string, SeoDescription> = {
     en: "A window-grid illustration of barrel distortion with myopia glasses and pincushion distortion with hyperopia glasses; drag the divider to compare with and without a lens. Astigmatism and contact-lens comparisons are on a second tab. Sliders are an illustration, not a prescription (education tool, not a test).",
     ja: "窓の格子で、近視眼鏡の樽型ゆがみと遠視眼鏡の糸巻き型ゆがみを図示します。白い線を動かしてレンズの有無を比べられます。乱視とコンタクトレンズの比較は別タブです。スライダーは図示であり処方ではありません（検査ではありません）。",
   },
+  "/tools/human-eyeball": {
+    zh: "巨觀、組織與分子尺度的立體眼球。瞳孔與看遠至看近（不顯示度數，不是調節幅度），以及飛蚊、白內障、視網膜脫離、黃斑前膜、黃斑裂孔的階段名稱。教育示意，不是檢查或診斷。不預約不轉介，不是處方或手術建議。",
+    en: "A macro, tissue and molecular 3D eyeball. Pupil and far-to-near focus (no diopter readout; not the amplitude of accommodation), plus stage names for floaters, cataract, retinal detachment, epiretinal membrane and macular hole. Education illustration, not an examination or a diagnosis. No booking or referral, and not a prescription or surgical advice.",
+    ja: "巨視・組織・分子の立体眼球。瞳孔と遠くから近く（度数は出さず、調節力の幅ではない）、飛蚊・白内障・網膜剥離・網膜前膜・黄斑円孔の段階名。教育用の示意であり、検査でも診断でもありません。予約・紹介はせず、処方や手術の助言でもありません。",
+  },
   "/tools/tissue-sections": {
     zh: "角膜、晶狀體、黃斑與視神經頭的活體切面，以及水腫、瘢痕、白內障、黃斑前膜、全層裂孔、濕性與乾性老年黃斑退化、青光眼凹陷。細胞、顏色與厚度都誇大（教育工具，不是檢查或診斷）。",
     en: "Teaching sections of the cornea, lens, macula and optic nerve head, plus edema, scar, cataract, epiretinal membrane, full-thickness macular hole, wet and dry AMD, and glaucomatous cupping. Cells, colours and thicknesses are exaggerated (education tool, not an examination or a diagnosis).",

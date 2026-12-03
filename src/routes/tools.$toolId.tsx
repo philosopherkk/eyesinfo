@@ -117,7 +117,8 @@ function Panel({ id }: { id: ToolId }) {
     case "tear-film":
     case "spectacle-image":
     case "tissue-sections":
-      // Dedicated file routes (`tools.pal-stairs`, `tools.shallow-ac`, `tools.tear-film`, `tools.spectacle-image`, `tools.tissue-sections`, …) own these.
+    case "human-eyeball":
+      // Dedicated file routes (`tools.pal-stairs`, `tools.shallow-ac`, `tools.tear-film`, `tools.spectacle-image`, `tools.tissue-sections`, `tools.human-eyeball`, …) own these.
       return null;
     default: {
       const _exhaustive: never = id;

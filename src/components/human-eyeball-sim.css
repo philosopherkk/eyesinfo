@@ -1,0 +1,29 @@
+/* 3D eyeball embed. The atlas is a dark viewer, framed like the other teaching tools. */
+.human-eyeball-sim {
+  max-width: 100%;
+  overflow-x: hidden;
+  margin-top: 0.35rem;
+}
+
+.human-eyeball-sim__caption {
+  margin: 0 0 0.65rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.human-eyeball-sim__frame {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: min(100dvh, 920px);
+  min-height: 36rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: #0b1220;
+  touch-action: pan-y;
+}

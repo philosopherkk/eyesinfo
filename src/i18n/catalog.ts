@@ -56,6 +56,11 @@ export const TOOL_TEXT: L<Record<ToolId, { title: string; blurb: string; canto: 
       blurb: "角膜、晶狀體、黃斑、視神經頭的活體切面，可改看水腫、瘢痕、白內障、黃斑前膜、全層裂孔、濕性與乾性老年黃斑退化、青光眼凹陷。教育示意，不是檢查。",
       canto: "細胞畫大了先讀到",
     },
+    "human-eyeball": {
+      title: "立體眼球",
+      blurb: "巨觀、組織與分子尺度的立體眼球。瞳孔、看遠至看近，以及飛蚊、白內障、視網膜脫離、黃斑前膜、黃斑裂孔的階段名稱。教育示意，不是檢查。",
+      canto: "立體示意，不是檢查",
+    },
   },
   "zh-Hans": {
     amsler: { title: "阿姆斯勒方格", blurb: "教育工具 · 自我察觉中央视力", canto: "遮一眼望中央" },
@@ -105,6 +110,11 @@ export const TOOL_TEXT: L<Record<ToolId, { title: string; blurb: string; canto: 
       title: "组织切面",
       blurb: "角膜、晶状体、黄斑、视神经头的活体切面，可改看水肿、瘢痕、白内障、黄斑前膜、全层裂孔、湿性与干性老年黄斑变性、青光眼凹陷。教育示意，不是检查。",
       canto: "细胞画大了才读得到",
+    },
+    "human-eyeball": {
+      title: "立体眼球",
+      blurb: "宏观、组织与分子尺度的立体眼球。瞳孔、看远至看近，以及飞蚊、白内障、视网膜脱离、黄斑前膜、黄斑裂孔的阶段名称。教育示意，不是检查。",
+      canto: "立体示意，不是检查",
     },
   },
   en: {
@@ -156,6 +166,11 @@ export const TOOL_TEXT: L<Record<ToolId, { title: string; blurb: string; canto: 
       blurb: "Living sections of the cornea, lens, macula and optic nerve head, including edema, scar, cataract, epiretinal membrane, full-thickness hole, wet and dry AMD, and glaucomatous cupping. Education only, not an examination.",
       canto: "Cells enlarged so the layers read",
     },
+    "human-eyeball": {
+      title: "3D eyeball",
+      blurb: "A macro, tissue and molecular eyeball. Pupil, far to near, and stage names for floaters, cataract, retinal detachment, epiretinal membrane and macular hole. Education illustration, not an examination.",
+      canto: "A 3D illustration, not an examination",
+    },
   },
   ja: {
     amsler: { title: "アムスラーチャート", blurb: "教育ツール · 中心視力の自己観察", canto: "片眼隠し中央を見る" },
@@ -205,6 +220,11 @@ export const TOOL_TEXT: L<Record<ToolId, { title: string; blurb: string; canto: 
       title: "組織断面",
       blurb: "角膜・水晶体・黄斑・視神経乳頭の生体断面。浮腫、瘢痕、白内障、網膜前膜、全層円孔、滲出型・萎縮型加齢黄斑変性、緑内障性陥凹に切り替えられます。教育用の示意であり、検査ではない。",
       canto: "細胞を大きく描いて層を読む",
+    },
+    "human-eyeball": {
+      title: "立体眼球",
+      blurb: "巨視・組織・分子の立体眼球。瞳孔、遠くから近く、飛蚊・白内障・網膜剥離・網膜前膜・黄斑円孔の段階名。教育用の示意であり、検査ではない。",
+      canto: "立体の示意であり、検査ではない",
     },
   },
 };

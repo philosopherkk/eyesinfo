@@ -372,6 +372,14 @@ const zhHant = {
   tissueSectionsEduCaveat: "顏色與厚度都誇大了，不是檢查或診斷。",
   tissueSectionsSimFooter:
     "示意不是檢查或診斷，亦不能代替面診。本站不提供預約或轉介。",
+  humanEyeballSimTitle: "立體眼球",
+  humanEyeballSimCaption:
+    "下方是巨觀、組織與分子三個尺度。可改瞳孔，以及由看遠到看近（畫面不顯示度數，亦不是調節幅度）。病理只顯示階段名稱：飛蚊、白內障、視網膜脫離、黃斑前膜、黃斑裂孔。教育示意，不是檢查。",
+  humanEyeballEduBadge: "教育示意，不是檢查",
+  humanEyeballEduCaveat:
+    "不是檢查或診斷。不預約不轉介。不是處方或手術建議。不能代替註冊醫生。",
+  humanEyeballSimFooter:
+    "示意不是檢查或診斷，亦不能代替面診。本站不提供預約或轉介。不是處方或手術建議。",
   shallowAcSimTitle: "淺前房與閉角機制示意",
   shallowAcSimCaption:
     "下方為 3D 教學動畫：眼球模型與「眼圖」相同。藍點沿房水路徑跟隨眼結構變化。拖動前房深度、晶體大小、瞳孔。示意不是自我檢查或診斷。",
@@ -1008,6 +1016,14 @@ const en: Record<Key, string> = {
     "Colours and thicknesses are exaggerated. This is not an examination or a diagnosis.",
   tissueSectionsSimFooter:
     "An illustration is not an examination or a diagnosis, and it cannot replace an in-person visit. This site does not book or refer.",
+  humanEyeballSimTitle: "3D eyeball",
+  humanEyeballSimCaption:
+    "Macro, tissue and molecular scales. The pupil can change, and focus runs from far to near (no diopter readout, and this is not the amplitude of accommodation). Pathology shows stage names only: floaters, cataract, retinal detachment, epiretinal membrane, macular hole. Education illustration, not an examination.",
+  humanEyeballEduBadge: "Education illustration, not an examination",
+  humanEyeballEduCaveat:
+    "Not an examination or a diagnosis. No booking and no referral. Not a prescription or surgical advice. Cannot replace a registered doctor.",
+  humanEyeballSimFooter:
+    "An illustration is not an examination or a diagnosis, and it cannot replace an in-person visit. This site does not book or refer. Not a prescription or surgical advice.",
   shallowAcSimTitle: "Shallow AC and angle-closure mechanism",
   shallowAcSimCaption:
     "3D teaching animation using the same eye model as the Eye map tool. Blue dots follow the aqueous path as structures change. Drag AC depth, lens size and pupil. Illustration only — not a self-check or diagnosis.",
@@ -1635,6 +1651,14 @@ const ja: Record<Key, string> = {
   tissueSectionsEduCaveat: "色と厚みは誇張しています。検査でも診断でもありません。",
   tissueSectionsSimFooter:
     "図示であり、検査や診断でも、対面診察の代わりでもありません。予約・紹介はしません。",
+  humanEyeballSimTitle: "立体眼球",
+  humanEyeballSimCaption:
+    "巨視・組織・分子の三つの尺度です。瞳孔を変え、遠くから近くまで動かせます（度数は出さず、調節力の幅でもありません）。病態は段階名だけです：飛蚊、白内障、網膜剥離、網膜前膜、黄斑円孔。教育用の示意であり、検査ではありません。",
+  humanEyeballEduBadge: "教育用の示意であり、検査ではない",
+  humanEyeballEduCaveat:
+    "検査でも診断でもない。予約も紹介もしない。処方でも手術の助言でもない。登録医の代わりにはならない。",
+  humanEyeballSimFooter:
+    "図示であり、検査や診断でも、対面診察の代わりでもありません。予約・紹介はしません。処方でも手術の助言でもありません。",
   shallowAcSimTitle: "浅い前房と閉塞隅角の機序",
   shallowAcSimCaption:
     "下は3D教育用アニメです。眼球モデルは「眼の図」と同じです。青い点は構造変化に追従して房水経路を進みます。前房深度・水晶体サイズ・瞳孔を動かします。図示であり、自己検査や診断ではありません。",

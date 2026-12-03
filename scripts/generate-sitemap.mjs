@@ -126,6 +126,11 @@ const STATIC_SOURCES = {
     "src/components/tissue-sections-sim.tsx",
     "public/tissue/index.html",
   ],
+  "/tools/human-eyeball": [
+    "src/routes/tools.human-eyeball.tsx",
+    "src/components/human-eyeball-sim.tsx",
+    "public/eyeball/index.html",
+  ],
   "/tools/warm": ["src/components/care-tools.tsx"],
   "/tools/visit": ["src/components/ask-visit-rx.tsx"],
   "/tools/outdoor": ["src/components/care-tools.tsx"],
