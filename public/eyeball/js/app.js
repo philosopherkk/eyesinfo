@@ -1048,20 +1048,6 @@ window.EyeballApp = (function () {
       }
     };
 
-    // Export live Three.js ObjectLoader JSON (`eyeball.three.json`)
-    document.getElementById("btn-export-json").onclick = () => {
-      const targetObj =
-        appState.scale === "macro" ? macro.root : appState.activeMicro.root;
-      const jsonData = JSON.stringify(targetObj.toJSON(), null, 2);
-      const blob = new Blob([jsonData], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `human-eyeball-${appState.scale}.three.json`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    };
-
     window.addEventListener("resize", () => {
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();

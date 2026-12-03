@@ -74,9 +74,7 @@
       nextStructure: "下一個結構",
       nextTitle: "切換結構；重疊時可按 Tab",
       autoRotate: "自動旋轉",
-      resetView: "重設視角",
-      exportJson: "匯出 three.json",
-      exportTitle: "下載 three.json 檔"
+      resetView: "重設視角"
     },
     "zh-Hans": {
       docTitle: "立体眼球",
@@ -146,9 +144,7 @@
       nextStructure: "下一个结构",
       nextTitle: "切换结构；重叠时可按 Tab",
       autoRotate: "自动旋转",
-      resetView: "重设视角",
-      exportJson: "导出 three.json",
-      exportTitle: "下载 three.json 文件"
+      resetView: "重设视角"
     },
     en: {
       docTitle: "3D eyeball",
@@ -218,9 +214,7 @@
       nextStructure: "Next structure",
       nextTitle: "Cycle structures; Tab peeks through overlaps",
       autoRotate: "Auto-rotate",
-      resetView: "Reset view",
-      exportJson: "Export three.json",
-      exportTitle: "Download the three.json file"
+      resetView: "Reset view"
     },
     ja: {
       docTitle: "立体眼球",
@@ -290,9 +284,7 @@
       nextStructure: "次の構造",
       nextTitle: "構造を切り替えます。重なるときは Tab",
       autoRotate: "自動回転",
-      resetView: "視点を戻す",
-      exportJson: "three.json を書き出す",
-      exportTitle: "three.json をダウンロード"
+      resetView: "視点を戻す"
     }
   };
 
