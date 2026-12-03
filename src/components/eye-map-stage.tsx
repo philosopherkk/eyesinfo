@@ -25,7 +25,9 @@ const SWITCH: Record<Locale, { group: string; atlas: string; legacy: string }> =
 /**
  * One 眼圖 page. Desktop defaults to the atlas. A phone-width viewport
  * keeps only the original viewer, even if the layout toggle says 電腦版.
- * Result hedges stay with the original viewer. The atlas has no result.
+ * Each view has one hedge box. The atlas shows the illustration caveat
+ * only. The original viewer (phone, and desktop 原有眼圖) shows the
+ * self-awareness caveat only — it is the view that can be read as a result.
  */
 export function EyeMapStage() {
   const { locale } = useI18n();
@@ -66,7 +68,7 @@ export function EyeMapStage() {
           </button>
         </div>
       ) : null}
-      <HumanEyeballTeachingCaveat />
+      {showAtlas ? <HumanEyeballTeachingCaveat /> : null}
       {phone === null ? <div className="eye-map-pending" aria-hidden /> : null}
       {showAtlas ? <HumanEyeballSim showChrome={false} /> : null}
       {showLegacy ? (
