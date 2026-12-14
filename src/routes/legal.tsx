@@ -5,6 +5,7 @@ import { KEY_REFS } from "@/data/editorial";
 import { toHans } from "@/i18n/hans";
 import { pageHead } from "@/lib/page-seo";
 import { localeFromMatch } from "@/lib/locale-path";
+import { seoDescriptionFor } from "@/lib/seo-description";
 import { uiText } from "@/lib/ui-text";
 
 export const Route = createFileRoute("/legal")({
@@ -12,7 +13,7 @@ export const Route = createFileRoute("/legal")({
     const locale = localeFromMatch(match);
     return pageHead({
       title: uiText(locale, "legalTitle"),
-      description: uiText(locale, "legalIntro"),
+      description: seoDescriptionFor("/legal", locale, uiText(locale, "legalIntro")),
       path: "/legal",
       locale,
     });

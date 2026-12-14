@@ -8,6 +8,7 @@ import { TopicRow } from "@/components/topic-row";
 import { useI18n, TOOL_TEXT } from "@/i18n";
 import { pageHead } from "@/lib/page-seo";
 import { localeFromMatch } from "@/lib/locale-path";
+import { seoDescriptionFor } from "@/lib/seo-description";
 import { uiText } from "@/lib/ui-text";
 
 export const Route = createFileRoute("/saved")({
@@ -15,7 +16,7 @@ export const Route = createFileRoute("/saved")({
     const locale = localeFromMatch(match);
     return pageHead({
       title: uiText(locale, "saved"),
-      description: uiText(locale, "savedLead"),
+      description: seoDescriptionFor("/saved", locale, uiText(locale, "savedLead")),
       path: "/saved",
       locale,
     });

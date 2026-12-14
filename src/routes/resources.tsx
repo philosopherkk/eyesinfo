@@ -5,6 +5,7 @@ import { RESOURCE_GROUPS } from "@/data/resources";
 import { useI18n } from "@/i18n";
 import { pageHead } from "@/lib/page-seo";
 import { localeFromMatch } from "@/lib/locale-path";
+import { seoDescriptionFor } from "@/lib/seo-description";
 import { uiText } from "@/lib/ui-text";
 
 export const Route = createFileRoute("/resources")({
@@ -12,7 +13,11 @@ export const Route = createFileRoute("/resources")({
     const locale = localeFromMatch(match);
     return pageHead({
       title: uiText(locale, "resourcesTitle"),
-      description: uiText(locale, "resourcesIntro"),
+      description: seoDescriptionFor(
+        "/resources",
+        locale,
+        uiText(locale, "resourcesIntro"),
+      ),
       path: "/resources",
       locale,
     });
