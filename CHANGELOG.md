@@ -2,7 +2,10 @@
 
 Git-sourced history for this site. Entries follow commits on `main`, not chat notes.
 
-## [1.85] — 2026-10-08
+## chore — SEO head fixes (unreleased, 2026-12-14)
+
+- **Summary:** Approved head-only SEO. No `CONTENT_VERSION` bump (stays **1.85**). Site-wide 覆核 date unchanged. (1) `/t/t-pterygium` document title 繁「翼狀胬肉：生活上遮陽｜護眼學堂」; zh-Hans via `toHans`; EN/JA titles unchanged; visible H1 and `/t/d10` unchanged. (2) Homepage `?lang=` returns HTTP 308 with the query dropped: `en` → `/en`, `ja` → `/ja`, `zh-Hans` and `zh-CN` → `/zh-Hans`, `zh-Hant` → `/`. The Traditional Chinese hop also sets a short-lived `eyesinfo-zh-hant` cookie so the landed `/` shows and remembers 繁 even when another language was saved; the cookie is cleared on arrival and is not left on the URL. These 308s send `Cache-Control: no-store` so a browser does not reuse a cached hop and skip that cookie. Bare `/` without that cookie is unchanged. Other paths keep `?lang=`. (3) Longer head descriptions for `/resources`, `/saved`, `/legal` (saved and legal English unchanged; zh-Hans via `toHans`, so legal keeps 覆 in 覆核).
+- **Files:** `src/data/seo-descriptions.ts`, `src/routes/{index,resources,saved,legal,__root}.tsx`, `src/components/zh-hant-home-restore.tsx`, `src/lib/home-lang-redirect.ts`, `src/lib/zh-hant-home-restore.ts`, `server/middleware/home-lang-redirect.ts`, `src/lib/home-lang-redirect.test.ts`, `package.json`, `CHANGELOG.md`
 
 - **Summary:** (1) `/tools/tunnel` 街景圖 `public/iol/street.jpg` 改用 Wikimedia Commons CC0 相片（來源、作者、授權與取得日期見 `public/iol/CREDITS.md`），取代來源不明的舊圖。(2) 青光眼專題「2. 正常眼壓性青光眼」CNTGS 句改為：剔除白內障影響後再降約三成眼壓的一組惡化較少；意向治療分析未見顯著分別；不少未治療者亦未見惡化；是否積極降壓由醫生個別評估（繁／EN／JA）。`cntgs1998a`（PMID 9780093）備註第二句同步改為意向治療分析未見顯著分別、剔除白內障影響後差異才出現（並補 EN／JA）。目標眼壓段落未改。(3) 未知 `/tools/*` 路徑（包括 `/tools/report`、`/tools/referral`）改為真正 HTTP 404，不再回傳空殼 200；不設任何導向。(4) sitemap `/t/d4`、`/tools/tunnel` lastmod 更新。`CONTENT_VERSION` → **1.85**；網站最近覆核不變。
 - **Files:** `public/iol/street.jpg`, `public/iol/CREDITS.md`, `src/data/{topics,citations}.ts`, `src/i18n/{topics-en,topics-ja}.ts`, `src/routes/tools.$toolId.tsx`, `public/sitemap.xml`, `public/sitemap-lastmod.json`, `scripts/generate-sitemap.mjs`, `scripts/topic-structure-polish.test.mjs`, `src/lib/site.ts`, `CHANGELOG.md`
