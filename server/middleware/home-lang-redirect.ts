@@ -3,8 +3,10 @@
  * Vercel builds (`serverDir` in vite.config.ts). Vite dev has no Nitro
  * middleware; the `/` route `beforeLoad` throws the same 308 there.
  * Query is dropped so `/?lang=zh-Hant` does not redirect to itself.
+ * That Traditional Chinese hop also sets a short-lived cookie the
+ * homepage reads after it lands on `/`.
  */
-import { homeLangRedirectTarget } from "../../src/lib/home-lang-redirect";
+import { homeLangRedirectResponse } from "../../src/lib/home-lang-redirect";
 
 interface HomeLangEvent {
   url: URL;
@@ -15,12 +17,7 @@ export default function homeLangRedirect(
   event: HomeLangEvent,
   next: () => unknown,
 ): unknown {
-  const method = (event.req.method ?? "GET").toUpperCase();
-  if (method !== "GET" && method !== "HEAD") return next();
-  const target = homeLangRedirectTarget(event.url.pathname, event.url.search);
-  if (!target) return next();
-  return new Response(null, {
-    status: 308,
-    headers: { Location: target },
-  });
+  const response = homeLangRedirectResponse(event.req.method ?? "GET", event.url);
+  if (!response) return next();
+  return response;
 }

@@ -3,10 +3,21 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
+import vm from "node:vm";
 import { SEO_DESCRIPTIONS } from "../data/seo-descriptions.ts";
 import { toHans } from "../i18n/hans.ts";
 import { UI } from "../i18n/ui.ts";
-import { homeLangRedirectTarget } from "./home-lang-redirect.ts";
+import {
+  homeLangRedirectResponse,
+  homeLangRedirectTarget,
+  PREFS_STORAGE_KEY,
+  rememberZhHantInPrefsJson,
+  ZH_HANT_HOME_BOOT_SCRIPT,
+  zhHantHomeClearCookie,
+  zhHantHomeCookiePresent,
+  zhHantHomeRedirectCookie,
+  zhHantHomeSetCookie,
+} from "./home-lang-redirect.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
 
@@ -45,13 +56,190 @@ describe("homeLangRedirectTarget", () => {
       "utf8",
     );
     const vercel = readFileSync(join(ROOT, "vercel.json"), "utf8");
+    const root = readFileSync(join(ROOT, "src/routes/__root.tsx"), "utf8");
+    const prefs = readFileSync(join(ROOT, "src/lib/prefs.ts"), "utf8");
     assert.match(index, /homeLangRedirectTarget/);
     assert.match(index, /statusCode:\s*308/);
-    assert.match(middleware, /status:\s*308/);
-    assert.match(middleware, /homeLangRedirectTarget/);
+    assert.match(index, /zhHantHomeRedirectCookie/);
+    assert.match(middleware, /homeLangRedirectResponse/);
+    assert.match(root, /ZH_HANT_HOME_BOOT_SCRIPT/);
+    assert.match(prefs, new RegExp(`name:\\s*"${PREFS_STORAGE_KEY}"`));
     assert.doesNotMatch(vercel, /"key":\s*"lang"/);
+    assert.doesNotMatch(ZH_HANT_HOME_BOOT_SCRIPT, /location\s*=/);
+    assert.doesNotMatch(ZH_HANT_HOME_BOOT_SCRIPT, /location\.href/);
   });
 });
+
+describe("zh-Hant homepage restore", () => {
+  it("sets the restore cookie only on the Traditional Chinese homepage hop", () => {
+    const cookie = zhHantHomeSetCookie();
+    assert.equal(zhHantHomeRedirectCookie("/", "?lang=zh-Hant"), cookie);
+    assert.equal(zhHantHomeRedirectCookie("/", "?utm=1&lang=zh-Hant"), cookie);
+    assert.equal(zhHantHomeRedirectCookie("/", { lang: "zh-Hant" }), cookie);
+    assert.match(cookie, /eyesinfo-zh-hant=1/);
+    assert.match(cookie, /Max-Age=120/);
+    assert.match(cookie, /SameSite=Lax/);
+    assert.doesNotMatch(cookie, /HttpOnly/i);
+    assert.doesNotMatch(cookie, /Secure/i);
+    assert.doesNotMatch(cookie, /\?/);
+    assert.equal(zhHantHomeRedirectCookie("/", "?lang=en"), null);
+    assert.equal(zhHantHomeRedirectCookie("/", "?lang=ja"), null);
+    assert.equal(zhHantHomeRedirectCookie("/", "?lang=zh-Hans"), null);
+    assert.equal(zhHantHomeRedirectCookie("/", "?lang=zh-CN"), null);
+    assert.equal(zhHantHomeRedirectCookie("/", ""), null);
+    assert.equal(zhHantHomeRedirectCookie("/t/d1", "?lang=zh-Hant"), null);
+    assert.equal(zhHantHomeCookiePresent("eyesinfo-zh-hant=1"), true);
+    assert.equal(zhHantHomeCookiePresent("a=b; eyesinfo-zh-hant=1; c=d"), true);
+    assert.equal(zhHantHomeCookiePresent("eyesinfo-zh-hant=0"), false);
+    assert.equal(zhHantHomeCookiePresent(""), false);
+    assert.match(zhHantHomeClearCookie(), /Max-Age=0/);
+  });
+
+  it("308s with Location and Set-Cookie, and does not loop on bare /", () => {
+    const zh = homeLangRedirectResponse("GET", new URL("http://local/?lang=zh-Hant"));
+    assert.ok(zh);
+    assert.equal(zh.status, 308);
+    assert.equal(zh.headers.get("location"), "/");
+    assert.equal(zh.headers.get("cache-control"), "no-store");
+    assert.equal(zh.headers.get("set-cookie"), zhHantHomeSetCookie());
+    assert.equal(homeLangRedirectResponse("GET", new URL("http://local/")), null);
+    assert.equal(
+      homeLangRedirectResponse("GET", new URL("http://local/?lang=zh-Hant"))?.headers.get("location"),
+      "/",
+    );
+
+    for (const [query, location] of [
+      ["?lang=en", "/en"],
+      ["?lang=ja", "/ja"],
+      ["?lang=zh-Hans", "/zh-Hans"],
+      ["?lang=zh-CN", "/zh-Hans"],
+    ] as const) {
+      const res = homeLangRedirectResponse("GET", new URL(`http://local/${query}`));
+      assert.ok(res);
+      assert.equal(res.status, 308);
+      assert.equal(res.headers.get("location"), location);
+      assert.equal(res.headers.get("cache-control"), "no-store");
+      assert.equal(res.headers.get("set-cookie"), null);
+    }
+
+    assert.equal(
+      homeLangRedirectResponse("GET", new URL("http://local/t/d1?lang=zh-Hant")),
+      null,
+    );
+    assert.equal(homeLangRedirectResponse("POST", new URL("http://local/?lang=en")), null);
+  });
+
+  it("rewrites a remembered language to Traditional Chinese and keeps other prefs", () => {
+    const stored = JSON.stringify({
+      state: { fontPx: 19, locale: "en", saved: ["d1"] },
+      version: 0,
+    });
+    const next = JSON.parse(rememberZhHantInPrefsJson(stored)) as {
+      state: { fontPx: number; locale: string; saved: string[] };
+      version: number;
+    };
+    assert.equal(next.state.locale, "zh-Hant");
+    assert.equal(next.state.fontPx, 19);
+    assert.deepEqual(next.state.saved, ["d1"]);
+    assert.equal(next.version, 0);
+
+    for (const locale of ["ja", "zh-Hans"]) {
+      const raw = JSON.stringify({ state: { locale }, version: 0 });
+      const parsed = JSON.parse(rememberZhHantInPrefsJson(raw)) as {
+        state: { locale: string };
+      };
+      assert.equal(parsed.state.locale, "zh-Hant");
+    }
+
+    const fresh = JSON.parse(rememberZhHantInPrefsJson(null)) as {
+      state: { locale: string };
+    };
+    assert.equal(fresh.state.locale, "zh-Hant");
+    const broken = JSON.parse(rememberZhHantInPrefsJson("{")) as {
+      state: { locale: string };
+    };
+    assert.equal(broken.state.locale, "zh-Hant");
+  });
+
+  it("boot script on / applies Traditional Chinese from the cookie and clears it", () => {
+    const cases = ["en", "ja", "zh-Hans"] as const;
+    for (const locale of cases) {
+      const stored = JSON.stringify({
+        state: { fontPx: 18, locale, saved: ["t-pterygium"] },
+        version: 0,
+      });
+      const result = runBoot({
+        pathname: "/",
+        cookie: "eyesinfo-zh-hant=1",
+        storage: stored,
+      });
+      const prefs = JSON.parse(result.prefs ?? "") as {
+        state: { fontPx: number; locale: string; saved: string[] };
+      };
+      assert.equal(prefs.state.locale, "zh-Hant");
+      assert.equal(prefs.state.fontPx, 18);
+      assert.deepEqual(prefs.state.saved, ["t-pterygium"]);
+      assert.equal(result.cookie, "");
+      assert.equal(result.navigated, false);
+    }
+
+    const untouched = runBoot({
+      pathname: "/",
+      cookie: "",
+      storage: JSON.stringify({ state: { locale: "en" }, version: 0 }),
+    });
+    assert.match(untouched.prefs ?? "", /"en"/);
+
+    const topic = runBoot({
+      pathname: "/t/d1",
+      cookie: "eyesinfo-zh-hant=1",
+      storage: JSON.stringify({ state: { locale: "ja" }, version: 0 }),
+    });
+    assert.match(topic.prefs ?? "", /"ja"/);
+    assert.equal(topic.cookie, "eyesinfo-zh-hant=1");
+
+    const empty = runBoot({ pathname: "/", cookie: "other=1; eyesinfo-zh-hant=1", storage: null });
+    const created = JSON.parse(empty.prefs ?? "") as { state: { locale: string } };
+    assert.equal(created.state.locale, "zh-Hant");
+    assert.equal(empty.cookie, "");
+  });
+});
+
+function runBoot(opts: { pathname: string; cookie: string; storage: string | null }): {
+  cookie: string;
+  prefs: string | null;
+  navigated: boolean;
+} {
+  const store = new Map<string, string>();
+  if (opts.storage != null) store.set(PREFS_STORAGE_KEY, opts.storage);
+  let cookie = opts.cookie;
+  let navigated = false;
+  const context = {
+    location: {
+      pathname: opts.pathname,
+      set href(value: string) {
+        navigated = true;
+        void value;
+      },
+    },
+    document: {
+      get cookie() {
+        return cookie;
+      },
+      set cookie(value: string) {
+        cookie = value.includes("Max-Age=0") ? "" : value.split(";")[0] ?? "";
+      },
+    },
+    localStorage: {
+      getItem: (key: string) => store.get(key) ?? null,
+      setItem: (key: string, value: string) => {
+        store.set(key, value);
+      },
+    },
+  };
+  vm.runInNewContext(ZH_HANT_HOME_BOOT_SCRIPT, context);
+  return { cookie, prefs: store.get(PREFS_STORAGE_KEY) ?? null, navigated };
+}
 
 describe("head-only SEO copy", () => {
   it("overrides only the /t/t-pterygium title, and zh-Hans follows toHans", () => {

@@ -13,6 +13,7 @@ import { LangSearchSync } from "@/components/lang-search-sync";
 import appCss from "../styles.css?url";
 import { PUBLIC_ORIGIN, COPYRIGHT_LINE, COPYRIGHT_YEAR, COPYRIGHT_HOLDER } from "@/lib/site";
 import { SEO_SITE_NAME } from "@/lib/page-seo";
+import { ZH_HANT_HOME_BOOT_SCRIPT } from "@/lib/home-lang-redirect";
 import { THEME_BOOT_SCRIPT, THEME_COLOR_LIGHT } from "@/lib/theme";
 import { LAYOUT_BOOT_SCRIPT } from "@/lib/layout-mode";
 import { htmlLangForLocale, resolveLocaleFromLocation } from "@/lib/locale-path";
@@ -85,6 +86,8 @@ function Root() {
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
         {/* FOUC-safe layout boot: localStorage → data-layout (auto|mobile|desktop) */}
         <script dangerouslySetInnerHTML={{ __html: LAYOUT_BOOT_SCRIPT }} />
+        {/* After /?lang=zh-Hant 308s to /, remember Traditional Chinese before prefs rehydrate. */}
+        <script dangerouslySetInnerHTML={{ __html: ZH_HANT_HOME_BOOT_SCRIPT }} />
         <HeadContent />
       </head>
       <body>
