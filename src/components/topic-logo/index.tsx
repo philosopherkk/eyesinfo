@@ -1,0 +1,137 @@
+import type { ReactNode } from "react";
+import { getTopic } from "@/data/topics";
+import { cn } from "@/lib/utils";
+import {
+  D1Logo,
+  D2Logo,
+  D3Logo,
+  D4Logo,
+  D5Logo,
+  D6Logo,
+  D7Logo,
+  D8Logo,
+  D9Logo,
+  D10Logo,
+} from "./batch-d";
+import {
+  GenericBuddyLogo,
+  GlaucomaCategoryLogo,
+  LensCategoryLogo,
+  LidCategoryLogo,
+  MaculaCategoryLogo,
+  RetinaCategoryLogo,
+  SurfaceCategoryLogo,
+} from "./category-logos";
+import {
+  isTopicLogoCategoryId,
+  type LogoSvgProps,
+  type TopicLogoCategoryId,
+  type TopicLogoProps,
+} from "./types";
+
+const ANATOMY_CATEGORY: Record<string, TopicLogoCategoryId> = {
+  cornea: "surface",
+  anteriorChamber: "glaucoma",
+  lens: "lens",
+  vitreous: "retina",
+  retina: "retina",
+  macula: "macula",
+  opticNerve: "glaucoma",
+};
+
+function resolveCategoryId(
+  topicId: string | undefined,
+  categoryId: string | undefined,
+): TopicLogoCategoryId | undefined {
+  if (categoryId && isTopicLogoCategoryId(categoryId)) return categoryId;
+  if (categoryId && ANATOMY_CATEGORY[categoryId]) {
+    return ANATOMY_CATEGORY[categoryId];
+  }
+  if (!topicId) return undefined;
+  const topic = getTopic(topicId);
+  if (topic && isTopicLogoCategoryId(topic.category)) return topic.category;
+  return undefined;
+}
+
+function topicArtFor(
+  topicId: string,
+): ((props: LogoSvgProps) => ReactNode) | undefined {
+  switch (topicId) {
+    case "d1":
+      return D1Logo;
+    case "d2":
+      return D2Logo;
+    case "d3":
+      return D3Logo;
+    case "d4":
+      return D4Logo;
+    case "d5":
+      return D5Logo;
+    case "d6":
+      return D6Logo;
+    case "d7":
+      return D7Logo;
+    case "d8":
+      return D8Logo;
+    case "d9":
+      return D9Logo;
+    case "d10":
+      return D10Logo;
+    default:
+      return undefined;
+  }
+}
+
+function categoryArtFor(
+  id: TopicLogoCategoryId,
+): (props: LogoSvgProps) => ReactNode {
+  switch (id) {
+    case "lens":
+      return LensCategoryLogo;
+    case "lid":
+      return LidCategoryLogo;
+    case "glaucoma":
+      return GlaucomaCategoryLogo;
+    case "retina":
+      return RetinaCategoryLogo;
+    case "surface":
+      return SurfaceCategoryLogo;
+    case "macula":
+      return MaculaCategoryLogo;
+    default: {
+      const _never: never = id;
+      return _never;
+    }
+  }
+}
+
+export function TopicLogo({
+  topicId,
+  categoryId,
+  size = 40,
+  className,
+  decorative = true,
+  title,
+}: TopicLogoProps) {
+  const resolvedCategory = resolveCategoryId(topicId, categoryId);
+  const TopicArt = topicId ? topicArtFor(topicId) : undefined;
+  const CategoryArt = resolvedCategory
+    ? categoryArtFor(resolvedCategory)
+    : undefined;
+  const Art = TopicArt ?? CategoryArt ?? GenericBuddyLogo;
+  const label = title ?? topicId ?? resolvedCategory ?? "topic";
+
+  return (
+    <span
+      className={cn("topic-logo", className)}
+      style={{ width: size, height: size }}
+      aria-hidden={decorative ? true : undefined}
+      role={decorative ? undefined : "img"}
+      aria-label={decorative ? undefined : label}
+    >
+      <Art className="topic-logo-svg" />
+    </span>
+  );
+}
+
+export type { TopicLogoProps, TopicLogoSize, TopicLogoCategoryId } from "./types";

@@ -86,6 +86,81 @@ html[data-theme="dark"] .urgent-on-danger {
   color: #1a1012;
 }
 
+/* Eyeball Buddy topic logos — brand palette, daylight + dark. */
+.topic-logo {
+  --logo-ink: #003153;
+  --logo-sclera: #fffdf8;
+  --logo-paper: #f3f0e9;
+  --logo-iris: #dce8ef;
+  --logo-gold: #e0c27a;
+  --logo-blush: #f3d6d4;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+.topic-logo-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.topic-logo.topic-logo-hero {
+  width: 48px !important;
+  height: 48px !important;
+}
+@media (width >= 40rem) {
+  .topic-logo.topic-logo-hero {
+    width: 84px !important;
+    height: 84px !important;
+  }
+}
+html[data-theme="dark"] .topic-logo {
+  --logo-ink: #d5e6f2;
+  --logo-sclera: #1b3346;
+  --logo-paper: #132736;
+  --logo-iris: #2a4a5e;
+  --logo-gold: #e0c27a;
+  --logo-blush: #4a3034;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .topic-logo .logo-idle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: topic-logo-idle 4.8s ease-in-out infinite;
+  }
+  a:hover .topic-logo .logo-idle,
+  .topic-logo:hover .logo-idle {
+    animation: topic-logo-hover 0.55s ease-in-out;
+  }
+}
+@keyframes topic-logo-idle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.4px);
+  }
+}
+@keyframes topic-logo-hover {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  40% {
+    transform: rotate(-4deg);
+  }
+  70% {
+    transform: rotate(3deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .topic-logo .logo-idle {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html[data-theme] body,
   html[data-theme] .theme-surface {
@@ -384,6 +459,14 @@ html[data-theme="dark"] .urgent-on-danger {
     --color-danger: #8b1e2d;
     --color-danger-bg: #f8e8ea;
     --color-iris: #dce8ef;
+  }
+  .topic-logo {
+    --logo-ink: #003153;
+    --logo-sclera: #fffdf8;
+    --logo-paper: #f3f0e9;
+    --logo-iris: #dce8ef;
+    --logo-gold: #e0c27a;
+    --logo-blush: #f3d6d4;
   }
   header,
   nav,

@@ -10,6 +10,7 @@ import {
   isAnatomyTopicsChooser,
   type AnatomyRegionId,
 } from "@/data/anatomy-related";
+import { TopicLogo } from "@/components/topic-logo";
 import { TopicRow } from "@/components/topic-row";
 import { EditorialFooter } from "@/components/editorial-footer";
 import { EduLink } from "@/components/edu-link";
@@ -183,6 +184,7 @@ function AnatomyChooserPage({ regionId }: { regionId: AnatomyRegionId }) {
         >
           <ArrowLeft className="size-5" />
         </SpaHref>
+        <TopicLogo categoryId={regionId} size={48} className="shrink-0" />
         <div>
           <h1 className="text-[1.15rem] font-semibold text-navy layout-lg:text-[1.35rem]">{title}</h1>
           <p className="max-w-prose text-[0.78rem] text-muted">{lead}</p>
@@ -246,6 +248,7 @@ function CategoryPage() {
         >
           <ArrowLeft className="size-5" />
         </SpaHref>
+        <TopicLogo categoryId={cat.id} size={48} className="shrink-0" />
         <div>
           <h1 className="text-[1.15rem] font-semibold text-navy layout-lg:text-[1.35rem]">{t(CAT_TITLE[cat.id])}</h1>
           <p className="text-[0.78rem] text-muted">{t(CAT_SUB[cat.id])}</p>
