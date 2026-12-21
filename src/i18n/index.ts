@@ -13,6 +13,7 @@ import { UI, type UiKey } from "./ui";
 import { LEGAL_I18N, TOOL_TEXT } from "./catalog";
 import { EN_PACKS } from "./topics-en";
 import { JA_PACKS } from "./topics-ja";
+import { HAN_PACKS } from "./topics-zh-hans";
 
 export type { Locale } from "./locale";
 export { LOCALES } from "./locale";
@@ -87,14 +88,27 @@ export function useI18n() {
 
 /** True when this locale has a full topic pack (or OpenCC path for 简). */
 export function hasTopicLocalePack(topicId: string, locale: Locale): boolean {
-  if (locale === "zh-Hant" || locale === "zh-Hans") return true;
+  if (locale === "zh-Hant") return true;
+  // Natural packs are used when available; OpenCC remains a complete fallback.
+  if (locale === "zh-Hans") return true;
   const pack = locale === "en" ? EN_PACKS[topicId] : JA_PACKS[topicId];
   return Boolean(pack);
 }
 
 export function localizeTopic(topic: Topic, locale: Locale): Topic {
   if (locale === "zh-Hant") return topic;
-  if (locale === "zh-Hans") return walkStrings(topic, toHans);
+  if (locale === "zh-Hans") {
+    const pack = HAN_PACKS[topic.id];
+    if (!pack) return walkStrings(topic, toHans);
+    return {
+      ...topic,
+      title: pack.title,
+      tag: pack.tag,
+      meta: pack.meta,
+      blocks: pack.blocks,
+      keyPoints: pack.keyPoints,
+    };
+  }
   const pack = locale === "en" ? EN_PACKS[topic.id] : JA_PACKS[topic.id];
   // No pack: keep Traditional Chinese body — never ship a half-translated stub.
   if (!pack) return topic;
