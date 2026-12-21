@@ -1,11 +1,16 @@
 #!/usr/bin/env node
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import {
+  findAudioScriptNoticeViolations,
   findViolationsInText,
   isExactAllowlisted,
   isNegatedAt,
   normalizeForMatch,
+  runComplianceCheck,
 } from "./check-mchk-compliance.mjs";
 
 describe("check-mchk-compliance", () => {
@@ -90,5 +95,116 @@ describe("check-mchk-compliance", () => {
       'const s = "最\u200B好醫\u200B生";\n',
     );
     assert.ok(hits.some((h) => h.phrase === "最好醫生"));
+  });
+
+  it("flags Simplified Chinese, Cantonese, and Japanese publicity phrases", () => {
+    const hits = findViolationsInText(
+      "x.ts",
+      [
+        'p("最好的医生 包治 马上预约");',
+        'p("包醫好 即刻預約 最勁醫生 平靚正");',
+        'p("最高の医師 完治保証 今すぐ予約 保証します");',
+        "",
+      ].join("\n"),
+    );
+    const phrases = hits.map((h) => h.phrase);
+    assert.ok(phrases.some((p) => p.includes("最好的医生")));
+    assert.ok(phrases.some((p) => p.includes("包治")));
+    assert.ok(phrases.some((p) => p.includes("马上预约")));
+    assert.ok(phrases.some((p) => p.includes("包你好／包醫好")));
+    assert.ok(phrases.some((p) => p.includes("即刻預約")));
+    assert.ok(phrases.some((p) => p.includes("最勁醫生")));
+    assert.ok(phrases.some((p) => p.includes("平靚正")));
+    assert.ok(phrases.some((p) => p.includes("最高の医師")));
+    assert.ok(phrases.some((p) => p.includes("完治保証")));
+    assert.ok(phrases.some((p) => p.includes("今すぐ予約")));
+    assert.ok(phrases.some((p) => p.includes("保証します")));
+  });
+
+  it("allows negated Japanese 保証 and 体験談 disclaimers", () => {
+    const line =
+      'p("視力の回復は保証されません。脱眼鏡は保証されない。保証は書かない。治癒保証なし。効果を保証するものではなく、保証でもありません。保証は唱えません。患者の体験談、「根治／最も有効」などの表現は用いません。");';
+    const hits = findViolationsInText("x.ts", `${line}\n`);
+    assert.equal(hits.length, 0);
+    assert.equal(
+      isNegatedAt(normalizeForMatch(line), normalizeForMatch(line).indexOf("保証"), 2),
+      true,
+    );
+  });
+
+  it("flags drug, drop, IOL, and device brand names", () => {
+    const hits = findViolationsInText(
+      "x.ts",
+      'p("Ask for Lucentis, Systane, PanOptix, or Restasis by brand.");\n',
+    );
+    const phrases = hits.map((h) => h.phrase);
+    assert.ok(phrases.some((p) => p.includes("Lucentis")));
+    assert.ok(phrases.some((p) => p.includes("Systane")));
+    assert.ok(phrases.some((p) => p.includes("PanOptix")));
+    assert.ok(phrases.some((p) => p.includes("Restasis")));
+  });
+
+  it("allows INN names and the legacy t-protopic slug", () => {
+    const hits = findViolationsInText(
+      "x.ts",
+      'alias: "t-protopic"; inn: "ranibizumab aflibercept cyclosporine latanoprost";\n',
+    );
+    assert.equal(hits.length, 0);
+  });
+
+  it("fails closed when an audio script omits required notices", () => {
+    const missing = findAudioScriptNoticeViolations(
+      "src/data/audio-scripts/yue/d1.json",
+      '{"text":"歡迎收聽本站教育內容。"}',
+    );
+    assert.ok(missing.some((h) => h.phrase.includes("disclaimer")));
+    assert.ok(missing.some((h) => h.phrase.includes("以繁體中文為準")));
+  });
+
+  it("accepts audio scripts that carry language-appropriate notices", () => {
+    assert.equal(
+      findAudioScriptNoticeViolations(
+        "src/data/audio-scripts/yue/d1.json",
+        '{"text":"不能代替註冊醫生。以繁體中文為準。"}',
+      ).length,
+      0,
+    );
+    assert.equal(
+      findAudioScriptNoticeViolations(
+        "src/data/audio-scripts/cmn/d1.json",
+        '{"text":"不能代替注册医生。以繁体中文为准。"}',
+      ).length,
+      0,
+    );
+    assert.equal(
+      findAudioScriptNoticeViolations(
+        "src/data/audio-scripts/en/d1.json",
+        '{"text":"This cannot replace a registered doctor. Traditional Chinese text on this site prevails."}',
+      ).length,
+      0,
+    );
+    assert.equal(
+      findAudioScriptNoticeViolations(
+        "src/data/audio-scripts/ja/d1.json",
+        '{"text":"登録医の代わりにはなりません。繁体字中国語を基準とします。"}',
+      ).length,
+      0,
+    );
+  });
+
+  it("runComplianceCheck fails closed on audio scripts missing notices", () => {
+    const root = mkdtempSync(join(tmpdir(), "eyesinfo-compliance-"));
+    try {
+      mkdirSync(join(root, "src/data/audio-scripts/en"), { recursive: true });
+      writeFileSync(
+        join(root, "src/data/audio-scripts/en/d1.json"),
+        '{"text":"Hello from the education site."}\n',
+      );
+      const { violations } = runComplianceCheck(root);
+      assert.ok(violations.some((v) => v.phrase.includes("disclaimer")));
+      assert.ok(violations.some((v) => v.phrase.includes("以繁體中文為準")));
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 });
