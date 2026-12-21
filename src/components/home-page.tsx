@@ -10,15 +10,18 @@ import {
   type CategoryId,
   type Topic,
 } from "@/data/topics";
-import { TOOLS } from "@/data/tools";
+import { TOOLS, type ToolId } from "@/data/tools";
 import { FontControl } from "@/components/font-control";
 import { ThemeControl } from "@/components/theme-control";
 import { LayoutControl } from "@/components/layout-control";
 import { LangSwitch } from "@/components/lang-switch";
 import { TopicRow } from "@/components/topic-row";
+import { TopicLogo } from "@/components/topic-logo";
+import { DailyEyeFact } from "@/components/daily-eye-fact";
 import { EmergencyShell } from "@/components/emergency-shell";
 import { LocaleHrefLink, SpaHref } from "@/components/locale-href";
 import { editorialBits, localizeTopic, useI18n, TOOL_TEXT } from "@/i18n";
+import { toHans } from "@/i18n/hans";
 import type { UiKey } from "@/i18n/ui";
 import { CONTENT_VERSION } from "@/lib/site";
 import { hrefWithLang } from "@/lib/locale-path";
@@ -61,10 +64,52 @@ const HOME_CATEGORY_HUBS: { id: string }[] = [
   { id: "macula" },
 ];
 
+/** Everyday leaflets only — omitted acute pages stay off the front page. */
+const QUICK_PICK_IDS = [
+  "d2",
+  "d3",
+  "d7",
+  "d8",
+  "d5",
+  "d1",
+  "d9",
+  "d10",
+  "t-myopia",
+  "t-presbyopia",
+  "t-bluelight",
+  "t-allergy-hk",
+] as const;
+
+type HomeChrome = {
+  quickPicks: string;
+};
+
+const HOME_CHROME_HANT: HomeChrome = {
+  quickPicks: "快速找專題",
+};
+
+function homeChrome(locale: Locale): HomeChrome {
+  switch (locale) {
+    case "zh-Hant":
+      return HOME_CHROME_HANT;
+    case "zh-Hans":
+      return { quickPicks: toHans(HOME_CHROME_HANT.quickPicks) };
+    case "en":
+      return { quickPicks: "Quick topic picks" };
+    case "ja":
+      return { quickPicks: "解説をすぐ探す" };
+    default: {
+      const _never: never = locale;
+      return _never;
+    }
+  }
+}
+
 export function HomePage() {
   const featured = TOPICS.filter((t) => t.featured);
   const { t, locale } = useI18n();
   const tools = TOOL_TEXT[locale];
+  const chrome = homeChrome(locale);
   const [openBranch, setOpenBranch] = useState<AnatomyHomeBranchId | null>(null);
   const hash = useRouterState({ select: (s) => s.location.hash });
 
@@ -128,12 +173,48 @@ export function HomePage() {
         <EmergencyShell />
       </div>
 
+      <DailyEyeFact />
+
+      <section className="px-4 pb-4 layout-lg:px-6" aria-labelledby="home-quick-picks">
+        <h2
+          id="home-quick-picks"
+          className="mb-2 text-[0.8rem] font-semibold text-muted"
+        >
+          {chrome.quickPicks}
+        </h2>
+        <div className="flex flex-wrap gap-2">
+          {QUICK_PICK_IDS.map((id) => {
+            const topic = getTopic(id);
+            if (!topic || FRONT_PAGE_OMIT.has(topic.id)) return null;
+            const loc = localizeTopic(topic, locale);
+            return (
+              <LocaleHrefLink
+                key={topic.id}
+                path={`/t/${topic.id}`}
+                className="home-chip inline-flex min-h-11 max-w-full items-center gap-2 rounded-full border border-line bg-card px-2.5 py-1.5 text-[0.8rem] font-semibold text-navy no-underline"
+              >
+                <TopicLogo
+                  topicId={topic.id}
+                  categoryId={topic.category}
+                  size={40}
+                  className="shrink-0"
+                />
+                <span className="min-w-0 truncate">
+                  {topicCardTitle(loc.title, topic.id)}
+                </span>
+              </LocaleHrefLink>
+            );
+          })}
+        </div>
+      </section>
+
       <section className="px-4 pb-4 layout-lg:px-6">
         <h2 className="mb-2 text-[0.8rem] font-semibold text-muted">{t("tools")}</h2>
         <div className="grid grid-cols-2 gap-2 layout-lg:grid-cols-3 layout-xl:grid-cols-5">
           {HOME_TOOLS.map((item) => (
             <HomeTool
               key={item.id}
+              id={item.id}
               href={item.href}
               title={tools[item.id].title}
               blurb={tools[item.id].canto}
@@ -246,14 +327,24 @@ function AnatomyBranch({
 }) {
   const listId = `anatomy-topics-${id}`;
   return (
-    <div id={`anatomy-branch-${id}`} className="overflow-hidden rounded-xl bg-navy">
+    <div
+      id={`anatomy-branch-${id}`}
+      className="home-cat-card overflow-hidden rounded-xl bg-navy"
+    >
       <div className="flex items-stretch">
         <LocaleHrefLink
           path={`/c/${id}`}
-          className="flex min-w-0 flex-1 flex-col justify-center px-4 py-3.5 text-paper no-underline"
+          className="flex min-w-0 flex-1 items-center gap-3 px-3.5 py-3.5 text-paper no-underline"
         >
-          <span className="block font-semibold">{title}</span>
-          <span className="mt-0.5 block text-[0.78rem] text-paper/70">{subtitle}</span>
+          <TopicLogo
+            categoryId={id}
+            size={48}
+            className="home-cat-emblem shrink-0"
+          />
+          <span className="min-w-0">
+            <span className="block font-semibold">{title}</span>
+            <span className="mt-0.5 block text-[0.78rem] text-paper/70">{subtitle}</span>
+          </span>
         </LocaleHrefLink>
         <button
           type="button"
@@ -274,8 +365,14 @@ function AnatomyBranch({
               <li key={topic.id} className="border-b border-line last:border-b-0">
                 <LocaleHrefLink
                   path={`/t/${topic.id}`}
-                  className="flex min-h-11 items-center px-4 py-2.5 text-[0.85rem] font-semibold text-navy no-underline"
+                  className="flex min-h-11 items-center gap-2.5 px-4 py-2.5 text-[0.85rem] font-semibold text-navy no-underline"
                 >
+                  <TopicLogo
+                    topicId={topic.id}
+                    categoryId={topic.category}
+                    size={40}
+                    className="shrink-0"
+                  />
                   {topicCardTitle(loc.title, topic.id)}
                 </LocaleHrefLink>
               </li>
@@ -288,22 +385,29 @@ function AnatomyBranch({
 }
 
 function HomeTool({
+  id,
   href,
   title,
   blurb,
   locale,
 }: {
+  id: ToolId;
   href: string;
   title: string;
   blurb: string;
-  locale: import("@/i18n/locale").Locale;
+  locale: Locale;
 }) {
   const cls =
-    "flex min-h-14 min-w-0 flex-col justify-center overflow-hidden rounded-xl border border-line bg-card px-3 py-2 no-underline";
+    "home-tool-card flex min-h-14 min-w-0 items-center gap-2.5 overflow-hidden rounded-xl border border-line bg-card px-3 py-2 no-underline";
   const inner = (
     <>
-      <span className="font-semibold leading-snug text-navy">{title}</span>
-      <span className="block w-full truncate text-[0.72rem] text-muted">{blurb}</span>
+      <span className="home-tool-thumb grid size-10 shrink-0 place-items-center rounded-lg bg-iris text-navy">
+        <ToolThumb id={id} />
+      </span>
+      <span className="min-w-0">
+        <span className="block font-semibold leading-snug text-navy">{title}</span>
+        <span className="block w-full truncate text-[0.72rem] text-muted">{blurb}</span>
+      </span>
     </>
   );
   return (
@@ -311,4 +415,161 @@ function HomeTool({
       {inner}
     </SpaHref>
   );
+}
+
+function ToolThumb({ id }: { id: ToolId }) {
+  const common = {
+    viewBox: "0 0 32 32",
+    className: "size-7",
+    "aria-hidden": true as const,
+    focusable: false as const,
+  };
+  switch (id) {
+    case "amsler":
+      return (
+        <svg {...common}>
+          <rect x="5" y="5" width="22" height="22" rx="2" fill="none" stroke="currentColor" strokeWidth="1.8" />
+          <path d="M5 12.5h22M5 19.5h22M12.5 5v22M19.5 5v22" stroke="currentColor" strokeWidth="1.2" />
+          <circle cx="16" cy="16" r="1.6" fill="currentColor" />
+        </svg>
+      );
+    case "iol":
+    case "iolOptics":
+      return (
+        <svg {...common}>
+          <ellipse cx="16" cy="16" rx="10" ry="7" fill="none" stroke="currentColor" strokeWidth="1.8" />
+          <circle cx="16" cy="16" r="3.2" fill="none" stroke="currentColor" strokeWidth="1.6" />
+          <path d="M6 16h3M23 16h3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+      );
+    case "map":
+      return (
+        <svg {...common}>
+          <circle cx="16" cy="16" r="10" fill="none" stroke="currentColor" strokeWidth="1.8" />
+          <circle cx="16" cy="16" r="4" fill="none" stroke="currentColor" strokeWidth="1.6" />
+          <circle cx="16" cy="16" r="1.5" fill="currentColor" />
+        </svg>
+      );
+    case "drops":
+      return (
+        <svg {...common}>
+          <path
+            d="M16 5c0 0 8 9 8 14a8 8 0 1 1-16 0c0-5 8-14 8-14z"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+          />
+        </svg>
+      );
+    case "ask":
+      return (
+        <svg {...common}>
+          <rect x="7" y="5" width="18" height="22" rx="2" fill="none" stroke="currentColor" strokeWidth="1.8" />
+          <path d="M11 11h10M11 16h10M11 21h6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      );
+    case "tunnel":
+      return (
+        <svg {...common}>
+          <circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" strokeWidth="1.8" />
+          <circle cx="16" cy="16" r="5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+        </svg>
+      );
+    case "haze":
+      return (
+        <svg {...common}>
+          <circle cx="16" cy="16" r="8" fill="none" stroke="currentColor" strokeWidth="1.8" />
+          <path d="M6 22c4-3 16-3 20 0" fill="none" stroke="currentColor" strokeWidth="1.6" />
+        </svg>
+      );
+    case "floaters":
+      return (
+        <svg {...common}>
+          <circle cx="16" cy="16" r="10" fill="none" stroke="currentColor" strokeWidth="1.8" />
+          <circle cx="12" cy="14" r="1.4" fill="currentColor" />
+          <circle cx="19" cy="18" r="1.1" fill="currentColor" />
+          <path d="M14 20c2 1 4 0 5-2" fill="none" stroke="currentColor" strokeWidth="1.3" />
+        </svg>
+      );
+    case "halo":
+      return (
+        <svg {...common}>
+          <circle cx="16" cy="16" r="4" fill="none" stroke="currentColor" strokeWidth="1.6" />
+          <circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" strokeWidth="1.4" opacity="0.7" />
+        </svg>
+      );
+    case "warm":
+      return (
+        <svg {...common}>
+          <rect x="8" y="12" width="16" height="12" rx="3" fill="none" stroke="currentColor" strokeWidth="1.8" />
+          <path d="M12 8c0 2 2 2 2 4M18 8c0 2 2 2 2 4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      );
+    case "visit":
+      return (
+        <svg {...common}>
+          <circle cx="16" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="1.7" />
+          <path d="M8 25c1.5-5 14.5-5 16 0" fill="none" stroke="currentColor" strokeWidth="1.7" />
+        </svg>
+      );
+    case "outdoor":
+      return (
+        <svg {...common}>
+          <circle cx="16" cy="16" r="5" fill="none" stroke="currentColor" strokeWidth="1.7" />
+          <path d="M16 5v3M16 24v3M5 16h3M24 16h3M8 8l2 2M22 22l2 2M24 8l-2 2M8 24l2-2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      );
+    case "rx":
+      return (
+        <svg {...common}>
+          <path d="M8 8h12l4 4v12H8z" fill="none" stroke="currentColor" strokeWidth="1.7" />
+          <path d="M20 8v4h4M11 16h10M11 20h7" stroke="currentColor" strokeWidth="1.4" />
+        </svg>
+      );
+    case "procedures":
+      return (
+        <svg {...common}>
+          <circle cx="16" cy="16" r="10" fill="none" stroke="currentColor" strokeWidth="1.8" />
+          <path d="M16 10v12M10 16h12" stroke="currentColor" strokeWidth="1.6" />
+        </svg>
+      );
+    case "palStairs":
+      return (
+        <svg {...common}>
+          <path d="M6 24h6v-5h6v-5h6v-5h4" fill="none" stroke="currentColor" strokeWidth="1.8" />
+        </svg>
+      );
+    case "shallow-ac":
+      return (
+        <svg {...common}>
+          <path d="M6 20c4-10 16-10 20 0" fill="none" stroke="currentColor" strokeWidth="1.8" />
+          <path d="M8 20h16" stroke="currentColor" strokeWidth="1.6" />
+        </svg>
+      );
+    case "tear-film":
+      return (
+        <svg {...common}>
+          <path d="M7 12c4 3 14 3 18 0M7 17c4 3 14 3 18 0M7 22c4 3 14 3 18 0" fill="none" stroke="currentColor" strokeWidth="1.6" />
+        </svg>
+      );
+    case "spectacle-image":
+      return (
+        <svg {...common}>
+          <circle cx="11" cy="16" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.7" />
+          <circle cx="21" cy="16" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.7" />
+          <path d="M16.5 16h-1" stroke="currentColor" strokeWidth="1.7" />
+        </svg>
+      );
+    case "tissue-sections":
+      return (
+        <svg {...common}>
+          <rect x="6" y="8" width="20" height="16" rx="2" fill="none" stroke="currentColor" strokeWidth="1.7" />
+          <path d="M6 16h20M16 8v16" stroke="currentColor" strokeWidth="1.3" />
+        </svg>
+      );
+    default: {
+      const _never: never = id;
+      return _never;
+    }
+  }
 }
