@@ -1,0 +1,287 @@
+import { ChevronDown, Pause, Play } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import audioManifest from "@/data/audio-manifest.json";
+import { useI18n } from "@/i18n";
+import type { UiKey } from "@/i18n/ui";
+import {
+  AUDIO_AUTHORITY_RIBBON,
+  AUDIO_LANGS,
+  AUDIO_SEEK_SECONDS,
+  AUDIO_SPEEDS,
+  clampSeek,
+  formatAudioClock,
+  pickAudioLang,
+  playableSrc,
+  topicAudioTracks,
+  type AudioLang,
+  type AudioManifest,
+  type AudioSpeed,
+} from "@/lib/topic-audio";
+import { cn } from "@/lib/utils";
+
+const LANG_LABEL: Record<AudioLang, UiKey> = {
+  yue: "audioLangYue",
+  cmn: "audioLangCmn",
+  en: "audioLangEn",
+  ja: "audioLangJa",
+};
+
+const SCRIPT_MODULES = import.meta.glob<{ text?: string; default?: { text?: string } }>(
+  "../data/audio-scripts/*/*.json",
+  { eager: true },
+);
+
+function transcriptFor(topicId: string, lang: AudioLang): string | null {
+  const key = `../data/audio-scripts/${lang}/${topicId}.json`;
+  const mod = SCRIPT_MODULES[key];
+  if (!mod) return null;
+  const text = (mod.text ?? mod.default?.text ?? "").trim();
+  return text || null;
+}
+
+function isAudioSpeed(v: number): v is AudioSpeed {
+  return (AUDIO_SPEEDS as readonly number[]).includes(v);
+}
+
+/**
+ * Topic listen-along player. Hidden when the topic has no playable
+ * entry in src/data/audio-manifest.json. Education only — not a test.
+ */
+export function TopicAudioPlayer({ topicId }: { topicId: string }) {
+  const { t, locale } = useI18n();
+  const manifest = audioManifest as AudioManifest;
+  const tracks = topicAudioTracks(manifest, topicId);
+  const localeLang = tracks ? pickAudioLang(tracks, locale) : null;
+
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const [langOverride, setLangOverride] = useState<AudioLang | null>(null);
+  const [playing, setPlaying] = useState(false);
+  const [speed, setSpeed] = useState<AudioSpeed>(1);
+  const [current, setCurrent] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [transcriptOpen, setTranscriptOpen] = useState(false);
+
+  useEffect(() => {
+    setLangOverride(null);
+    setPlaying(false);
+    setCurrent(0);
+    setDuration(0);
+    setTranscriptOpen(false);
+  }, [topicId, locale]);
+
+  const lang =
+    langOverride && tracks && playableSrc(tracks[langOverride])
+      ? langOverride
+      : localeLang;
+  const src = lang && tracks ? playableSrc(tracks[lang]) : null;
+  const transcript = lang ? transcriptFor(topicId, lang) : null;
+
+  useEffect(() => {
+    const el = audioRef.current;
+    if (!el) return;
+    el.pause();
+    setPlaying(false);
+    setCurrent(0);
+    if (src) {
+      el.src = src;
+      el.load();
+    } else {
+      el.removeAttribute("src");
+    }
+  }, [src]);
+
+  useEffect(() => {
+    if (audioRef.current) audioRef.current.playbackRate = speed;
+  }, [speed, src]);
+
+  useEffect(() => {
+    const el = audioRef.current;
+    if (!el) return;
+    const onTime = () => setCurrent(el.currentTime);
+    const onMeta = () => setDuration(Number.isFinite(el.duration) ? el.duration : 0);
+    const onEnded = () => setPlaying(false);
+    const onPlay = () => setPlaying(true);
+    const onPause = () => setPlaying(false);
+    el.addEventListener("timeupdate", onTime);
+    el.addEventListener("loadedmetadata", onMeta);
+    el.addEventListener("ended", onEnded);
+    el.addEventListener("play", onPlay);
+    el.addEventListener("pause", onPause);
+    return () => {
+      el.removeEventListener("timeupdate", onTime);
+      el.removeEventListener("loadedmetadata", onMeta);
+      el.removeEventListener("ended", onEnded);
+      el.removeEventListener("play", onPlay);
+      el.removeEventListener("pause", onPause);
+    };
+  }, [src]);
+
+  const available = useMemo(() => {
+    if (!tracks) return new Set<AudioLang>();
+    return new Set(AUDIO_LANGS.filter((id) => playableSrc(tracks[id])));
+  }, [tracks]);
+
+  if (!tracks || !lang || !src) return null;
+
+  async function togglePlay() {
+    const el = audioRef.current;
+    if (!el) return;
+    if (el.paused) {
+      try {
+        await el.play();
+      } catch {
+        setPlaying(false);
+      }
+    } else {
+      el.pause();
+    }
+  }
+
+  function seekBy(delta: number) {
+    const el = audioRef.current;
+    if (!el) return;
+    const next = clampSeek(el.currentTime, delta, el.duration);
+    el.currentTime = next;
+    setCurrent(next);
+  }
+
+  function changeSpeed(next: number) {
+    if (!isAudioSpeed(next)) return;
+    setSpeed(next);
+    if (audioRef.current) audioRef.current.playbackRate = next;
+  }
+
+  return (
+    <section
+      className="no-print mx-4 mb-4 rounded-lg border border-line bg-card px-3.5 py-3 layout-lg:mx-6"
+      aria-label={t("audioPlayerLabel")}
+    >
+      <p className="text-[0.78rem] font-semibold text-navy">{t("audioPlayerLabel")}</p>
+
+      <div
+        className="mt-2 flex flex-wrap gap-1.5"
+        role="tablist"
+        aria-label={t("audioLangTabs")}
+      >
+        {AUDIO_LANGS.map((id) => {
+          const enabled = available.has(id);
+          const selected = lang === id;
+          return (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={selected}
+              disabled={!enabled}
+              onClick={() => {
+                if (!enabled) return;
+                setLangOverride(id);
+              }}
+              className={cn(
+                "inline-flex min-h-11 items-center rounded-full px-3 text-[0.78rem] font-semibold",
+                selected
+                  ? "bg-navy text-paper"
+                  : "border border-line bg-paper text-navy",
+                !enabled && "cursor-not-allowed opacity-40",
+              )}
+            >
+              {t(LANG_LABEL[id])}
+            </button>
+          );
+        })}
+      </div>
+
+      <audio ref={audioRef} preload="metadata" className="hidden" />
+
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onClick={() => seekBy(-AUDIO_SEEK_SECONDS)}
+          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-line bg-paper px-2.5 text-[0.78rem] font-semibold text-navy"
+          aria-label={t("audioSeekBack")}
+        >
+          −10s
+        </button>
+        <button
+          type="button"
+          onClick={() => void togglePlay()}
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-navy px-3.5 text-[0.85rem] font-semibold text-paper"
+          aria-label={playing ? t("audioPause") : t("audioPlay")}
+        >
+          {playing ? (
+            <Pause className="size-4" aria-hidden />
+          ) : (
+            <Play className="size-4" aria-hidden />
+          )}
+          {playing ? t("audioPause") : t("audioPlay")}
+        </button>
+        <button
+          type="button"
+          onClick={() => seekBy(AUDIO_SEEK_SECONDS)}
+          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-line bg-paper px-2.5 text-[0.78rem] font-semibold text-navy"
+          aria-label={t("audioSeekForward")}
+        >
+          +10s
+        </button>
+        <p className="ml-auto text-[0.75rem] tabular-nums text-muted" aria-live="off">
+          {formatAudioClock(current)} / {formatAudioClock(duration)}
+        </p>
+      </div>
+
+      <div
+        className="mt-2 flex flex-wrap gap-1.5"
+        role="group"
+        aria-label={t("audioSpeed")}
+      >
+        {AUDIO_SPEEDS.map((rate) => (
+          <button
+            key={rate}
+            type="button"
+            onClick={() => changeSpeed(rate)}
+            aria-pressed={speed === rate}
+            className={cn(
+              "inline-flex min-h-11 items-center rounded-full px-3 text-[0.78rem] font-semibold",
+              speed === rate
+                ? "bg-navy text-paper"
+                : "border border-line bg-paper text-navy",
+            )}
+          >
+            {rate}x
+          </button>
+        ))}
+      </div>
+
+      <div className="mt-3">
+        <button
+          type="button"
+          onClick={() => setTranscriptOpen((open) => !open)}
+          aria-expanded={transcriptOpen}
+          className="inline-flex min-h-11 items-center gap-1 text-[0.8rem] font-semibold text-navy"
+        >
+          {t("audioTranscript")}
+          <ChevronDown
+            className={cn("size-4 transition-transform", transcriptOpen && "rotate-180")}
+            aria-hidden
+          />
+        </button>
+        {transcriptOpen ? (
+          <div
+            className="mt-1.5 max-h-56 overflow-y-auto rounded-md border border-line bg-paper px-3 py-2 text-[0.82rem] leading-relaxed text-ink"
+            role="region"
+            aria-label={t("audioTranscript")}
+          >
+            {transcript ? (
+              <p className="whitespace-pre-wrap">{transcript}</p>
+            ) : (
+              <p className="text-muted">{t("audioTranscriptMissing")}</p>
+            )}
+          </div>
+        ) : null}
+      </div>
+
+      <p className="mt-3 text-[0.75rem] font-semibold leading-snug text-navy">
+        {AUDIO_AUTHORITY_RIBBON}
+      </p>
+    </section>
+  );
+}

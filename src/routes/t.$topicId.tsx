@@ -6,6 +6,7 @@ import { TopicBody } from "@/components/topic-body";
 import { TopicRefs } from "@/components/topic-refs";
 import { TopicRelated } from "@/components/topic-related";
 import { TopicToc } from "@/components/topic-toc";
+import { TopicAudioPlayer } from "@/components/topic-audio-player";
 import { HkosVideoCard } from "@/components/hkos-video-card";
 import { EditorialFooter } from "@/components/editorial-footer";
 import { EmergencyShell } from "@/components/emergency-shell";
@@ -181,6 +182,8 @@ function TopicPage() {
           <EmergencyShell />
         </div>
       ) : null}
+      {/* Hidden when this topic has no playable tracks in audio-manifest.json. */}
+      <TopicAudioPlayer topicId={raw.id} />
       <div className="min-w-0 px-4 pb-6 layout-lg:px-6">
         {/* Skip duplicate immediate callout when EmergencyShell already covers A&E. */}
         {seekCareLevel &&
