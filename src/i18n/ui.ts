@@ -1,4 +1,5 @@
 import type { Locale } from "./locale";
+import { toHans } from "./hans.ts";
 
 const zhHant = {
   brand: "護眼學堂",
@@ -617,7 +618,88 @@ const zhHant = {
 
 type Key = keyof typeof zhHant;
 
-const zhHans = zhHant; // filled at runtime via OpenCC so we keep keys in sync
+/**
+ * OpenCC preserves some Cantonese grammar and HK-specific conversion artefacts.
+ * Keep the canonical zh-Hant object untouched and naturalize only this SC pack.
+ */
+const ZH_HANS_NATURAL_REPLACEMENTS: ReadonlyArray<readonly [string, string]> = [
+  ["影片说法≠本站Exact。", "视频所述与本站立场不同。"],
+  ["睇远睇近", "比较看远和看近"],
+  ["揿眼图", "点击眼图"],
+  ["撳眼图", "点击眼图"],
+  ["唔系术后保证", "不是术后保证"],
+  ["食一排药就会好返", "服用一疗程药物后就会好转"],
+  ["症状难察觉易延误", "症状难以察觉，容易延误治疗"],
+  ["及早发现疗效好很多", "及早发现效果更好"],
+  ["先睇下", "先查看"],
+  ["尽快睇眼科医生", "尽快就诊眼科医生"],
+  ["示意同步骤练习", "图示与步骤练习"],
+  ["唔包括", "不包括"],
+  ["示意同练习", "图示与练习"],
+  ["自查唔取代", "自查不能替代"],
+  ["用来同自己昨日比", "用来与自己昨天比较"],
+  ["点选只系本机备忘", "点击仅为本机备忘"],
+  ["本页只系诊所流程教育示意", "本页仅为诊所流程教育图示"],
+  ["不能自动量度边只系主视眼", "不能自动判断哪只眼是主视眼"],
+  ["观察边只眼仍可透过小孔睇到该目标", "观察另一只眼是否仍可透过小孔看到该目标"],
+  ["实际睇到的质素", "实际看到的质量"],
+  ["「唔够清」", "「不够清晰」"],
+  ["点底部分享按钮（方框加箭嘴）", "底部分享按钮（方框加箭头）"],
+  ["点右上角选单", "点击右上角菜单"],
+  ["点选", "选择"],
+  ["萤幕", "屏幕"],
+  ["全屏幕", "全屏"],
+  ["雷射", "激光"],
+  ["阔度", "宽度"],
+  ["一齐", "一起"],
+  ["上载", "上传"],
+  ["连至", "链接至"],
+  ["拿近一点", "靠近一些"],
+  ["本程式", "本应用"],
+  ["主画面", "主屏幕"],
+  ["才冲。", "才冲洗。"],
+  ["边冲边去", "一边冲洗一边前往"],
+  ["一样阔", "一样宽"],
+  ["滑杆", "滑块"],
+  ["视窗", "窗口"],
+  ["调校字体", "调整字体"],
+  ["加到主屏幕后", "添加到主屏幕后"],
+  ["本应用是可安装的网页应用（PWA）", "本应用是可安装的 Web 应用（PWA）"],
+  ["点击仅为本机备忘", "点击记录仅保存在本机"],
+  ["每张卡可改看", "每张卡片可切换查看"],
+  ["细胞画大了，教育示意，不是检查。", "细胞放大后，仅供教育图示，不是检查。"],
+  ["亦不链接至", "也不链接到"],
+  ["拖到", "拖动至"],
+  ["好一点", "稍好一些"],
+  ["质素", "质量"],
+  ["会令", "会导致"],
+  ["夜间吃力", "夜间视物困难"],
+  ["医生或会", "医生可能会"],
+  ["讯息", "信息"],
+  ["纸卡", "卡片"],
+  ["可改瞳孔", "可调整瞳孔"],
+  ["排斥低很多", "排斥风险低很多"],
+  ["成功率相当高", "成功率很高"],
+  ["可翻做十几次", "可以反复操作十几次"],
+  ["依时覆诊", "定时复诊"],
+  ["回诊", "复诊"],
+  ["求医", "就医"],
+  ["当值医生", "值班医生"],
+  ["即日", "当日"],
+  ["或会", "可能会"],
+];
+
+function toNaturalHans(s: string): string {
+  let result = toHans(s);
+  for (const [from, to] of ZH_HANS_NATURAL_REPLACEMENTS) {
+    result = result.replaceAll(from, to);
+  }
+  return result;
+}
+
+const zhHans = Object.fromEntries(
+  Object.entries(zhHant).map(([key, value]) => [key, toNaturalHans(value)]),
+) as Record<Key, string>;
 
 const en: Record<Key, string> = {
   brand: "Eye School",
@@ -699,19 +781,19 @@ const en: Record<Key, string> = {
   hkosThumbAlt: "Video thumbnail: {title}",
   hkosSoftLabel: "Video wording vs this site’s position",
   hkosSoftMyopia:
-    "What the video says ≠ this site’s Exact position. The HKOS video may discuss home use of repeated low-level red light (RLRL) and higher “effectiveness” round numbers; this site does not treat that video as authoritative. This site’s position: devices such as repeated low-level red light — long-term safety (including the macula) remains debated; do not buy them for home use on your own; this site does not present them as an “emerging effective therapy”. Whether to use them can only be assessed by an ophthalmology specialist. See this page’s sections on optical defocus / other methods.",
+    "The video’s wording differs from this site’s position. The HKOS video may discuss home use of repeated low-level red light (RLRL) and higher “effectiveness” round numbers; this site does not treat that video as authoritative. This site’s position: devices such as repeated low-level red light — long-term safety (including the macula) remains debated; do not buy them for home use on your own; this site does not present them as an “emerging effective therapy”. Whether to use them can only be assessed by an ophthalmology specialist. See this page’s sections on optical defocus / other methods.",
   hkosSoftRvo:
-    "What the video says ≠ this site’s Exact position. The HKOS video may mention that vision “can fully recover” after timely treatment; this site does not treat that video as authoritative. This site’s position: injection intervals and whether laser is used depend on OCT and the fundus; return of vision to the pre-occlusion level cannot be guaranteed. See this page’s treatment / prognosis sections.",
+    "The video’s wording differs from this site’s position. The HKOS video may mention that vision “can fully recover” after timely treatment; this site does not treat that video as authoritative. This site’s position: injection intervals and whether laser is used depend on OCT and the fundus; return of vision to the pre-occlusion level cannot be guaranteed. See this page’s treatment / prognosis sections.",
   hkosSoftGlaucoma:
-    "What the video says ≠ this site’s Exact position. In acute angle-closure education, the HKOS video may mention that vision “can recover / reverse” after timely care — this site does not treat that video as authoritative, and does not adopt that claim. This site’s more conservative position: lost visual field and optic-nerve fibres cannot be restored; the goal of glaucoma care is to slow worsening — not to cure, and not to guarantee recovery. If acute-attack signs appear (severe pain, headache, vomiting, rainbow halos, sudden vision drop) → go to A&E / call 999 immediately; do not wait for a private clinic to open, and do not self-medicate. See this page’s glaucoma / acute angle-closure sections.",
+    "The video’s wording differs from this site’s position. In acute angle-closure education, the HKOS video may mention that vision “can recover / reverse” after timely care — this site does not treat that video as authoritative, and does not adopt that claim. This site’s more conservative position: lost visual field and optic-nerve fibres cannot be restored; the goal of glaucoma care is to slow worsening — not to cure, and not to guarantee recovery. If acute-attack signs appear (severe pain, headache, vomiting, rainbow halos, sudden vision drop) → go to A&E / call 999 immediately; do not wait for a private clinic to open, and do not self-medicate. See this page’s glaucoma / acute angle-closure sections.",
   hkosSoftOpticNeuritis:
-    "What the video says ≠ this site’s Exact position. The HKOS video may discuss steroid dose schedules, immunomodulating drugs, and round numbers such as “most / more than half of typical optic neuritis later develop multiple sclerosis”; this site does not treat that video as authoritative, and does not turn video wording into a prescription or personal risk. This site’s position: acute monocular vision drop, pain on eye movement, or colours becoming washed / grey → seek ophthalmic assessment promptly (usually the same day); whether medicine, imaging or blood tests are used can only be decided by a doctor. Published trial figures (e.g. ONTT) are not your personal prognosis.",
+    "The video’s wording differs from this site’s position. The HKOS video may discuss steroid dose schedules, immunomodulating drugs, and round numbers such as “most / more than half of typical optic neuritis later develop multiple sclerosis”; this site does not treat that video as authoritative, and does not turn video wording into a prescription or personal risk. This site’s position: acute monocular vision drop, pain on eye movement, or colours becoming washed / grey → seek ophthalmic assessment promptly (usually the same day); whether medicine, imaging or blood tests are used can only be decided by a doctor. Published trial figures (e.g. ONTT) are not your personal prognosis.",
   hkosSoftCornealTransplant:
-    "What the video says ≠ this site’s Exact position. The HKOS video title / content may stress that “success depends entirely on aftercare”, that lamellar surgery has “much lower rejection”, or that “success rates are very high / can be redone a dozen times”; this site does not treat that video as authoritative. This site’s position: aftercare and timely review matter a lot, but graft survival also depends on the original disease, vascularisation, prior rejection, surgery type and other factors — registry figures are not your personal prognosis, and not a clinic success rate. RSVP warning symptoms → return promptly / seek urgent assessment.",
+    "The video’s wording differs from this site’s position. The HKOS video title / content may stress that “success depends entirely on aftercare”, that lamellar surgery has “much lower rejection”, or that “success rates are very high / can be redone a dozen times”; this site does not treat that video as authoritative. This site’s position: aftercare and timely review matter a lot, but graft survival also depends on the original disease, vascularisation, prior rejection, surgery type and other factors — registry figures are not your personal prognosis, and not a clinic success rate. RSVP warning symptoms → return promptly / seek urgent assessment.",
   hkosSoftNystagmus:
-    "What the video says ≠ this site’s Exact position. The HKOS video may mention vestibular neuritis “getting better after a short course of medicine”, canalith-repositioning manoeuvres, or that after eye-muscle surgery “shaking lessens / vision may improve”; this site does not treat that video as authoritative, and does not guarantee treatment timelines. This site’s position: nystagmus has many causes (infantile vs acquired); new, asymmetric, or nystagmus with diplopia / severe vertigo / neurological signs needs prompt assessment. Whether medicines, repositioning manoeuvres or surgery are used can only be decided by a doctor.",
+    "The video’s wording differs from this site’s position. The HKOS video may mention vestibular neuritis “getting better after a short course of medicine”, canalith-repositioning manoeuvres, or that after eye-muscle surgery “shaking lessens / vision may improve”; this site does not treat that video as authoritative, and does not guarantee treatment timelines. This site’s position: nystagmus has many causes (infantile vs acquired); new, asymmetric, or nystagmus with diplopia / severe vertigo / neurological signs needs prompt assessment. Whether medicines, repositioning manoeuvres or surgery are used can only be decided by a doctor.",
   hkosSoftOcularTumours:
-    "What the video says ≠ this site’s Exact position. The HKOS video title may stress that “symptoms are hard to notice and treatment is easily delayed”, or strong contrasts such as “early detection works much better / saves life and sight”; this site does not treat that video as authoritative, and does not use scare advertising. This site’s position: eyelid / orbital / intraocular lumps may be benign or malignant; progressive mass, lash loss, diplopia, leukocoria, or new childhood strabismus → seek ophthalmic assessment promptly. Goals and options depend on tumour type and stage — published trial / registry results are not your personal prognosis, and this site does not guarantee cure.",
+    "The video’s wording differs from this site’s position. The HKOS video title may stress that “symptoms are hard to notice and treatment is easily delayed”, or strong contrasts such as “early detection works much better / saves life and sight”; this site does not treat that video as authoritative, and does not use scare advertising. This site’s position: eyelid / orbital / intraocular lumps may be benign or malignant; progressive mass, lash loss, diplopia, leukocoria, or new childhood strabismus → seek ophthalmic assessment promptly. Goals and options depend on tumour type and stage — published trial / registry results are not your personal prognosis, and this site does not guarantee cure.",
   a11yLink: "Accessibility statement",
   a11yTitle: "Accessibility statement",
   a11yIntro:
@@ -1347,19 +1429,19 @@ const ja: Record<Key, string> = {
   hkosThumbAlt: "動画サムネイル：{title}",
   hkosSoftLabel: "動画の言い方と本サイトの立場",
   hkosSoftMyopia:
-    "動画の言い方≠本サイトのExact。HKOS動画は反復低強度赤光（RLRL）の家庭使用や、より高い「有効」の目安に触れることがあります；本サイトはその動画を基準にしません。本サイトの立場：反復低強度赤光などの機器——黄斑を含む長期安全性はなお議論があり、自分で買って家庭使用すべきではありません；「新興の有効療法」としては書きません。採用可否は眼科専門医のみが評価できます。本頁の「光学的デフォーカス／その他の方法」関連段落を参照。",
+    "動画の表現は本サイトの立場と異なります。HKOS動画は反復低強度赤光（RLRL）の家庭使用や、より高い「有効」の目安に触れることがあります；本サイトはその動画を基準にしません。本サイトの立場：反復低強度赤光などの機器——黄斑を含む長期安全性はなお議論があり、自分で買って家庭使用すべきではありません；「新興の有効療法」としては書きません。採用可否は眼科専門医のみが評価できます。本頁の「光学的デフォーカス／その他の方法」関連段落を参照。",
   hkosSoftRvo:
-    "動画の言い方≠本サイトのExact。HKOS動画は、適時治療後に視力が「完全に回復しうる」と述べることがあります；本サイトはその動画を基準にしません。本サイトの立場：注射間隔とレーザーの要否はOCTと眼底で決まり、閉塞前の視力に戻ることは保証できません。本頁の治療／予後関連段落を参照。",
+    "動画の表現は本サイトの立場と異なります。HKOS動画は、適時治療後に視力が「完全に回復しうる」と述べることがあります；本サイトはその動画を基準にしません。本サイトの立場：注射間隔とレーザーの要否はOCTと眼底で決まり、閉塞前の視力に戻ることは保証できません。本頁の治療／予後関連段落を参照。",
   hkosSoftGlaucoma:
-    "動画の言い方≠本サイトのExact。HKOS動画は急性閉塞隅角の教育で、適時受診後に視力が「回復／逆転しうる」と述べることがあります——本サイトはその動画を基準にせず、その言い方も採りません。本サイトのより保守的な立場：失われた視野と視神経線維は復元できません；緑内障の治療目標は悪化を遅らせることであり、治癒でも、回復の保証でもありません。急性発作の徴候（激痛、頭痛、嘔吐、虹視、視力急低下）があれば→直ちに救急／999。私的クリニックの開院を待たず、自己判断で薬を使わないでください。本頁の緑内障／急性閉塞隅角関連段落を参照。",
+    "動画の表現は本サイトの立場と異なります。HKOS動画は急性閉塞隅角の教育で、適時受診後に視力が「回復／逆転しうる」と述べることがあります——本サイトはその動画を基準にせず、その言い方も採りません。本サイトのより保守的な立場：失われた視野と視神経線維は復元できません；緑内障の治療目標は悪化を遅らせることであり、治癒でも、回復の保証でもありません。急性発作の徴候（激痛、頭痛、嘔吐、虹視、視力急低下）があれば→直ちに救急／999。私的クリニックの開院を待たず、自己判断で薬を使わないでください。本頁の緑内障／急性閉塞隅角関連段落を参照。",
   hkosSoftOpticNeuritis:
-    "動画の言い方≠本サイトのExact。HKOS動画はステロイドの用量日程、免疫調節薬、および「典型的視神経炎の多く／半数以上がその後多発性硬化症になる」などの概数に触れることがあります；本サイトはその動画を基準にせず、動画の言い方を処方や個人リスクにはしません。本サイトの立場：急性の片眼視力急低下、眼球運動時痛、色が薄く／灰色になる → できるだけ早く（通常当日）眼科評価；薬・画像・採血の要否は医師のみが決めます。公開試験（例：ONTT）の数字はあなたの個人予後ではありません。",
+    "動画の表現は本サイトの立場と異なります。HKOS動画はステロイドの用量日程、免疫調節薬、および「典型的視神経炎の多く／半数以上がその後多発性硬化症になる」などの概数に触れることがあります；本サイトはその動画を基準にせず、動画の言い方を処方や個人リスクにはしません。本サイトの立場：急性の片眼視力急低下、眼球運動時痛、色が薄く／灰色になる → できるだけ早く（通常当日）眼科評価；薬・画像・採血の要否は医師のみが決めます。公開試験（例：ONTT）の数字はあなたの個人予後ではありません。",
   hkosSoftCornealTransplant:
-    "動画の言い方≠本サイトのExact。HKOS動画のタイトル／内容は「成功は術後ケア次第」、層状手術は「拒絶がかなり低い」、「成功率はかなり高い／十数回やり直せる」などの言い方を強調することがあります；本サイトはその動画を基準にしません。本サイトの立場：術後ケアと定期受診はとても重要ですが、移植片の生着は原疾患、血管化、既往の拒絶、手術の種類など多因子にも左右されます——公開レジストリの数字はあなたの個人予後でも、クリニックの成功率でもありません。RSVP警告症状があれば → 速やかに再診／救急評価。",
+    "動画の表現は本サイトの立場と異なります。HKOS動画のタイトル／内容は「成功は術後ケア次第」、層状手術は「拒絶がかなり低い」、「成功率はかなり高い／十数回やり直せる」などの言い方を強調することがあります；本サイトはその動画を基準にしません。本サイトの立場：術後ケアと定期受診はとても重要ですが、移植片の生着は原疾患、血管化、既往の拒絶、手術の種類など多因子にも左右されます——公開レジストリの数字はあなたの個人予後でも、クリニックの成功率でもありません。RSVP警告症状があれば → 速やかに再診／救急評価。",
   hkosSoftNystagmus:
-    "動画の言い方≠本サイトのExact。HKOS動画は前庭神経炎が「薬を一通り飲めば治る」、耳石置換手技、眼筋手術後に「振戦が減る／視力が上がりうる」などに触れることがあります；本サイトはその動画を基準にせず、効果の期間も保証しません。本サイトの立場：眼振の原因は多様（乳幼児型 vs 後天型）；新規出現、非対称、複視／激しいめまい／神経症状を伴う場合は速やかな評価が必要です。薬、置換手技、手術の要否は医師のみが決めます。",
+    "動画の表現は本サイトの立場と異なります。HKOS動画は前庭神経炎が「薬を一通り飲めば治る」、耳石置換手技、眼筋手術後に「振戦が減る／視力が上がりうる」などに触れることがあります；本サイトはその動画を基準にせず、効果の期間も保証しません。本サイトの立場：眼振の原因は多様（乳幼児型 vs 後天型）；新規出現、非対称、複視／激しいめまい／神経症状を伴う場合は速やかな評価が必要です。薬、置換手技、手術の要否は医師のみが決めます。",
   hkosSoftOcularTumours:
-    "動画の言い方≠本サイトのExact。HKOS動画のタイトルは「症状に気づきにくく治療が遅れやすい」、また「早期発見で効果がかなり良い／命と眼を守る」などの強い対比に触れることがあります；本サイトはその動画を基準にせず、威嚇的な広告もしません。本サイトの立場：眼瞼／眼窩／眼内の腫瘤は良性も悪性もあり得ます；進行性の腫瘤、睫毛脱落、複視、白瞳反射、小児の新しい斜視など → できるだけ早く眼科評価。治療目標と選択は腫瘍の種類と病期により異なります——公開試験／レジストリの結果はあなたの個人予後ではなく、本サイトは治癒を保証しません。",
+    "動画の表現は本サイトの立場と異なります。HKOS動画のタイトルは「症状に気づきにくく治療が遅れやすい」、また「早期発見で効果がかなり良い／命と眼を守る」などの強い対比に触れることがあります；本サイトはその動画を基準にせず、威嚇的な広告もしません。本サイトの立場：眼瞼／眼窩／眼内の腫瘤は良性も悪性もあり得ます；進行性の腫瘤、睫毛脱落、複視、白瞳反射、小児の新しい斜視など → できるだけ早く眼科評価。治療目標と選択は腫瘍の種類と病期により異なります——公開試験／レジストリの結果はあなたの個人予後ではなく、本サイトは治癒を保証しません。",
   a11yLink: "アクセシビリティ声明",
   a11yTitle: "アクセシビリティ声明",
   a11yIntro:
