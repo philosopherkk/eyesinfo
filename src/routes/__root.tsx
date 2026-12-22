@@ -9,6 +9,8 @@ import { Analytics } from "@vercel/analytics/react";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { AppShell } from "@/components/app-shell";
+import { BackToTop } from "@/components/back-to-top";
+import { HeaderClearance } from "@/components/header-clearance";
 import { LangSearchSync } from "@/components/lang-search-sync";
 import appCss from "../styles.css?url";
 import { PUBLIC_ORIGIN, COPYRIGHT_LINE, COPYRIGHT_YEAR, COPYRIGHT_HOLDER } from "@/lib/site";
@@ -115,6 +117,8 @@ function Root() {
           <AppShell>
             <Outlet />
           </AppShell>
+          <HeaderClearance />
+          <BackToTop />
         </AuthProvider>
         {/* Vercel Web Analytics only — cookieless, same-origin /_vercel/insights */}
         <Analytics />

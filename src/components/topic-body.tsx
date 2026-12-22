@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { ChevronDown } from "lucide-react";
 import type { Block } from "@/data/topics";
 import { getTopic, TOPICS } from "@/data/topics";
 import { TOOLS } from "@/data/tools";
@@ -71,6 +72,8 @@ type BodyChrome = {
   mythLabel: string;
   factLabel: string;
   mythSource: string;
+  viewFact: string;
+  collapseFact: string;
 };
 
 const BODY_CHROME_HANT: BodyChrome = {
@@ -81,6 +84,8 @@ const BODY_CHROME_HANT: BodyChrome = {
   mythLabel: "迷思（頁內已點名）",
   factLabel: "事實（本頁已覆核原文）",
   mythSource: "只整理本頁已經否定的說法；事實用本頁原文，不是新的醫學主張。",
+  viewFact: "查看事實",
+  collapseFact: "收起",
 };
 
 const BODY_CHROME: Record<Locale, BodyChrome> = {
@@ -93,6 +98,8 @@ const BODY_CHROME: Record<Locale, BodyChrome> = {
     mythLabel: toHans("迷思（頁內已點名）"),
     factLabel: toHans("事實（本頁已覆核原文）"),
     mythSource: toHans(BODY_CHROME_HANT.mythSource),
+    viewFact: toHans(BODY_CHROME_HANT.viewFact),
+    collapseFact: toHans(BODY_CHROME_HANT.collapseFact),
   },
   en: {
     progress: "Reading progress",
@@ -103,6 +110,8 @@ const BODY_CHROME: Record<Locale, BodyChrome> = {
     factLabel: "Fact (reviewed sentence on this page)",
     mythSource:
       "Only a belief this page already rejects is restated. The fact is that page’s own sentence — not a new medical claim.",
+    viewFact: "View the fact",
+    collapseFact: "Close",
   },
   ja: {
     progress: "読了の進み",
@@ -113,6 +122,8 @@ const BODY_CHROME: Record<Locale, BodyChrome> = {
     factLabel: "事実（この頁の確認済み原文）",
     mythSource:
       "この頁がすでに否定している言い方だけを整理します。事実はこの頁の原文で、新しい医学的主張ではありません。",
+    viewFact: "事実を見る",
+    collapseFact: "閉じる",
   },
 };
 
@@ -216,7 +227,7 @@ function MythFactCards({
     <section className="topic-myth-list" aria-labelledby="topic-myth-title">
       <h2
         id="topic-myth-title"
-        className="text-[0.95rem] font-semibold tracking-tight text-navy layout-lg:text-[1.05rem]"
+        className="topic-heading-anchor text-[0.95rem] font-semibold tracking-tight text-navy layout-lg:text-[1.05rem]"
       >
         {chrome.mythTitle}
       </h2>
@@ -225,9 +236,16 @@ function MythFactCards({
         {cards.map((card) => (
           <details key={`${card.myth}-${card.fact}`} className="topic-myth-card">
             <summary className="topic-myth-summary">
-              <span className="topic-myth-kicker">{chrome.mythLabel}</span>
-              <span className="mt-0.5 block text-[0.88rem] font-semibold leading-snug text-navy">
-                {card.myth}
+              <span className="topic-myth-summary-main">
+                <span className="topic-myth-kicker">{chrome.mythLabel}</span>
+                <span className="mt-0.5 block text-[0.88rem] font-semibold leading-snug text-navy">
+                  {card.myth}
+                </span>
+              </span>
+              <span className="topic-myth-cue">
+                <ChevronDown className="topic-myth-chevron size-4" aria-hidden />
+                <span className="topic-myth-cue-closed">{chrome.viewFact}</span>
+                <span className="topic-myth-cue-open">{chrome.collapseFact}</span>
               </span>
             </summary>
             <div className="topic-myth-fact">
@@ -308,7 +326,7 @@ export function TopicBody({
         const heading = (
           <h2
             id={id}
-            className="scroll-mt-20 pt-1 text-[0.95rem] font-semibold tracking-tight text-navy layout-lg:text-[1.05rem]"
+            className="topic-heading-anchor pt-1 text-[0.95rem] font-semibold tracking-tight text-navy layout-lg:text-[1.05rem]"
           >
             {block.text}
           </h2>
@@ -328,7 +346,7 @@ export function TopicBody({
           <h2
             key={i}
             id={id}
-            className="scroll-mt-20 pt-1 text-[0.95rem] font-semibold tracking-tight text-navy layout-lg:text-[1.05rem]"
+            className="topic-heading-anchor pt-1 text-[0.95rem] font-semibold tracking-tight text-navy layout-lg:text-[1.05rem]"
           >
             {block.text}
           </h2>
@@ -430,7 +448,7 @@ export function TopicBody({
       <ReadingProgressBar target={articleEl} label={chrome.progress} />
       {nodes}
       <MythFactCards cards={mythCards} chrome={chrome} />
-      {topicId ? <TopicQuiz topicId={topicId} /> : null}
+      {topicId ? <TopicQuiz key={topicId} topicId={topicId} /> : null}
     </div>
   );
 }

@@ -1,8 +1,8 @@
-import { Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
 import type { Topic } from "@/data/topics";
 import { topicCardTitle } from "@/data/topics";
 import { TopicLogo } from "@/components/topic-logo";
+import { LocaleHrefLink } from "@/components/locale-href";
 import { useLocalizedTopic } from "@/i18n";
 import { cn } from "@/lib/utils";
 
@@ -17,9 +17,8 @@ export function TopicRow({
   const cardTitle = topicCardTitle(loc.title, topic.id);
   const sub = loc.meta || loc.tag;
   return (
-    <Link
-      to="/t/$topicId"
-      params={{ topicId: topic.id }}
+    <LocaleHrefLink
+      path={`/t/${topic.id}`}
       className={cn(
         "flex items-center gap-3 border-b border-line px-4 py-3.5 no-underline last:border-b-0",
         "layout-lg:rounded-xl layout-lg:border layout-lg:border-line layout-lg:bg-card layout-lg:last:border-b",
@@ -47,6 +46,6 @@ export function TopicRow({
         </span>
       ) : null}
       <ChevronRight className="size-4 shrink-0 text-faint" />
-    </Link>
+    </LocaleHrefLink>
   );
 }

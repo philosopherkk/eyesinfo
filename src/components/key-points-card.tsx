@@ -15,7 +15,7 @@ export function KeyPointsCard({ points }: { points: string[] }) {
     >
       <h2
         id="topic-key-points-title"
-        className="text-[0.9rem] font-semibold tracking-tight text-navy"
+        className="topic-heading-anchor text-[0.9rem] font-semibold tracking-tight text-navy"
       >
         {t("keyPointsTitle")}
       </h2>

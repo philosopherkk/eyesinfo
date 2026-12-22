@@ -25,6 +25,16 @@
   }
 }
 
+:root {
+  --header-h: 6.25rem;
+}
+
+.topic-heading-anchor,
+h2[id],
+#home-topics {
+  scroll-margin-top: calc(var(--header-h, 6.25rem) + 0.75rem);
+}
+
 /* Daylight tokens = live education paper look (authoritative). */
 @theme {
   --color-ink: #1a2433;
@@ -220,10 +230,49 @@ section[aria-labelledby="topic-key-points-title"] h2 {
 .topic-myth-summary {
   cursor: pointer;
   list-style: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
   padding: 0.75rem 0.9rem;
 }
 .topic-myth-summary::-webkit-details-marker {
   display: none;
+}
+.topic-myth-summary-main {
+  min-width: 0;
+  flex: 1;
+}
+.topic-myth-cue {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.15rem;
+  color: var(--color-navy);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.topic-myth-cue-open {
+  display: none;
+}
+.topic-myth-card[open] .topic-myth-cue-closed {
+  display: none;
+}
+.topic-myth-card[open] .topic-myth-cue-open {
+  display: inline;
+}
+.topic-myth-chevron {
+  flex: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .topic-myth-chevron {
+    transition: transform 140ms ease;
+  }
+}
+.topic-myth-card[open] .topic-myth-chevron {
+  transform: rotate(180deg);
 }
 .topic-myth-kicker,
 .topic-fact-kicker {
@@ -244,6 +293,32 @@ section[aria-labelledby="topic-key-points-title"] h2 {
 @media (prefers-reduced-motion: reduce) {
   .topic-read-progress-fill {
     transition: none;
+  }
+  .topic-myth-chevron {
+    transition: none;
+  }
+}
+
+.back-to-top {
+  position: fixed;
+  right: max(0.85rem, env(safe-area-inset-right, 0px));
+  bottom: calc(4.85rem + env(safe-area-inset-bottom, 0px));
+  z-index: 25;
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: var(--color-card);
+  padding: 0.45rem 0.9rem;
+  color: var(--color-navy);
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--color-navy) 12%, transparent);
+}
+@media (width >= 64rem) {
+  :root:not([data-layout="mobile"]) .back-to-top {
+    right: max(1.25rem, calc((100vw - 64rem) / 2 + 1.25rem));
   }
 }
 
@@ -619,6 +694,18 @@ html[data-theme="dark"] .home-tool-card {
   }
   .print-only {
     display: block !important;
+  }
+  .back-to-top {
+    display: none !important;
+  }
+  details.topic-myth-card {
+    break-inside: avoid;
+  }
+  details.topic-myth-card > .topic-myth-fact {
+    display: block !important;
+  }
+  .topic-myth-cue {
+    display: none !important;
   }
   .home-fact-card,
   .home-chip,

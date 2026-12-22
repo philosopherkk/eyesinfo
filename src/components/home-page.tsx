@@ -82,10 +82,20 @@ const QUICK_PICK_IDS = [
 
 type HomeChrome = {
   quickPicks: string;
+  topicCount: string;
+  expandTopics: string;
+  collapseTopics: string;
+  expandShort: string;
+  collapseShort: string;
 };
 
 const HOME_CHROME_HANT: HomeChrome = {
   quickPicks: "快速找專題",
+  topicCount: "{n} 則",
+  expandTopics: "展開「{title}」專題列表",
+  collapseTopics: "收合「{title}」專題列表",
+  expandShort: "展開",
+  collapseShort: "收合",
 };
 
 function homeChrome(locale: Locale): HomeChrome {
@@ -93,16 +103,45 @@ function homeChrome(locale: Locale): HomeChrome {
     case "zh-Hant":
       return HOME_CHROME_HANT;
     case "zh-Hans":
-      return { quickPicks: toHans(HOME_CHROME_HANT.quickPicks) };
+      return {
+        quickPicks: toHans(HOME_CHROME_HANT.quickPicks),
+        topicCount: toHans(HOME_CHROME_HANT.topicCount),
+        expandTopics: toHans(HOME_CHROME_HANT.expandTopics),
+        collapseTopics: toHans(HOME_CHROME_HANT.collapseTopics),
+        expandShort: toHans(HOME_CHROME_HANT.expandShort),
+        collapseShort: toHans(HOME_CHROME_HANT.collapseShort),
+      };
     case "en":
-      return { quickPicks: "Quick topic picks" };
+      return {
+        quickPicks: "Quick topic picks",
+        topicCount: "{n} topics",
+        expandTopics: "Expand the {title} topic list",
+        collapseTopics: "Collapse the {title} topic list",
+        expandShort: "Expand",
+        collapseShort: "Collapse",
+      };
     case "ja":
-      return { quickPicks: "解説をすぐ探す" };
+      return {
+        quickPicks: "解説をすぐ探す",
+        topicCount: "{n} 件",
+        expandTopics: "「{title}」の解説一覧を開く",
+        collapseTopics: "「{title}」の解説一覧を閉じる",
+        expandShort: "開く",
+        collapseShort: "閉じる",
+      };
     default: {
       const _never: never = locale;
       return _never;
     }
   }
+}
+
+function fillHome(template: string, vars: Record<string, string | number>): string {
+  let out = template;
+  for (const [key, value] of Object.entries(vars)) {
+    out = out.replaceAll(`{${key}}`, String(value));
+  }
+  return out;
 }
 
 export function HomePage() {
@@ -253,6 +292,7 @@ export function HomePage() {
               topics={topicsForHub(cat.id)}
               open={openBranch === cat.id}
               locale={locale}
+              chrome={chrome}
               onToggle={() =>
                 setOpenBranch((current) => (current === cat.id ? null : (cat.id as AnatomyHomeBranchId)))
               }
@@ -272,23 +312,6 @@ export function HomePage() {
         </div>
       </section>
 
-      <p className="mx-4 mt-6 mb-4 text-[0.75rem] leading-relaxed text-muted layout-lg:mx-6">
-        <LocaleHrefLink path="/legal" className="text-navy underline">
-          {t("legalLink")}
-        </LocaleHrefLink>
-        <span aria-hidden="true"> · </span>
-        <LocaleHrefLink path="/privacy" className="text-navy underline">
-          {t("privacyLink")}
-        </LocaleHrefLink>
-        <span aria-hidden="true"> · </span>
-        <LocaleHrefLink path="/accessibility" className="text-navy underline">
-          {t("a11yLink")}
-        </LocaleHrefLink>
-        <span aria-hidden="true"> · </span>
-        <LocaleHrefLink path="/resources" className="text-navy underline">
-          {t("resourcesLink")}
-        </LocaleHrefLink>
-      </p>
     </div>
   );
 }
@@ -315,6 +338,7 @@ function AnatomyBranch({
   topics,
   open,
   locale,
+  chrome,
   onToggle,
 }: {
   id: AnatomyHomeBranchId;
@@ -323,9 +347,13 @@ function AnatomyBranch({
   topics: Topic[];
   open: boolean;
   locale: Locale;
+  chrome: HomeChrome;
   onToggle: () => void;
 }) {
   const listId = `anatomy-topics-${id}`;
+  const toggleLabel = fillHome(open ? chrome.collapseTopics : chrome.expandTopics, {
+    title,
+  });
   return (
     <div
       id={`anatomy-branch-${id}`}
@@ -342,19 +370,27 @@ function AnatomyBranch({
             className="home-cat-emblem shrink-0"
           />
           <span className="min-w-0">
-            <span className="block font-semibold">{title}</span>
+            <span className="flex flex-wrap items-center gap-2">
+              <span className="font-semibold">{title}</span>
+              <span className="rounded-full bg-paper/15 px-2 py-0.5 text-[0.68rem] font-semibold text-paper">
+                {fillHome(chrome.topicCount, { n: topics.length })}
+              </span>
+            </span>
             <span className="mt-0.5 block text-[0.78rem] text-paper/70">{subtitle}</span>
           </span>
         </LocaleHrefLink>
         <button
           type="button"
-          className="grid w-12 shrink-0 place-items-center text-paper/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
+          className="flex w-[4.25rem] shrink-0 flex-col items-center justify-center gap-0.5 px-1 text-paper/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
           aria-expanded={open}
           aria-controls={listId}
-          aria-label={title}
+          aria-label={toggleLabel}
           onClick={onToggle}
         >
-          <ChevronRight className={open ? "size-5 rotate-90" : "size-5"} />
+          <ChevronRight className={open ? "size-5 rotate-90" : "size-5"} aria-hidden />
+          <span className="text-[0.65rem] font-semibold leading-none">
+            {open ? chrome.collapseShort : chrome.expandShort}
+          </span>
         </button>
       </div>
       {topics.length > 0 ? (
