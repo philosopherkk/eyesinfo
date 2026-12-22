@@ -4,303 +4,303 @@
     "d1": {
       "yue": {
         "src": "/audio/yue/d1.m4a",
-        "hash": "4d7d63242582449d9e299bcc227d926c87d9b48bebbfd4e96289cf26655b17e7",
-        "bytes": 302817,
-        "durationSec": 96.648,
+        "hash": "847dd5fd0136ddc3adbda62dc50b67fad43291035c75199e4bc8ec3cc951eabb",
+        "bytes": 242622,
+        "durationSec": 76.704,
         "engine": "edge-tts"
       },
       "cmn": {
         "src": "/audio/cmn/d1.m4a",
-        "hash": "ce5aca0df26251296f453f87dc9940bba1e6d3d3b43a1407a1b9777c0ba0d473",
-        "bytes": 225865,
-        "durationSec": 70.44,
+        "hash": "df1dc26eef0ec0944f6e7e36ff88a2b2a284faea1d452a0c159c896f145540fd",
+        "bytes": 180421,
+        "durationSec": 57.072,
         "engine": "edge-tts"
       },
       "en": {
         "src": "/audio/en/d1.m4a",
-        "hash": "e6a192a11017da8baa3f0e7150d25a7f61e40053ef8403b244fda7a09e794b41",
-        "bytes": 244260,
-        "durationSec": 77.352,
+        "hash": "3c8018de04250379b188d8fc410c3c0b20ac5cf1244c6aef915138d37ffad871",
+        "bytes": 198854,
+        "durationSec": 63.48,
         "engine": "edge-tts"
       },
       "ja": {
         "src": "/audio/ja/d1.m4a",
-        "hash": "8d86a16751043849e2b6779ed8f6c5a2ac506b7b0f64f69bbe39897466a433ba",
-        "bytes": 331825,
-        "durationSec": 105.216,
+        "hash": "68c1b19f1da1f0a1482be8a28a8a0526030a0dd45b3f8aa93b0e09889ea86932",
+        "bytes": 252319,
+        "durationSec": 80.232,
         "engine": "edge-tts"
       }
     },
     "d2": {
       "yue": {
         "src": "/audio/yue/d2.m4a",
-        "hash": "43c9afebd3a5540b24c8cfcd23a56d0f4fd6708f359f4ad66b44127033697e0a",
-        "bytes": 324285,
-        "durationSec": 103.224,
+        "hash": "40307b727024c489922629d4b4a3f167e4fca902c2348ad123f3a2b205e09392",
+        "bytes": 304912,
+        "durationSec": 97.2,
         "engine": "edge-tts"
       },
       "cmn": {
         "src": "/audio/cmn/d2.m4a",
-        "hash": "be25275589879b4bd4026aa746b891af9c002e7d28454dc9016c8f978dc79536",
-        "bytes": 238855,
-        "durationSec": 74.904,
+        "hash": "11f73cad9283e8ea7515bc4a004c1663d2e5de15fa9daeda821fdb0a0e96f6f6",
+        "bytes": 229629,
+        "durationSec": 71.64,
         "engine": "edge-tts"
       },
       "en": {
         "src": "/audio/en/d2.m4a",
-        "hash": "40c18a2a6960e7ab08ceff1d08ebcebfcf266ab5d8c52f023862c3a3dc952758",
-        "bytes": 265916,
-        "durationSec": 84.432,
+        "hash": "2be9e2381cc3544fff75cf52c0719a69cb86a0fd9e0fb17f2882fcd25ea4d8a3",
+        "bytes": 257229,
+        "durationSec": 81.312,
         "engine": "edge-tts"
       },
       "ja": {
         "src": "/audio/ja/d2.m4a",
-        "hash": "2c57e8d92fc1e068862ca1a10a9df196752ae712b49e14bee31ac601015e1f12",
-        "bytes": 368516,
-        "durationSec": 116.952,
+        "hash": "1c14ed79b7624eb4e069f46e5f5eaed7d452b690ce56bfb7b3ba985ba5d0c07b",
+        "bytes": 339309,
+        "durationSec": 107.376,
         "engine": "edge-tts"
       }
     },
     "d3": {
       "yue": {
         "src": "/audio/yue/d3.m4a",
-        "hash": "85a16952dee305e4a7ba8e9a1bce6b1583ef1178170cbe56aae43c0445fac0f9",
-        "bytes": 286708,
-        "durationSec": 91.368,
+        "hash": "e19df7e12e9ead4825955e8a20f38dbf1419a732ea43e56e519f41ee0a5f60fc",
+        "bytes": 227676,
+        "durationSec": 71.256,
         "engine": "edge-tts"
       },
       "cmn": {
         "src": "/audio/cmn/d3.m4a",
-        "hash": "055bd89a35f36f08ce58d2f6e00edc174d6632cde85f360fbc1cb370924f3f24",
-        "bytes": 208127,
-        "durationSec": 64.8,
+        "hash": "8b9c70fcefeae05a8c4ca5f23bf9fe4420db70d8f5ed9c5910533cad1a46fad7",
+        "bytes": 164334,
+        "durationSec": 51.6,
         "engine": "edge-tts"
       },
       "en": {
         "src": "/audio/en/d3.m4a",
-        "hash": "745020263bbf1478db118b7025a7ce7cedb843f17e5f3de5c5983239be535bf4",
-        "bytes": 237642,
-        "durationSec": 75.264,
+        "hash": "6035b6ab7f20d776ae203d69cbc61685b9947eef3de34b3123950be589d0287f",
+        "bytes": 190384,
+        "durationSec": 61.056,
         "engine": "edge-tts"
       },
       "ja": {
         "src": "/audio/ja/d3.m4a",
-        "hash": "324913b9133649b4dc5f2b599a29c2bc4867beea5bdbc438f68f51c276c73917",
-        "bytes": 331364,
-        "durationSec": 104.856,
+        "hash": "f312601134d42447517fa2c99bcede1beac89679c4e37ed4f1bf4b8a17b0fdb0",
+        "bytes": 251338,
+        "durationSec": 79.872,
         "engine": "edge-tts"
       }
     },
     "d4": {
       "yue": {
         "src": "/audio/yue/d4.m4a",
-        "hash": "422bcd324206e9c4f2dba4f225e987bf486fca3d74a84a3b0fedd64fcb1b3e71",
-        "bytes": 284702,
-        "durationSec": 90.744,
+        "hash": "ffbcac899a5cef91d54a70a6bf6a801384a7e5ca028741f6848720d2a5debe42",
+        "bytes": 235375,
+        "durationSec": 74.184,
         "engine": "edge-tts"
       },
       "cmn": {
         "src": "/audio/cmn/d4.m4a",
-        "hash": "9c8bb2c0a1f35e9beaa05028cd9ca9caf4718f3e43be1b41a005fe686d380fba",
-        "bytes": 214127,
-        "durationSec": 66.624,
+        "hash": "1152d512237a8356202d62e8a3dedfb1507e34ad5263b46739df14777c438cea",
+        "bytes": 176739,
+        "durationSec": 55.728,
         "engine": "edge-tts"
       },
       "en": {
         "src": "/audio/en/d4.m4a",
-        "hash": "ffb2d9eb8c6343760b93d561b81ffb0d4b0ad552dce50b0b1ef5e3800bb601fe",
-        "bytes": 250579,
-        "durationSec": 79.584,
+        "hash": "ff642c6210479d6e47a0c3648763b89199a3235e00ca8b2b5da1bf2546659d6f",
+        "bytes": 215796,
+        "durationSec": 68.208,
         "engine": "edge-tts"
       },
       "ja": {
         "src": "/audio/ja/d4.m4a",
-        "hash": "a9206053428d0e50a096d8b71098996f2c40ee2a3a236a143ddaa01f1919f420",
-        "bytes": 350342,
-        "durationSec": 111.72,
+        "hash": "98d53d74b3b98b19256e4922929a4723096dbfaca6ad103f59688351987e2321",
+        "bytes": 284653,
+        "durationSec": 91.368,
         "engine": "edge-tts"
       }
     },
     "d5": {
       "yue": {
         "src": "/audio/yue/d5.m4a",
-        "hash": "3e1fe22d57609c4b076a661aafac5d2284f970260601e8ed4b6f6fdc1ce2c739",
-        "bytes": 246904,
-        "durationSec": 77.784,
+        "hash": "4fa903844796cf07b4874d5e476b8d1600d5807c683b92756402b0248599f21c",
+        "bytes": 182043,
+        "durationSec": 57.84,
         "engine": "edge-tts"
       },
       "cmn": {
         "src": "/audio/cmn/d5.m4a",
-        "hash": "20fe2d1ed8232241eea0565c2d4a85b80e222bf31d4502f183dd955eb0139972",
-        "bytes": 182718,
-        "durationSec": 57.72,
+        "hash": "191070dbc28e75e7477f9dfa0a489c1aabf75a72da2e27df3844e12de7ac6ce8",
+        "bytes": 141477,
+        "durationSec": 44.256,
         "engine": "edge-tts"
       },
       "en": {
         "src": "/audio/en/d5.m4a",
-        "hash": "c0326697371f902062a3b058ad9f7fae689a18f6ebeb7679535d9c6a1fc4d136",
-        "bytes": 198556,
-        "durationSec": 63.768,
+        "hash": "3f94e92a81d3cca8b413d5c47d4e923842b81a25b0f0845ab5af67e090fce677",
+        "bytes": 156259,
+        "durationSec": 49.848,
         "engine": "edge-tts"
       },
       "ja": {
         "src": "/audio/ja/d5.m4a",
-        "hash": "31bd25200f3436e984be56f4ad20748b7a890f76e71787f8f614bb566761bb68",
-        "bytes": 284575,
-        "durationSec": 90.24,
+        "hash": "32611b35f408a5180fe97d4f4d9c8ee183282e131276b6bb4212c6eee30228d4",
+        "bytes": 209177,
+        "durationSec": 65.28,
         "engine": "edge-tts"
       }
     },
     "d6": {
       "yue": {
         "src": "/audio/yue/d6.m4a",
-        "hash": "9629ebf9934623d6c23769a492104bb2d71ffbb2ba3c9bc595822bc25c3f6e51",
-        "bytes": 299353,
-        "durationSec": 94.896,
+        "hash": "9fd563094f0d79700f4b6f66c35a77d205d6578d51483cf123cdc2a1bcbe0fa0",
+        "bytes": 238096,
+        "durationSec": 74.52,
         "engine": "edge-tts"
       },
       "cmn": {
         "src": "/audio/cmn/d6.m4a",
-        "hash": "4bb96f4faee5332be2bbb110723afabe83d5277b8deaa1614c658e1417e453aa",
-        "bytes": 223755,
-        "durationSec": 69.792,
+        "hash": "b4193f4f99b9d75c40d442a05a0d9a5abd6142d4b18a403928a0602862a08845",
+        "bytes": 179126,
+        "durationSec": 56.304,
         "engine": "edge-tts"
       },
       "en": {
         "src": "/audio/en/d6.m4a",
-        "hash": "018acc90ba72349221ce35b523c6a0c6c62696a7bd16df75c5596b1fe3c88b24",
-        "bytes": 245851,
-        "durationSec": 78.216,
+        "hash": "0d7caba180e388a5b5bfbe9a4ea63cd076d83ccb48b40ce824eb90720f78d3ca",
+        "bytes": 200892,
+        "durationSec": 64.392,
         "engine": "edge-tts"
       },
       "ja": {
         "src": "/audio/ja/d6.m4a",
-        "hash": "b594b1bd1f8fc70e550aa61dfa717b24fe52b1117f3194bb5882a0874d24dfbb",
-        "bytes": 326247,
-        "durationSec": 104.808,
+        "hash": "a37f54b12ee9fe9d4492c2ff40b0a3eb06b070793c4ecd7a6f183b3fc375992b",
+        "bytes": 250958,
+        "durationSec": 79.824,
         "engine": "edge-tts"
       }
     },
     "d7": {
       "yue": {
         "src": "/audio/yue/d7.m4a",
-        "hash": "a02945df86829242b5c271da96113b84352ec575fd19ad66791e0a5f4457f729",
-        "bytes": 291947,
-        "durationSec": 93.048,
+        "hash": "92908c54eeeb0eb6758c24d30fb42cce52fdd7c3b6308b5f0664035668a27285",
+        "bytes": 229172,
+        "durationSec": 72.504,
         "engine": "edge-tts"
       },
       "cmn": {
         "src": "/audio/cmn/d7.m4a",
-        "hash": "4380eec08f9e76799b44f07d337a21011b0dc2481a7741471a0f064e7bd44e95",
-        "bytes": 231558,
-        "durationSec": 72.384,
+        "hash": "0c682cc91363fa0bb90f07c80c4763be1f2adc8b3b13e3ae00fb22f0027d25f2",
+        "bytes": 186386,
+        "durationSec": 58.92,
         "engine": "edge-tts"
       },
       "en": {
         "src": "/audio/en/d7.m4a",
-        "hash": "fdce60bf1b26982f35b84ecee8092db84ff6394b49c2e3f3aaeb2bdc4eb8d11b",
-        "bytes": 268799,
-        "durationSec": 85.296,
+        "hash": "24f8dd418cfa5cb43576d4b3de4778c69cfc73d622e3ea4698a76e7024054477",
+        "bytes": 223219,
+        "durationSec": 70.416,
         "engine": "edge-tts"
       },
       "ja": {
         "src": "/audio/ja/d7.m4a",
-        "hash": "5ce37a4f777c8af257a5c8ce6c22916a5b77e4ef6de1ee2a1859cc28fd8f5236",
-        "bytes": 362985,
-        "durationSec": 115.968,
+        "hash": "79762de0d959a8b1e7828a34125a298561d700753c9efbaf590bc9b5ef1cc444",
+        "bytes": 284221,
+        "durationSec": 90.984,
         "engine": "edge-tts"
       }
     },
     "d8": {
       "yue": {
         "src": "/audio/yue/d8.m4a",
-        "hash": "8a47fedfffc6d4c92e2ed69cf56d2f369252dc52c1353ffb50c648090cf55279",
-        "bytes": 286857,
-        "durationSec": 91.248,
+        "hash": "41e1c8fe0f4495330ed56e450272df8e53b9f2c8138cf74bee07ba83b2670857",
+        "bytes": 237396,
+        "durationSec": 74.328,
         "engine": "edge-tts"
       },
       "cmn": {
         "src": "/audio/cmn/d8.m4a",
-        "hash": "26f9fbea0d26d3bd80a47f2a94de8fe211f532482d5a31880697e5bf357a915b",
-        "bytes": 203228,
-        "durationSec": 64.32,
+        "hash": "48afce48a6b7114db61708516e87ba41fef378135f8db9ad94eae48be6fa94a8",
+        "bytes": 168579,
+        "durationSec": 53.232,
         "engine": "edge-tts"
       },
       "en": {
         "src": "/audio/en/d8.m4a",
-        "hash": "d7beb662cfb5b48cdf638e70017f4ec39a876f0cfa8958cafbf7d347faf388d5",
-        "bytes": 235837,
-        "durationSec": 74.352,
+        "hash": "272d86652e68520f40d085318ea2d837a769b70953128ab7f2ae206e9d980cf5",
+        "bytes": 196714,
+        "durationSec": 63,
         "engine": "edge-tts"
       },
       "ja": {
         "src": "/audio/ja/d8.m4a",
-        "hash": "dae34c0943d26b445e615fe97a8f85a316410e7fd08866ff9871e0356a5d6e90",
-        "bytes": 321722,
-        "durationSec": 103.344,
+        "hash": "47adb3560b955f608d495b57f6543021084e0db320815f09def31e0cc1d5406e",
+        "bytes": 260540,
+        "durationSec": 82.992,
         "engine": "edge-tts"
       }
     },
     "d9": {
       "yue": {
         "src": "/audio/yue/d9.m4a",
-        "hash": "ea45365b03836774c6aa29cc9f43529ef59362d16b51c871bee99d556c9425c2",
-        "bytes": 296166,
-        "durationSec": 94.44,
+        "hash": "609b07e192b866760c46cc414bdf9d4edbdd84321d44d6c9bf4fe608006ec763",
+        "bytes": 244985,
+        "durationSec": 77.496,
         "engine": "edge-tts"
       },
       "cmn": {
         "src": "/audio/cmn/d9.m4a",
-        "hash": "cab6bf556346bac81cf0cc10c4675112ccf2f2896ececb58a0b7023f39bd21a3",
-        "bytes": 226693,
-        "durationSec": 70.32,
+        "hash": "9533f24ad7a4315b5598bd8a56522981fa21848c9943d6da9b3306a48966a66f",
+        "bytes": 187188,
+        "durationSec": 59.208,
         "engine": "edge-tts"
       },
       "en": {
         "src": "/audio/en/d9.m4a",
-        "hash": "6c19bf5921e32cad1b68371e4e9168efb2df0fd41a6ace05fc8cefaa638539cd",
-        "bytes": 241101,
-        "durationSec": 76.608,
+        "hash": "cfe40863fec26d2f6abb14848287e40dd05028286f3bc35645a5d4e94bfaba7a",
+        "bytes": 206853,
+        "durationSec": 65.256,
         "engine": "edge-tts"
       },
       "ja": {
         "src": "/audio/ja/d9.m4a",
-        "hash": "bee0f2f8352ba2cf3bac30844fc660b904de0518486726c4340a74d994aff8d7",
-        "bytes": 361182,
-        "durationSec": 114.336,
+        "hash": "bb425e92b3720f3dad12afee98a12501c04687a2cd6791b39108d1d15b3c90e2",
+        "bytes": 295732,
+        "durationSec": 94.008,
         "engine": "edge-tts"
       }
     },
     "d10": {
       "yue": {
         "src": "/audio/yue/d10.m4a",
-        "hash": "f32fe52eac287918d181aa0608f70aa6e89cffe09355fe3ce9557d9f84af05ec",
-        "bytes": 297993,
-        "durationSec": 94.704,
+        "hash": "b824375741808c03abd37b465abeee06b6d840ef0b44cfe84e3354a354ed67a9",
+        "bytes": 238366,
+        "durationSec": 74.352,
         "engine": "edge-tts"
       },
       "cmn": {
         "src": "/audio/cmn/d10.m4a",
-        "hash": "655a752a13377395605f35557292445d56361db2061eb4fc49494d95ff54c91a",
-        "bytes": 224005,
-        "durationSec": 70.056,
+        "hash": "2c5629189dd614493481b70e402e4a5165fbec2c25e38dbffdb0a2f2669e8db0",
+        "bytes": 179598,
+        "durationSec": 56.616,
         "engine": "edge-tts"
       },
       "en": {
         "src": "/audio/en/d10.m4a",
-        "hash": "9a2dc79aab9a7c7fdafbed1ed18bbca1e20720bcfce8b1bc1e73ba1f601dfb33",
-        "bytes": 244949,
-        "durationSec": 77.808,
+        "hash": "7d1ac7c9f7603b19945eea85b118182af5757ee2b627bd0b5bac4df06db6e4be",
+        "bytes": 199297,
+        "durationSec": 63.912,
         "engine": "edge-tts"
       },
       "ja": {
         "src": "/audio/ja/d10.m4a",
-        "hash": "765e77ee06f056b3e4f79d5c12786ce6f1dbb5dada748114dd8d15fb98bab174",
-        "bytes": 336441,
-        "durationSec": 106.344,
+        "hash": "280dddc41ad1ce609ad390b3b4d68718ccdd2d132de22647f4ea85be940e5f19",
+        "bytes": 255715,
+        "durationSec": 81.36,
         "engine": "edge-tts"
       }
     }
   },
-  "generatedAt": "2026-12-21T16:12:04.213Z"
+  "generatedAt": "2026-12-22T01:58:49.981Z"
 }

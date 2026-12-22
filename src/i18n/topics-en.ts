@@ -513,7 +513,7 @@ export const EN_PACKS: Record<string, TopicPack> = {
         "Product labels mention a theoretical risk of arterial clots. Large studies do not agree about stroke and heart attack. Tell the doctor about cardiovascular disease and do not stop a prescribed medicine yourself.",
         "During pregnancy or when planning pregnancy, most products lack enough data. This needs an individual discussion.",
       ]),
-      w("After injection, worse pain, worse redness or a sudden drop in vision means go to A&E now. The doctor needs to rule out endophthalmitis. Do not wait for a routine clinic. If you cannot get there, call 999. A curtain or sudden blindness also means A&E. New flashes or a clear increase in floaters, without those warning signs, need a dilated fundus examination as soon as possible, ideally the same day."),
+      w("After injection, worse pain, worse redness or a sudden drop in vision means go to A&E now. The doctor needs to rule out endophthalmitis. Do not wait for a routine clinic. A curtain or sudden blindness also means A&E. New flashes or a clear increase in floaters, without those warning signs, need a dilated fundus examination as soon as possible, ideally the same day."),
     ],
   },
   "t-chalazion": {
@@ -578,7 +578,7 @@ export const EN_PACKS: Record<string, TopicPack> = {
       "Childhood myopia care aims to slow progression. It does not shorten the eye (axial length) or “cure” the prescription.",
       "Outdoor daylight is linked with slower onset. This is public-health guidance, not a personal prescription.",
       "A doctor may discuss low-dose atropine, orthokeratology (overnight rigid contact lenses) or defocus optics (lens designs). Each option needs an individual assessment; this page does not promote products.",
-      "Myopia control does not remove existing fundus (back-of-eye) risk. New flashes or many new floaters need a same-day dilated examination. A curtain or sudden blindness means A&E; call 999 if you cannot get there.",
+      "Myopia control does not remove existing fundus (back-of-eye) risk. New flashes or many new floaters need a same-day dilated examination. A curtain or sudden blindness means A&E.",
     ],
     blocks: [
       p("This page summarises published research and classes of options often discussed in Hong Kong. It is not a pitch to buy drops, lenses or devices. It cannot promise slower progression, and it is not a cure for myopia. Any medicine needs a prescription. Orthokeratology and contact lenses must be fitted by a qualified person."),
@@ -610,7 +610,7 @@ export const EN_PACKS: Record<string, TopicPack> = {
         "Defocus spectacles or defocus-design daily disposable lenses need wear time set by the fitter. They are not “no follow-up needed” products, and they do not promise slower progression.",
         "Repeated low-level red-light devices have debated long-term safety, including for the macula. Do not buy a home machine on your own. This site does not present them as an “emerging effective therapy”. Only a doctor can assess whether to use them.",
       ]),
-      w("Myopia control does not remove existing fundus risk. It is not a cure for myopia or fundus disease. Highly myopic children still need regular dilated examinations. New flashes or many new floaters need a same-day dilated examination. A curtain or sudden vision loss means A&E; call 999 if you cannot get there."),
+      w("Myopia control does not remove existing fundus risk. It is not a cure for myopia or fundus disease. Highly myopic children still need regular dilated examinations. New flashes or many new floaters need a same-day dilated examination. A curtain or sudden vision loss means A&E."),
       p("Key paper: Yam JC et al. LAMP year 1, Ophthalmology 2019. Later years are reported separately."),
     ],
   },
@@ -620,8 +620,8 @@ export const EN_PACKS: Record<string, TopicPack> = {
     meta: "Cataract surgery as a class of care",
     keyPoints: [
       "Phacoemulsification (ultrasound to break up and remove the cloudy lens) removes the lens and places an intraocular lens (IOL, an artificial lens). The optical class is chosen individually; no brand names are listed here.",
-      "Worse pain, a sudden vision drop, pus-like discharge or marked redness after surgery means go to A&E now. The doctor needs to rule out endophthalmitis (infection or severe inflammation inside the eye). Call 999 if you cannot get there.",
-      "New flashes or many new floaters need a same-day dilated examination. A curtain or sudden blindness means A&E; call 999 if you cannot get there.",
+      "Worse pain, a sudden vision drop, pus-like discharge or marked redness after surgery means go to A&E now. The doctor needs to rule out endophthalmitis (infection or severe inflammation inside the eye).",
+      "New flashes or many new floaters need a same-day dilated examination. A curtain or sudden blindness means A&E.",
       "Blur years later is often posterior capsule opacity (clouding behind the lens implant). YAG capsulotomy (a laser treatment) is decided after assessment — see the day-of page.",
     ],
     blocks: [
@@ -704,11 +704,11 @@ export const EN_PACKS: Record<string, TopicPack> = {
         "Negative dysphotopsia (a shadow towards the temple): seen in early literature; most ease over weeks to months.",
         "Toxic anterior segment syndrome: rare sterile inflammation, and it must be distinguished from infection.",
       ]),
-      w("Worse pain, a sudden vision drop, pus-like discharge or marked redness means go to A&E now. The doctor needs to rule out endophthalmitis. Call 999 if you cannot get there. New flashes or many new floaters need a same-day dilated fundus examination. A curtain or sudden loss of vision also means A&E."),
+      w("Worse pain, a sudden vision drop, pus-like discharge or marked redness means go to A&E now. The doctor needs to rule out endophthalmitis. New flashes or many new floaters need a same-day dilated fundus examination. A curtain or sudden loss of vision also means A&E."),
       h("Years later: posterior capsule opacification — not a returning cataract"),
       p("The implant stays in the original bag. Lens epithelial cells can cloud the posterior capsule over years (PCO, sometimes called an after-cataract). A systematic overview pooled roughly 12% at 1 year, 21% at 3 years, and 28% at 5 years (Schaumberg et al., Ophthalmology 1998; mostly Nd:YAG/dissection definitions). A large modern UK registry shows a similar rise with time (RCOphth NOD Report 9, Eye 2023). These are not your personal odds. Rates vary with the lens, surgery and how PCO is counted. This is not a new lens growing back, and it is not a failed operation."),
       p("Blur years after cataract surgery is usually PCO, not a “returning cataract”. Not every blur needs YAG capsulotomy (laser opening of the posterior capsule). A doctor must judge whether it affects function and exclude macular, corneal or other causes. The laser is outpatient, with no incision. See the YAG fact sheet. The order of the day is on “The day of posterior capsulotomy”."),
-      w("After YAG, new flashes or many new floaters, without a curtain, sudden blindness or severe pain, need a same-day dilated fundus examination. A curtain, sudden blindness or severe pain means A&E now; call 999 if you cannot get there."),
+      w("After YAG, new flashes or many new floaters, without a curtain, sudden blindness or severe pain, need a same-day dilated fundus examination. A curtain, sudden blindness or severe pain means A&E now."),
     ],
   },
   "t-warm": {
@@ -914,12 +914,12 @@ export const EN_PACKS: Record<string, TopicPack> = {
     keyPoints: [
       "Long-sightedness (hyperopia) often means a shorter eye, a shallower anterior chamber (the space in front of the iris) and a narrower drainage angle. Angle closure is discussed more often in Chinese populations.",
       "This page does not mean that everyone with long-sightedness needs cataract surgery.",
-      "An acute angle-closure attack can cause severe pain, vomiting, rainbow-coloured halos and a cloudy (steamy) cornea. Go to A&E now; call 999 if you cannot get there. Do not put dilating drops in yourself.",
+      "An acute angle-closure attack can cause severe pain, vomiting, rainbow-coloured halos and a cloudy (steamy) cornea. Go to A&E now. Do not put dilating drops in yourself.",
       "The lens becomes thicker with age. How this affects the drainage angle is a learning point, not a self-diagnosis. A specialist should decide individual care.",
     ],
     blocks: [
       p("Long-sightedness (hyperopia) often means a shorter eye, a shallower anterior chamber and a narrower drainage angle. The lens becomes thicker with age. Angle-closure glaucoma is more common in Chinese people than in many Western populations. This is not a recommendation for everyone with long-sightedness to have cataract surgery."),
-      w("An acute angle-closure attack is an emergency. Eye pressure can rise to tens of mmHg. Symptoms can include severe pain, vomiting, rainbow-coloured halos around lights, a cloudy (steamy) cornea and a mid-dilated pupil that does not respond. Hours without treatment can permanently damage the optic nerve (the nerve that carries vision to the brain). Go to A&E now. Call 999 if you cannot get there. Do not put dilating drops in yourself or wait for a private clinic to open."),
+      w("An acute angle-closure attack is an emergency. Eye pressure can rise to tens of mmHg. Symptoms can include severe pain, vomiting, rainbow-coloured halos around lights, a cloudy (steamy) cornea and a mid-dilated pupil that does not respond. Hours without treatment can permanently damage the optic nerve (the nerve that carries vision to the brain). Go to A&E now. Do not put dilating drops in yourself or wait for a private clinic to open."),
       p("The EAGLE trial (Lancet 2016) included people aged ≥50 without cataract that was already affecting vision. They had newly diagnosed primary angle closure (the drainage angle is closing) and eye pressure ≥30 mmHg, or primary angle-closure glaucoma (glaucoma caused by that blockage). The trial compared early lens extraction (removal of the natural lens) with laser iridotomy (a laser opening in the iris). These results should not be applied to everyone with a narrow angle or long-sightedness."),
       p("Key paper: Azuara-Blanco A et al. Lancet 2016. These are study results, not a prediction for you."),
     ],
@@ -932,13 +932,13 @@ export const EN_PACKS: Record<string, TopicPack> = {
       "YAG capsulotomy treats posterior capsule opacity (clouding of the membrane behind the lens implant). It is not a cataract that has come back, and not every blur needs it.",
       "Barrier laser creates scars around selected retinal tears to help seal them. It cannot reattach a retina that has already detached.",
       "After YAG, new flashes or many new floaters (spots or threads), without a curtain, sudden blindness or severe pain, need a dilated eye examination the same day.",
-      "A curtain, sudden blindness or severe pain means go to A&E now. Call 999 if you cannot get there.",
+      "A curtain, sudden blindness or severe pain means go to A&E now.",
     ],
     blocks: [
       h("YAG posterior capsulotomy"),
-      p("This is not a cataract that has “come back”. Cells in the lens can cloud the membrane behind the lens implant over time. This is called posterior capsule opacity. It is not uncommon years after surgery. Published rates vary and are not your personal chance. Outpatient laser treatment does not need an incision. Not every blur needs YAG; a doctor should decide whether it affects your vision and daily life. A short rise in eye pressure and extra floaters can occur, and a retinal tear is uncommon. After YAG, new flashes or many new floaters (spots or threads), without a curtain, sudden blindness or severe pain, need a dilated fundus (back-of-eye) examination the same day. A curtain, sudden blindness or severe pain means go to A&E now; call 999 if you cannot get there. See “The day of posterior capsulotomy” for the order of the day and diagrams."),
+      p("This is not a cataract that has “come back”. Cells in the lens can cloud the membrane behind the lens implant over time. This is called posterior capsule opacity. It is not uncommon years after surgery. Published rates vary and are not your personal chance. Outpatient laser treatment does not need an incision. Not every blur needs YAG; a doctor should decide whether it affects your vision and daily life. A short rise in eye pressure and extra floaters can occur, and a retinal tear is uncommon. After YAG, new flashes or many new floaters (spots or threads), without a curtain, sudden blindness or severe pain, need a dilated fundus (back-of-eye) examination the same day. A curtain, sudden blindness or severe pain means go to A&E now. See “The day of posterior capsulotomy” for the order of the day and diagrams."),
       h("Retinal barrier laser"),
-      p("Barrier laser creates scars around a retinal tear. This helps reduce fluid passing under the retina. It is used for selected tears where the retina has not detached. Activity limits depend on the tear and your doctor’s instructions; there is no blanket two-week ban on sport. Laser cannot fix a retina that is already detached. An expanding curtain is an emergency: go to A&E now and call 999 if you cannot get there. See “The day of argon retinal barrier laser” for the order of the day and diagrams. This page is not a treatment plan or a set of instructions to follow yourself. Laser cannot put a detached retina back in place."),
+      p("Barrier laser creates scars around a retinal tear. This helps reduce fluid passing under the retina. It is used for selected tears where the retina has not detached. Activity limits depend on the tear and your doctor’s instructions; there is no blanket two-week ban on sport. Laser cannot fix a retina that is already detached. An expanding curtain is an emergency: go to A&E now. See “The day of argon retinal barrier laser” for the order of the day and diagrams. This page is not a treatment plan or a set of instructions to follow yourself. Laser cannot put a detached retina back in place."),
     ],
   },
   "t-mfiol": {
@@ -970,7 +970,7 @@ export const EN_PACKS: Record<string, TopicPack> = {
       "Macular OCT (a scan of the central retina) measures changes over time. It does not replace a dilated eye examination.",
       "Wet AMD: new distortion of straight lines needs prompt care. An ophthalmologist decides whether injections are suitable.",
       "Retinal vein occlusion also means checking blood pressure and other whole-body factors.",
-      "Severe pain or a sudden drop in vision after an injection can mean endophthalmitis (infection or severe inflammation inside the eye). Go to A&E now; call 999 if you cannot get there.",
+      "Severe pain or a sudden drop in vision after an injection can mean endophthalmitis (infection or severe inflammation inside the eye). Go to A&E now.",
     ],
     blocks: [
       p("The macula is the central part of the retina. It helps you see fine detail. Optical coherence tomography (OCT) is a scan that measures the retina in detail. It is used to compare changes over time and does not replace a dilated fundus (back-of-eye) examination. Central retinal thickness is often about 250–300 μm in a healthy eye, but machines cannot be compared directly with one another."),
@@ -982,7 +982,7 @@ export const EN_PACKS: Record<string, TopicPack> = {
       ]),
       p("Wet age-related macular degeneration (AMD): new distortion needs prompt review. Smoking greatly increases the risk. An ophthalmologist can decide whether an injection into the vitreous (the gel inside the eye) is suitable and which Hong Kong-registered medicine to use. Large-trial averages do not guarantee your vision. See “The day of an intravitreal anti-VEGF injection” for what happens on the injection day. The decision still depends on an examination by an ophthalmologist."),
       p("Diabetic macular oedema: swelling of the central retina. Blood sugar control (including HbA1c) and blood-pressure control matter as much as eye treatment, and you need follow-up with your medical team. Choosing medicine is a prescribing decision."),
-      p("Retinal vein occlusion: a blocked vein in the retina. Blood pressure and other whole-body factors must be checked. Central retinal thickness can be very high. Severe pain or a sharp drop in vision after an injection means endophthalmitis must be ruled out. Go to A&E now; call 999 if you cannot get there."),
+      p("Retinal vein occlusion: a blocked vein in the retina. Blood pressure and other whole-body factors must be checked. Central retinal thickness can be very high. Severe pain or a sharp drop in vision after an injection means endophthalmitis must be ruled out. Go to A&E now."),
     ],
   },
   "t-presbyopia": {
@@ -993,7 +993,7 @@ export const EN_PACKS: Record<string, TopicPack> = {
       "Presbyopia is the age-related loss of accommodation (the eye’s ability to focus up close). Strictly, it is not a classic refractive error (a focusing problem such as short-sightedness, long-sightedness or astigmatism), but it is often discussed alongside these conditions because the optical options are similar.",
       "Options a doctor or optometrist may discuss include reading glasses, progressive lenses, contact lenses, miotic drops (overseas approval does not mean Hong Kong registration), corneal laser or lens surgery.",
       "No single method suits everyone, and there is no “cure” for presbyopia.",
-      "A curtain or sudden drop in vision means go to A&E now; call 999 if you cannot get there. New flashes or clearly more floaters, without those warning signs, need a dilated examination as soon as possible, ideally the same day.",
+      "A curtain or sudden drop in vision means go to A&E now. New flashes or clearly more floaters, without those warning signs, need a dilated examination as soon as possible, ideally the same day.",
     ],
     blocks: [
       h("What it is"),
@@ -1011,7 +1011,7 @@ export const EN_PACKS: Record<string, TopicPack> = {
       p("The natural lens is removed and an artificial lens (intraocular lens, IOL) is placed. This may be done when cataract is already affecting vision, or as refractive lens exchange (replacing a clear lens to change focusing). Refractive lens exchange in a clear lens has stricter criteria."),
       p("Optical classes include monofocal (including monovision), enhanced monofocal, toric (for astigmatism), extended depth of focus (EDOF, a longer range of clear vision) and multifocal. Surgery inside the eye has risks, including capsule rupture (a tear in the lens membrane), macular oedema (swelling of the central retina), endophthalmitis (infection or severe inflammation inside the eye) and retinal detachment. Multifocal or EDOF designs try to provide far, intermediate and near vision, but can cause halos and reduce contrast. Macular or visual-field disease makes multifocal lenses unsuitable."),
       p("A cataract does not “grow back” in the natural lens. Posterior capsule opacification (clouding behind the implant) is different; see YAG. Changing a poorly chosen IOL can also be difficult, and not everyone ends up glasses-free. See “Phacoemulsification and intraocular lenses” and the lens vision demo. If cataract is already present, see “The day of cataract surgery and lens implantation” for the order of the day. Refractive lens exchange while the lens is still clear has stricter criteria and is not described on that page."),
-      w("No option suits everyone, and none “cures” presbyopia. This page does not compare clinics, quote prices or guarantee vision. A curtain or sudden drop in vision means go to A&E now; call 999 if you cannot get there. New flashes or a clear increase in floaters, without a curtain or sudden blindness, need a dilated fundus examination as soon as possible, ideally the same day. See the urgent page."),
+      w("No option suits everyone, and none “cures” presbyopia. This page does not compare clinics, quote prices or guarantee vision. A curtain or sudden drop in vision means go to A&E now. New flashes or a clear increase in floaters, without a curtain or sudden blindness, need a dilated fundus examination as soon as possible, ideally the same day. See the urgent page."),
     ],
   },
   "t-tacrolimus-eyelid": {
@@ -1064,10 +1064,10 @@ export const EN_PACKS: Record<string, TopicPack> = {
     tag: "Emergency education",
     meta: "Whether the macula (central retina) is still attached affects urgency",
     keyPoints: [
-      "A curtain in your vision, a large missing area in your visual field or a sudden drop in vision can mean retinal detachment. Go to A&E now. If you cannot get there, call 999.",
+      "A curtain in your vision, a large missing area in your visual field or a sudden drop in vision can mean retinal detachment. Go to A&E now.",
       "If the macula (the central part of the retina) is still attached (macula-on), this is an emergency. Surgery should be arranged promptly. Do not wait to “see if it settles”.",
       "New flashes or a clear increase in floaters (spots or threads), without a curtain or sudden blindness, need a dilated eye examination as soon as possible, ideally the same day.",
-      "After surgery, a new curtain, severe pain, a sudden drop in vision or pus-like discharge means go to A&E now. If you cannot get there, call 999. Do not arrange a flight yourself while gas remains in the eye.",
+      "After surgery, a new curtain, severe pain, a sudden drop in vision or pus-like discharge means go to A&E now. Do not arrange a flight yourself while gas remains in the eye.",
     ],
     blocks: [
       {
@@ -1089,10 +1089,10 @@ export const EN_PACKS: Record<string, TopicPack> = {
         ],
       },
       p(
-        "If the macula is still attached (macula-on), this is an emergency. Surgery should be arranged as soon as possible, often within hours to a day. The outlook is often better when the macula is still attached, but this is not a guarantee. If the macula is already detached (macula-off), surgery is still needed promptly. Published studies more often support surgery within a few days of losing central vision, especially the first three days. Outcomes are usually better than with further delay. These are study results, not a guarantee for you. This does not mean “wait a week”, and it does not mean that each extra day always costs one more line. Do not wait to see whether it settles. A curtain, a large missing area in your visual field or a sudden drop in vision: go to A&E now; call 999 if you cannot get there. New flashes or a clear increase in floaters (spots or threads), without a curtain, sudden blindness or severe pain, need a dilated fundus (back-of-eye) examination the same day if possible.",
+        "If the macula is still attached (macula-on), this is an emergency. Surgery should be arranged as soon as possible, often within hours to a day. The outlook is often better when the macula is still attached, but this is not a guarantee. If the macula is already detached (macula-off), surgery is still needed promptly. Published studies more often support surgery within a few days of losing central vision, especially the first three days. Outcomes are usually better than with further delay. These are study results, not a guarantee for you. This does not mean “wait a week”, and it does not mean that each extra day always costs one more line. Do not wait to see whether it settles. A curtain, a large missing area in your visual field or a sudden drop in vision: go to A&E now. New flashes or a clear increase in floaters (spots or threads), without a curtain, sudden blindness or severe pain, need a dilated fundus (back-of-eye) examination the same day if possible.",
       ),
       p(
-        "For a selected tear that has not detached, a doctor may discuss outpatient barrier laser (laser treatment to help seal the tear). See “The day of argon retinal barrier laser”. A curtain or a sudden drop in vision already present means go to A&E now; call 999 if you cannot get there. Do not go home and wait for laser.",
+        "For a selected tear that has not detached, a doctor may discuss outpatient barrier laser (laser treatment to help seal the tear). See “The day of argon retinal barrier laser”. A curtain or a sudden drop in vision already present means go to A&E now. Do not go home and wait for laser.",
       ),
       p(
         "An epiretinal membrane is a thin layer on the surface of the retina. A doctor may discuss peeling it (removing it) if folds affect vision. This is not automatic when it is first found. A macular hole is a hole in the central retina. A doctor may discuss vitrectomy (surgery to remove the gel inside the eye), treatment of the ILM (inner limiting membrane, a thin layer at the back of the retina) and gas tamponade (a bubble placed in the eye). Whether the hole closes depends on how long it has been present and the individual case. This is not a guarantee. A shorter duration is usually more favourable.",
@@ -1139,7 +1139,7 @@ export const EN_PACKS: Record<string, TopicPack> = {
           ],
           [
             "Endophthalmitis (infection or severe inflammation inside the eye)",
-            "Uncommon — an emergency. Go to A&E now; call 999 if you cannot get there.",
+            "Uncommon — an emergency. Go to A&E now.",
           ],
           [
             "Oil emulsification (silicone oil breaking down), keratopathy (corneal disease) or secondary glaucoma (high eye pressure caused by another condition)",
@@ -1161,7 +1161,7 @@ export const EN_PACKS: Record<string, TopicPack> = {
         "Choroidal effusion (fluid in the layer beneath the retina) or haemorrhage (bleeding); very rare intrusion of the buckle into the eye.",
       ]),
       w(
-        "After surgery, a new curtain, severe pain, a sudden drop in vision or pus-like discharge means go to A&E now. If you cannot get there, call 999. Do not arrange a flight yourself while gas remains in the eye.",
+        "After surgery, a new curtain, severe pain, a sudden drop in vision or pus-like discharge means go to A&E now. Do not arrange a flight yourself while gas remains in the eye.",
       ),
     ],
   },
@@ -1233,7 +1233,7 @@ export const EN_PACKS: Record<string, TopicPack> = {
     meta: "Levator muscle and aponeurosis (the lid-lifting tendon)",
     keyPoints: [
       "Ptosis often involves the levator muscle (the muscle that lifts the upper lid) or its aponeurosis (its tendon). A doctor needs to examine the cause.",
-      "New ptosis with a dilated pupil, double vision or headache: go to A&E now. The doctor needs to exclude third-nerve palsy and other emergencies. Call 999 if you cannot get there.",
+      "New ptosis with a dilated pupil, double vision or headache: go to A&E now. The doctor needs to exclude third-nerve palsy and other emergencies.",
       "A tumour, myasthenia (a muscle disease that can cause variable weakness) or a neurological emergency must be assessed first. This is not always a simple eyelid operation.",
       "This page cannot replace an in-person visit with a registered doctor.",
     ],
@@ -1246,7 +1246,7 @@ export const EN_PACKS: Record<string, TopicPack> = {
       ul([
         "The upper part of your vision may be covered. You may lift your chin, tilt your head upwards, or notice deeper forehead lines when you look at things.",
         "In children, a drooping lid can cover the visual axis (the line used for looking straight ahead) and increase the risk of amblyopia (reduced vision that develops when the brain does not learn to use an eye clearly). Do not wait until the child is older.",
-        "New ptosis with a dilated pupil, double vision or headache: go to A&E now. The doctor needs to exclude third-nerve palsy (a problem with the nerve that controls the eyelid and eye movement) and other emergencies. Call 999 if you cannot get there.",
+        "New ptosis with a dilated pupil, double vision or headache: go to A&E now. The doctor needs to exclude third-nerve palsy (a problem with the nerve that controls the eyelid and eye movement) and other emergencies.",
         "Symptoms that are milder in the morning and worse later in the day, or that come and go, may need assessment for myasthenia.",
       ]),
       h("What a doctor may discuss"),
@@ -1698,7 +1698,7 @@ export const EN_PACKS: Record<string, TopicPack> = {
       h("When to remove the lens; A&E versus same-day care"),
       ul([
         "Redness, pain, light sensitivity or a change in vision: take the lens out now. Do not “try it a bit longer”.",
-        "A sudden drop in vision or sudden blindness, or severe pain with vomiting: go to A&E now. Call 999 if you cannot get there. See the urgent-care page.",
+        "A sudden drop in vision or sudden blindness, or severe pain with vomiting: go to A&E now. See the urgent-care page.",
         "A red, painful, light-sensitive eye related to contact lenses, without sudden blindness: have a same-day eye assessment. Do not delay if pain continues after removal.",
         "Do not start antibiotic or steroid drops yourself.",
       ]),
@@ -1743,7 +1743,7 @@ export const EN_PACKS: Record<string, TopicPack> = {
     meta: "Bulging eyes · double vision · optic nerve compression",
     keyPoints: [
       "Thyroid eye disease can cause bulging eyes and double vision. In a small number of cases, it can press on the optic nerve and threaten sight.",
-      "Suspected optic nerve compression (a drop in vision, poor colour vision, unequal pupils, or missing parts of the visual field): go to A&E now. Call 999 if you cannot get there.",
+      "Suspected optic nerve compression (a drop in vision, poor colour vision, unequal pupils, or missing parts of the visual field): go to A&E now.",
       "If your eyelids cannot close and the cornea (the clear front surface of the eye) looks white, with severe pain, do not wait for a routine clinic.",
       "After emergency care, specialists decide whether steroids or decompression are appropriate. Do not choose treatment yourself.",
     ],
@@ -1782,7 +1782,7 @@ export const EN_PACKS: Record<string, TopicPack> = {
         "Where registered and appropriate, specialists may discuss medicines that target IGF-1R (a receptor involved in thyroid eye disease) or the IL-6 receptor inhibitor class. Hearing, high blood sugar and infection risks are explained by the specialist team. No product names or trial scoreboards are listed here.",
       ]),
       w(
-        "Suspected optic nerve compression (DON, dysthyroid optic neuropathy): a drop in vision, poor colour vision, unequal pupils in response to light, loss of parts of the visual field, or swelling of the optic disc. Whether these signs start suddenly or gradually, treat them as threatened sight and go to A&E now. Call 999 if you cannot get there. Do not wait at home for thyroid tablets to “settle”. Incomplete eyelid closure with a white cornea and severe pain also must not wait for a routine clinic. After A&E, specialists decide between steroids and decompression; this is not a choice to make at home.",
+        "Suspected optic nerve compression (DON, dysthyroid optic neuropathy): a drop in vision, poor colour vision, unequal pupils in response to light, loss of parts of the visual field, or swelling of the optic disc. Whether these signs start suddenly or gradually, treat them as threatened sight and go to A&E now. Do not wait at home for thyroid tablets to “settle”. Incomplete eyelid closure with a white cornea and severe pain also must not wait for a routine clinic. After A&E, specialists decide between steroids and decompression; this is not a choice to make at home.",
       ),
       h("The usual order of rehabilitative surgery when disease is inactive"),
       p(
@@ -1801,7 +1801,7 @@ export const EN_PACKS: Record<string, TopicPack> = {
     meta: "Different roles and responsibilities",
     keyPoints: [
       "Ophthalmologists (eye specialists), optometrists and dispensing opticians have different roles. This page is education, not a ranking of providers.",
-      "Eye pain, a sudden drop in vision, flashes, a curtain, double vision, injury or a chemical splash need an emergency or specialist eye assessment. Go to A&E now if symptoms are severe or sudden. Call 999 if you cannot get there.",
+      "Eye pain, a sudden drop in vision, flashes, a curtain, double vision, injury or a chemical splash need an emergency or specialist eye assessment. Go to A&E now if symptoms are severe or sudden.",
       "Childhood squint (strabismus), lazy eye (amblyopia), or an abnormal screening result that needs cycloplegic refraction (an eye test with drops that relax focusing): see an ophthalmologist.",
       "Changing spectacles regularly is not the same as having a dilated fundus (back-of-eye) examination.",
     ],
@@ -1840,7 +1840,7 @@ export const EN_PACKS: Record<string, TopicPack> = {
     keyPoints: [
       "Dilation widens the pupil (the dark centre of the eye) and temporarily reduces focusing so the doctor can examine the fundus (the back of the eye). Children often need stronger cycloplegic drops (drops that relax the focusing muscles) for an eye test.",
       "You may be sensitive to light and find reading or your phone difficult for a while. Children’s stronger drops can last longer. Arrange a lift in advance; do not drive yourself.",
-      "Tell the staff if you know you have narrow angles (a narrow space in front of the iris). In rare cases, eye pressure rises suddenly. Eye pain, foggy vision, headache or vomiting with this means go to A&E now. Call 999 if you cannot get there.",
+      "Tell the staff if you know you have narrow angles (a narrow space in front of the iris). In rare cases, eye pressure rises suddenly. Eye pain, foggy vision, headache or vomiting with this means go to A&E now.",
       "Do not refuse a needed dilation just to rush to a meeting. Disease at the back of the eye can be missed.",
     ],
     blocks: [
@@ -1853,7 +1853,7 @@ export const EN_PACKS: Record<string, TopicPack> = {
         "Sensitivity to light: wear sunglasses and avoid strong light.",
         "Reading and using a phone may be difficult for a while.",
         "Do not drive yourself. Arrange a lift or use public transport in advance.",
-        "A sudden rise in eye pressure is very rare, especially with a shallow front chamber of the eye (a narrow angle). Eye pain, foggy vision, headache or vomiting: go to A&E now. Call 999 if you cannot get there.",
+        "A sudden rise in eye pressure is very rare, especially with a shallow front chamber of the eye (a narrow angle). Eye pain, foggy vision, headache or vomiting: go to A&E now.",
       ]),
       h("What a doctor may discuss"),
       p(
@@ -1896,7 +1896,7 @@ export const EN_PACKS: Record<string, TopicPack> = {
     keyPoints: [
       "Lubricating drops are grouped by their ingredients. This page does not recommend brands or compare prices.",
       "Lubricants can ease dryness. They cannot replace prescription medicines or treat cataract, glaucoma or infection.",
-      "A sudden drop in vision or sudden blindness, or severe eye pain with headache and vomiting: go to A&E now. Call 999 if you cannot get there.",
+      "A sudden drop in vision or sudden blindness, or severe eye pain with headache and vomiting: go to A&E now.",
       "If severe pain, sensitivity to light or a drop in vision continues after several weeks of use, get an examination to rule out inflammation or infection.",
     ],
     blocks: [
@@ -1977,7 +1977,7 @@ export const EN_PACKS: Record<string, TopicPack> = {
         "Severe pain, sensitivity to light or a drop in vision after several weeks of drops is not ordinary dry eye. Get an examination to rule out inflammation, infection or nerve-related eye-surface pain",
       ]),
       w(
-        "Sudden vision drop or sudden blindness: go to A&E now. Severe eye pain with headache and vomiting: go to A&E now. Call 999 if you cannot get there. Lubricants are not a treatment for cataract, glaucoma or infection. No brands, no price comparison. Do not touch the tip to the eye; discard if expired or discoloured.",
+        "Sudden vision drop or sudden blindness: go to A&E now. Severe eye pain with headache and vomiting: go to A&E now. Lubricants are not a treatment for cataract, glaucoma or infection. No brands, no price comparison. Do not touch the tip to the eye; discard if expired or discoloured.",
       ),
     ],
   },
@@ -2043,7 +2043,7 @@ export const EN_PACKS: Record<string, TopicPack> = {
     keyPoints: [
       "Laser refractive surgery reshapes the cornea (the clear front surface of the eye) to reduce the need for spectacles. It does not shorten the eye or remove the back-of-eye risks of high myopia (short-sightedness).",
       "Suitability depends on corneal thickness, topography (a map of the corneal surface), the eye surface and a dilated examination. No brands are listed.",
-      "A sudden drop in vision or sudden blindness: go to A&E now. Call 999 if you cannot get there.",
+      "A sudden drop in vision or sudden blindness: go to A&E now.",
       "A red, painful eye with sensitivity to light, without sudden blindness or severe pain with vomiting, needs same-day eye assessment. People with high myopia still need regular dilated eye examinations after surgery.",
     ],
     blocks: [
@@ -2104,7 +2104,7 @@ export const EN_PACKS: Record<string, TopicPack> = {
         "Laser cannot restore the eye’s ability to focus up close. After about 40, a doctor may discuss monovision (one eye set for distance and the other for near) or a multifocal corneal design. Depth perception, night driving and adaptation vary from person to person. Presbyopia (age-related difficulty focusing up close) can still worsen with age.",
       ),
       w(
-        "Sudden vision drop or sudden blindness: go to A&E now. Call 999 if you cannot get there. A red, painful eye with sensitivity to light, without sudden blindness or severe pain and vomiting: get an eye assessment as soon as possible, ideally the same day. Do not treat this as ordinary dry eye or use drops you choose yourself. No instrument brands are compared, and there is no promise of “never needing glasses again”. People with high myopia still need regular dilated fundus follow-up.",
+        "Sudden vision drop or sudden blindness: go to A&E now. A red, painful eye with sensitivity to light, without sudden blindness or severe pain and vomiting: get an eye assessment as soon as possible, ideally the same day. Do not treat this as ordinary dry eye or use drops you choose yourself. No instrument brands are compared, and there is no promise of “never needing glasses again”. People with high myopia still need regular dilated fundus follow-up.",
       ),
     ],
   },
@@ -2115,7 +2115,7 @@ export const EN_PACKS: Record<string, TopicPack> = {
     keyPoints: [
       "Uveitis is grouped by where it occurs and whether infection or a non-infectious cause is likely. Infection must be ruled out before immunosuppressive medicines (medicines that calm the immune system) are used.",
       "Do not use leftover steroid drops or put medicines meant for skin or rheumatology (joint and muscle disease) in your eyes.",
-      "A sudden drop in vision, a curtain, severe pain with headache or vomiting, or suspected endophthalmitis (infection or severe inflammation inside the eye) after surgery or an injection: go to A&E now. Call 999 if you cannot get there.",
+      "A sudden drop in vision, a curtain, severe pain with headache or vomiting, or suspected endophthalmitis (infection or severe inflammation inside the eye) after surgery or an injection: go to A&E now.",
       "Other new red, painful eyes with sensitivity to light need a specialist dilated examination as soon as possible, ideally the same day.",
     ],
     blocks: [
@@ -2190,7 +2190,7 @@ export const EN_PACKS: Record<string, TopicPack> = {
       ]),
       h("When urgent or same-day specialist care is needed"),
       ul([
-        "Sudden vision drop, sudden blindness, a curtain, or severe pain with headache and vomiting: go to A&E now. Call 999 if you cannot get there. After surgery, a penetrating injury or an intravitreal injection, a new red painful eye, a sharp vision drop or hypopyon (pus in the front of the eye) means suspected endophthalmitis; go to A&E now. Sudden blur or eye pain while taking immunosuppressants: go to A&E promptly or get urgent eye care that can dilate the pupil. Other new red, painful, light-sensitive eyes without these warning signs: same-day ophthalmic specialist dilated examination if possible",
+        "Sudden vision drop, sudden blindness, a curtain, or severe pain with headache and vomiting: go to A&E now. After surgery, a penetrating injury or an intravitreal injection, a new red painful eye, a sharp vision drop or hypopyon (pus in the front of the eye) means suspected endophthalmitis; go to A&E now. Sudden blur or eye pain while taking immunosuppressants: go to A&E promptly or get urgent eye care that can dilate the pupil. Other new red, painful, light-sensitive eyes without these warning signs: same-day ophthalmic specialist dilated examination if possible",
         "If floaters clearly increase without a curtain or sudden blindness: same-day dilated fundus examination if possible",
       ]),
     ],
@@ -2202,7 +2202,7 @@ export const EN_PACKS: Record<string, TopicPack> = {
     keyPoints: [
       "Glaucoma drops are grouped by how they work. This page does not list brand names. Taking them regularly matters.",
       "Do not change the dose, stop, or share leftover bottles yourself.",
-      "Severe eye pain with headache or vomiting, seeing rainbows, or a sudden drop in vision: go to A&E now. Acute angle closure (a sudden blockage of the eye’s drainage angle) must be ruled out. Call 999 if you cannot get there.",
+      "Severe eye pain with headache or vomiting, seeing rainbows, or a sudden drop in vision: go to A&E now. Acute angle closure (a sudden blockage of the eye’s drainage angle) must be ruled out.",
       "How to put drops is on the drops page. Monitoring the target intraocular pressure (IOP, the pressure inside the eye) is on the glaucoma-monitoring page.",
     ],
     blocks: [
@@ -2262,7 +2262,7 @@ export const EN_PACKS: Record<string, TopicPack> = {
         "In an acute attack or when pressure is very high, A&E or a specialist may use oral (by mouth) or intravenous (into a vein) CAIs. This is not a home “rescue pill”, and this page gives no do-it-yourself dose schedule. Serious risks include electrolyte imbalance (problems with salts in the body), blood disorders and severe sulphonamide-related skin reactions, including Stevens–Johnson syndrome. The treating doctor must check allergy, kidney disease and electrolyte problems.",
       ),
       w(
-        "Severe eye pain with headache and vomiting, seeing rainbows, or a sudden severe loss of vision: go to A&E now. Acute angle closure must be ruled out. Sudden vision drop or sudden blindness: go to A&E now. Call 999 if you cannot get there. Do not change doses, stop on your own or lend leftover drops.",
+        "Severe eye pain with headache and vomiting, seeing rainbows, or a sudden severe loss of vision: go to A&E now. Acute angle closure must be ruled out. Sudden vision drop or sudden blindness: go to A&E now. Do not change doses, stop on your own or lend leftover drops.",
       ),
     ],
   },
@@ -2272,7 +2272,7 @@ export const EN_PACKS: Record<string, TopicPack> = {
     meta: "Shimmering dark patches · retinal migraine · cluster headache · GCA · IIH",
     keyPoints: [
       "Migraine can cause visual aura (a temporary change in vision). Eye care separates a typical, reversible aura from emergencies that can threaten sight or life.",
-      "A sudden change in vision in one eye, or a sudden drop in vision: do not assume it is migraine. Go to A&E now. Call 999 if you cannot get there.",
+      "A sudden change in vision in one eye, or a sudden drop in vision: do not assume it is migraine. Go to A&E now.",
       "A new drooping eyelid, double vision and a wide pupil: go to A&E now. These can be signs of a posterior communicating artery aneurysm (a bulge in an artery near the base of the brain).",
       "If you are aged 50 or over and have new vision warning signs with a new headache or pain when chewing (jaw claudication), giant-cell arteritis must not be missed. See that page.",
     ],
@@ -2297,9 +2297,9 @@ export const EN_PACKS: Record<string, TopicPack> = {
       p("Visual snow is a different, ongoing disturbance that looks like dots or speckles. It is not the same as a classic migraine aura. A doctor should assess it; this page cannot label it for you."),
       h("Retinal migraine"),
       p("Retinal migraine is a rare diagnosis of temporary vision loss in one eye. It is considered only after a clot or other blockage (embolism), temporary narrowing of blood vessels (vasospasm), and other emergencies at the back of the eye have been ruled out."),
-      p("A sudden blurred vision or drop in vision in one eye: do not assume it is migraine. Go to A&E now. Call 999 if you cannot get there."),
+      p("A sudden blurred vision or drop in vision in one eye: do not assume it is migraine. Go to A&E now."),
       p("A first or worst headache that becomes extremely painful within minutes (a thunderclap headache): go to A&E now. Do not try to endure it as migraine. Stroke signs, even if you call them an aura: go to A&E now."),
-      w("A new drooping eyelid, double vision and a wide pupil: go to A&E now. A doctor must exclude a posterior communicating artery aneurysm (a bulge in an artery near the base of the brain) and similar emergencies. Do not wait for a headache to pass. Call 999 if you cannot get there."),
+      w("A new drooping eyelid, double vision and a wide pupil: go to A&E now. A doctor must exclude a posterior communicating artery aneurysm (a bulge in an artery near the base of the brain) and similar emergencies. Do not wait for a headache to pass."),
       h("Cluster headache"),
       p("Cluster headache causes severe pain on one side around the eye. It may come with watering, a blocked nose or a red eye, and attacks occur in clusters. A neurology or headache specialist manages it. This page only helps you recognise the pattern; it does not recommend medicines or inhaled treatments."),
       h("Giant-cell arteritis (GCA): an emergency that can cause blindness"),
@@ -2314,7 +2314,7 @@ export const EN_PACKS: Record<string, TopicPack> = {
       p("This needs assessment by a specialist. Do not try to diagnose it yourself, and do not treat it by losing weight or stopping contraception on your own."),
       h("Warning signs listed on the urgent page"),
       ul([
-        "A sudden drop in vision, sudden blindness, or a curtain across your vision: go to A&E now. Call 999 if you cannot get there",
+        "A sudden drop in vision, sudden blindness, or a curtain across your vision: go to A&E now",
         "Severe eye pain with headache and vomiting: go to A&E now. Acute angle-closure glaucoma (a sudden blockage of the eye’s drainage angle) must also be excluded",
         "New double vision with a wide pupil, or suspected GCA with sudden vision loss: go to A&E now",
       ]),
@@ -2402,7 +2402,7 @@ export const EN_PACKS: Record<string, TopicPack> = {
         "Scleritis: may need NSAIDs by mouth, corticosteroids (steroid medicines), immune-suppressing medicines that reduce the need for steroids, or biologic medicines (medicines made from living cells). All of these need specialist monitoring",
         "This page does not list biologic or oral medicine brand names, or give default doses in milligrams or times per day",
       ]),
-      w("Necrotising scleritis (the tissue may become thin or die) or severe, drilling pain that wakes you: do not wait for a routine clinic. Go to A&E now, or get same-day urgent eye care. A sudden drop in vision or sudden blindness, or severe pain with headache and vomiting: go to A&E now. Call 999 if you cannot get there. Do not assume it is conjunctivitis."),
+      w("Necrotising scleritis (the tissue may become thin or die) or severe, drilling pain that wakes you: do not wait for a routine clinic. Go to A&E now, or get same-day urgent eye care. A sudden drop in vision or sudden blindness, or severe pain with headache and vomiting: go to A&E now. Do not assume it is conjunctivitis."),
       p("After eye surgery or an eye injury, even months or longer later, new redness, severe pain or pus-like discharge needs an ophthalmologist to exclude infection or post-operative necrotising inflammation (tissue damage). Do not assume it is a rheumatic flare, and do not restart leftover steroid drops. Do not start immune-suppressing treatment until infection is excluded."),
       h("Other red eyes (do not self-match)"),
       ul([
@@ -3658,56 +3658,56 @@ export const EN_PACKS: Record<string, TopicPack> = {
     ],
   },
   "t-pal-stairs": {
-    title: "Hyperopia and progressive lenses: going downstairs",
-    tag: "Optics illustration · not a test",
-    meta: "Near zone · magnification · blur · prism",
+    title: "Long-sightedness and progressive lenses: going downstairs",
+    tag: "Illustration only · not an eye test",
+    meta: "Near zone · magnification · blur · prism effect",
     keyPoints: [
-      "If you only look down without adjusting head posture, the line of sight often crosses the near or intermediate zone; for hyperopes near power = distance + add, so plus-lens effects are stronger.",
-      "Main optical issues are magnification, blur, and base-up prism (steps look lower) — depth cues can conflict.",
-      "Tuck the chin slightly so gaze uses the distance zone; on stairs, use the handrail, slow down, and keep good lighting. Adaptation varies — often days to weeks.",
-      "If after about two weeks distortion still affects safety, return to the original dispenser to check — not an A&E path.",
+      "If you only look down without changing your head position, your line of sight often crosses the near or middle zone. With long-sightedness, the near zone has extra focusing power (near power = distance power + add), so the plus-lens effects are stronger.",
+      "The main optical effects are magnification (things look larger), blur and prism that makes steps look lower (base-up prism). These can send conflicting depth cues to the brain.",
+      "Tilt your chin slightly so your gaze uses the distance zone. On stairs, use the handrail, slow down and keep the area well lit. People adapt at different rates, often over days to weeks.",
+      "If distortion still affects safety after about two weeks, return to the original lens dispenser for a check. This is not an A&E path.",
     ],
     blocks: [
       p(
-        "When a person with hyperopia wears progressive addition lenses (PAL), the main optical problem on stairs — especially going down — is that if you only look downward without adjusting head posture, the line of sight often crosses the near or intermediate zone at the bottom of the lens. That zone has the highest add; in hyperopia it is a stronger plus lens (near power = distance power + add), so the plus-lens effect is magnified.",
+        "If you are long-sighted (hyperopic) and wear progressive addition lenses (PAL), stairs can be harder to judge. This is especially true going down. If you only look down without moving your head, your line of sight often crosses the near or middle zone at the bottom of the lens. This zone has the strongest add (extra focusing power). In long-sightedness, it acts as a stronger plus lens: near power = distance power + add. This makes the plus-lens effects stronger.",
       ),
-      h("Progressive lens zones (build the concept first)"),
+      h("The zones of a progressive lens"),
       ul([
-        "Top: distance zone.",
-        "Corridor in the middle: intermediate transition.",
-        "Bottom: near zone (for near work; highest add. In hyperopia that zone is a stronger plus lens; in myopia the near power may still be minus, only with a higher add).",
-        "Sides: unavoidable peripheral aberration (blur, swim) — a design limit that cannot be fully removed.",
+        "Top: distance zone (for looking far away).",
+        "Middle corridor: transition zone (for intermediate distances).",
+        "Bottom: near zone (for close work; strongest add. With long-sightedness, this is a stronger plus lens. With short-sightedness, the near power may still be minus, even with a higher add).",
+        "Sides: peripheral aberration (blur and distortion) cannot be fully removed. This is a limit of the lens design.",
       ]),
       p(
-        "Looking straight ahead through the distance zone is fine. Going downstairs, the eyes naturally look down at steps about 1–2 m away — far beyond the ~40 cm near design — so without adjusting head posture the line of sight often crosses the near or intermediate zone.",
+        "Looking straight ahead through the distance zone is fine. Going downstairs, you naturally look at steps about 1–2 m away. This is much farther than the near zone is designed for, at about 40 cm. If you do not adjust your head position, your line of sight often crosses the near or middle zone.",
       ),
-      h("Three main optical problems (stronger in hyperopia)"),
+      h("Three main optical effects (often stronger with long-sightedness)"),
       ol([
-        "Magnification: plus lenses enlarge the image. A higher add in the near zone makes steps look larger and closer for hyperopes. Wrong distance cues make height and distance easy to misjudge.",
-        "Blur / defocus: the near zone is focused for about 30–40 cm. Steps are farther, so the retinal image softens and edges are harder to place.",
-        "Prismatic effect: looking away from the optical centre induces prism. For plus (hyperopia), looking down tends to give base-up prism, which makes objects look lower than they are. Steps can look both larger and lower — conflicting depth cues. (Myopes use minus lenses; the prism direction reverses and magnification is usually milder.)",
+        "Magnification: plus lenses make the image look larger. A stronger add in the near zone can make steps look larger and closer when you are long-sighted. Misleading distance cues can make it hard to judge height and distance.",
+        "Blur / defocus: the near zone focuses at about 30–40 cm. The steps are farther away, so the image on the retina (the light-sensitive layer at the back of the eye) can be blurred. Edges may be harder to locate.",
+        "Prism effect: looking away from the optical centre can create prism. With plus lenses (long-sightedness), looking down tends to create base-up prism. This can make objects look lower than they are. Steps may look larger and lower at the same time, giving conflicting depth cues. People with short-sightedness use minus lenses; the prism direction reverses, and magnification is usually milder.",
       ]),
       p(
-        "These effects matter more going downstairs, where each riser must be judged precisely. Going up is usually milder (gaze flatter) but still affected if head posture is wrong. In a study of community-dwelling older adults (about 63–90 years), multifocal wearers (bifocal, trifocal or progressive) had a higher adjusted odds of any fall than non-multifocal wearers (OR about 2.29, 95% CI 1.06–4.92), and more falls related to stairs — population relative risk, not personal prognosis, and not a brand comparison. The main mechanisms are lower-field blur and spatial distortion.",
+        "These effects matter most going downstairs, because you need to judge each step precisely. Going up is often milder because your gaze is flatter, but it can still be affected if your head position is wrong. In a study of older adults living in the community (about 63–90 years old), people wearing multifocal lenses (bifocal, trifocal or progressive) had higher adjusted odds of any fall than people not wearing them (odds ratio [OR] about 2.29; 95% confidence interval [CI] 1.06–4.92). They also had more falls related to stairs. These are population relative-risk results, not your personal prognosis, and not a brand comparison. The main mechanisms discussed are blur in the lower part of your field of view and distortion of space.",
       ),
       p(
-        "Peripheral aberration can add “swim”: as the head or body moves, floor or step edges seem to shift, which further upsets balance.",
+        "Peripheral aberration can also cause a “swim” effect. As your head or body moves, the floor or step edges may seem to shift. This can further disturb your balance.",
       ),
       h("Illustration", "pal-stairs-sim"),
       p(
-        "The figure marks lens zones, gaze path, and how magnification, blur and prism change the stair image. Toggle hyperope / myope and adjust power and head tilt to compare — teaching illustration only, not a vision test or dispensing assessment.",
+        "The figure shows the lens zones and gaze path. It also shows how magnification, blur and prism can change the view of the stairs. You can switch between long- and short-sightedness and adjust the power and head tilt. This is a teaching illustration only. It is not an eye test or an assessment for dispensing lenses.",
       ),
       h("General points"),
       ul([
-        "Gaze habit: tuck the chin slightly so you look through the upper distance zone at the steps, rather than dropping the eyes alone. It takes deliberate practice at first.",
-        "Safety: on stairs, use the handrail when you can, slow down, and keep good lighting. Do not rush.",
-        "Adaptation varies — often days to weeks. If after about two weeks steps still feel badly misplaced, dizzy or unsafe, return to the original dispenser to check. The dispenser may review fitting height, frame slip or pantoscopic tilt, prescription and lens design.",
+        "Gaze: tuck your chin slightly so you look through the upper distance zone at the steps, rather than only dropping your eyes. This may take practice at first.",
+        "Safety: use the handrail when you can, slow down and make sure the stairs are well lit. Do not rush.",
+        "Adaptation varies — often days to weeks. If steps still feel badly misplaced, you feel dizzy, or safety is affected after about two weeks, please return to the original lens dispenser for a check. They may review the fitting height, whether the frame slips, the pantoscopic tilt (the frame’s forward angle), your prescription and the lens design.",
       ]),
       p(
-        "These issues are intrinsic to progressive optics — not only “a wrong pair”. Correct fitting height, frame adjustment and gaze habit may help; suitability and adjustments are for the original dispenser to assess.",
+        "These effects are part of progressive lens optics; they do not only happen with “the wrong pair”. Correct fitting height, frame adjustment and gaze habits may help. The original lens dispenser should assess suitability and adjustments.",
       ),
       note(
-        "Not a substitute for a registered doctor. This page is optics education and illustration — not diagnosis, prescribing, booking, selling or referral, and not a personal dispensing analysis. Cross-read: presbyopia, refractive error, and spectacle Rx decode.",
+        "This cannot replace a registered doctor. This page is optics education and illustration — not diagnosis, prescribing, booking, selling or referral, and not a personal dispensing analysis. The Traditional Chinese version is authoritative. Cross-read: presbyopia, refractive error, and understanding your spectacle prescription.",
       ),
     ],
   },
