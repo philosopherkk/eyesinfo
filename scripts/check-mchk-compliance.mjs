@@ -403,11 +403,11 @@ export const AUDIO_NOTICE_RULES = {
     disclaimer:
       /(?:cannot|can't|does not|do not|not a)\s+(?:replace|substitute(?:\s+for)?).{0,40}registered doctor|registered doctor.{0,40}(?:cannot|not a substitute)/i,
     authority:
-      /Traditional Chinese.{0,80}(?:prevails|authoritative|takes precedence)|zh-Hant.{0,40}prevails/i,
+      /Traditional Chinese.{0,80}(?:prevails|authoritative|takes precedence)|zh-Hant.{0,40}prevails|governed by the Traditional Chinese/i,
   },
   ja: {
     lang: "ja",
-    disclaimer: /登録医(?:師|师)?(?:の)?(?:個別評価の)?(?:代わりにはなりません|代替にはなりません|対面(?:診察|診療)?の代わりにはなりません)/,
+    disclaimer: /登録医(?:師|师)?(?:の)?(?:個別評価の)?(?:代わりにはなりません|代替にはなりません|対面(?:診察|診療)?の代わりにはなりません)|登録医(?:師|师)?に代わるものではありません/,
     authority: /繁体字中国語|繁體中文|zh-Hant/,
   },
 };

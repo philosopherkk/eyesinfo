@@ -345,7 +345,7 @@ describe("topic structure polish", () => {
 
     assert.match(en, /Do you have to wait until it is “ripe”\?/);
     assert.match(en, /FACT \(Day et al\., Ophthalmology 2020\)/);
-    assert.match(en, /Why drops again and again still feel inadequate/);
+    assert.match(en, /Why using drops again and again may not be enough/);
     assert.match(en, /DREAM randomised trial/);
     assert.match(en, /Three care directions a doctor may discuss/);
 
@@ -409,17 +409,18 @@ describe("topic structure polish", () => {
     assert.match(cites, /pmid:\s*"30862377"/);
 
     assert.match(en, /where multifocals are not suitable/);
-    assert.match(en, /Not suitable/);
-    assert.match(en, /Post-op macular oedema can occur; higher with diabetes or posterior capsule rupture/);
+    assert.match(en, /Usually not suitable/);
+    assert.match(en, /Postoperative macular oedema can occur; higher with diabetes or posterior capsule rupture/);
     assert.doesNotMatch(en, /Not uncommon in the literature; higher with diabetes/);
     assert.doesNotMatch(en, /often peaks at 4–6 weeks/);
     assert.match(en, /seen in early literature/);
     assert.match(en, /Montesano et al\./);
     assert.match(en, /not a brand comparison/);
-    assert.match(en, /rejection risk varies by person and disease state — but is never zero/);
+    assert.match(en, /rejection risk varies between people and disease states/);
+    assert.match(en, /The rejection risk is never zero/);
     assert.doesNotMatch(en, /lower than for some solid organs/);
-    assert.match(en, /not a guarantee of “curing” nystagmus/);
-    assert.match(en, /not your personal prognosis and not a brand comparison/);
+    assert.match(en, /not a guarantee of curing nystagmus/);
+    assert.match(en, /not your personal prognosis, and they are not a brand comparison/);
 
     assert.match(ja, /多焦点が不適な状況/);
     assert.match(ja, /術後黄斑浮腫は起こり得る；糖尿病・後嚢破損では高め/);

@@ -190,6 +190,20 @@ describe("check-mchk-compliance", () => {
       ).length,
       0,
     );
+    assert.equal(
+      findAudioScriptNoticeViolations(
+        "src/data/audio-scripts/en/d1.json",
+        '{"text":"This cannot replace a registered doctor. All materials are governed by the Traditional Chinese version on eyesinfo.org (以繁體中文為準)."}',
+      ).length,
+      0,
+    );
+    assert.equal(
+      findAudioScriptNoticeViolations(
+        "src/data/audio-scripts/ja/d1.json",
+        '{"text":"登録医師に代わるものではありません。繁体字中国語版に準拠します。"}',
+      ).length,
+      0,
+    );
   });
 
   it("runComplianceCheck fails closed on audio scripts missing notices", () => {
