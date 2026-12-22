@@ -5,7 +5,7 @@ Preview only. This note is for the next coding agent. Read it from git and follo
 ## Do not merge
 
 - Draft PR **#139** (`feat/eyesinfo-daily-preview`) must **not** be merged, and must **not** be marked ready.
-- This fix lives on its own branch, based on `feat/eyesinfo-daily-preview`. Its pull request targets **`feat/eyesinfo-daily-preview`**, not `main`, and stays a **draft**.
+- This fix is draft PR **#140**: https://github.com/philosopherkk/eyesinfo/pull/140 . The branch is `cursor/preview-review-fixes-5ada`, based on `feat/eyesinfo-daily-preview`. The pull request targets **`feat/eyesinfo-daily-preview`**, not `main`, and stays a **draft**.
 - Nothing merges to `main` until KK says **Merge**.
 - Do not run `vercel --prod`. Do not change DNS, Cloudflare, or the production domain. Production `eyesinfo.org` tracks `main` only.
 
