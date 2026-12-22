@@ -2,6 +2,13 @@
 
 Git-sourced history for this site. Entries follow commits on `main`, not chat notes.
 
+## chore — daily-preview review fixes (unreleased, 2026-12-22)
+
+Preview branch only. No `CONTENT_VERSION` bump (stays **1.85**). Review date stays 2026-10-06. Not for `main` until KK says Merge. Draft PR #139 stays a draft.
+
+- **Summary:** Myth cards keep a quoted claim only when the page rejects it, and they show the full false sentence instead of a bare disease name, mnemonic, exam label or emergency instruction. Pilot audio transcripts for d1–d10 drop the repeated Traditional Chinese authority sentence. The added call-999 half-sentence is removed where the page does not say 999 (d1, d2, d3, d5, d6, d7, d8, d10); d4 and d9 keep it. The four d2 scripts now match the page: preservative-free tears and lid care are home care; a registered doctor decides prescription anti-inflammatory drops and punctal plugs. Spoken `.m4a` files are unchanged and still need regeneration. Agent note: `docs/plans/PREVIEW-REVIEW-FIXES-2026-12-22.md`.
+- **Files:** `src/lib/myth-facts.ts`, `src/lib/myth-facts.test.ts`, `src/components/topic-body.tsx`, `src/data/audio-scripts/{yue,cmn,en,ja}/d1.json`–`d10.json`, `scripts/audio-script-review.test.mjs`, `package.json`, `docs/plans/PREVIEW-REVIEW-FIXES-2026-12-22.md`, `CHANGELOG.md`
+
 ## chore — SEO head fixes (unreleased, 2026-12-14)
 
 - **Summary:** Approved head-only SEO. No `CONTENT_VERSION` bump (stays **1.85**). Site-wide 覆核 date unchanged. (1) `/t/t-pterygium` document title 繁「翼狀胬肉：生活上遮陽｜護眼學堂」; zh-Hans via `toHans`; EN/JA titles unchanged; visible H1 and `/t/d10` unchanged. (2) Homepage `?lang=` returns HTTP 308 with the query dropped: `en` → `/en`, `ja` → `/ja`, `zh-Hans` and `zh-CN` → `/zh-Hans`, `zh-Hant` → `/`. The Traditional Chinese hop also sets a short-lived `eyesinfo-zh-hant` cookie so the landed `/` shows and remembers 繁 even when another language was saved; the cookie is cleared on arrival and is not left on the URL. These 308s send `Cache-Control: no-store` so a browser does not reuse a cached hop and skip that cookie. Bare `/` without that cookie is unchanged. Other paths keep `?lang=`. (3) Longer head descriptions for `/resources`, `/saved`, `/legal` (saved and legal English unchanged; zh-Hans via `toHans`, so legal keeps 覆 in 覆核).
