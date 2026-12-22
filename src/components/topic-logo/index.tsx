@@ -29,6 +29,42 @@ import {
   TacrolimusLidLogo,
 } from "./batch-3";
 import {
+  ChildLogo,
+  ContactLensLogo,
+  NldoLogo,
+  RolesLogo,
+  SteroidLogo,
+  StrabLogo,
+  TedLogo,
+} from "./batch-4";
+import {
+  DilateLogo,
+  GlaucomaDropsLogo,
+  LasikLogo,
+  LubeLogo,
+  PterygiumLogo,
+  RvoLogo,
+  UveitisLogo,
+} from "./batch-5";
+import {
+  ChemBurnLogo,
+  GcaLogo,
+  HighMyopiaPathologyLogo,
+  KeratoconusLogo,
+  MigraineLogo,
+  ScleritisLogo,
+  StrabSurgeryLogo,
+} from "./batch-6";
+import {
+  AllergyHkLogo,
+  BluelightLogo,
+  ColourVisionLogo,
+  CornealTransplantLogo,
+  GlaucomaMonitorLogo,
+  OpticNeuritisLogo,
+  SteroidSparingLogo,
+} from "./batch-7";
+import {
   D1Logo,
   D2Logo,
   D3Logo,
@@ -146,6 +182,62 @@ function topicArtFor(
       return EpiblepharonLogo;
     case "t-ptosis":
       return PtosisLogo;
+    case "t-nldo":
+      return NldoLogo;
+    case "t-strab":
+      return StrabLogo;
+    case "t-child":
+      return ChildLogo;
+    case "t-cl":
+      return ContactLensLogo;
+    case "t-steroid":
+      return SteroidLogo;
+    case "t-ted":
+      return TedLogo;
+    case "t-roles":
+      return RolesLogo;
+    case "t-dilate":
+      return DilateLogo;
+    case "t-pterygium":
+      return PterygiumLogo;
+    case "t-lube":
+      return LubeLogo;
+    case "t-rvo":
+      return RvoLogo;
+    case "t-lasik":
+      return LasikLogo;
+    case "t-uveitis":
+      return UveitisLogo;
+    case "t-gldrops":
+      return GlaucomaDropsLogo;
+    case "t-migraine":
+      return MigraineLogo;
+    case "t-strabsx":
+      return StrabSurgeryLogo;
+    case "t-scleritis":
+      return ScleritisLogo;
+    case "t-gca":
+      return GcaLogo;
+    case "t-chem":
+      return ChemBurnLogo;
+    case "t-high-myopia-pathology":
+      return HighMyopiaPathologyLogo;
+    case "t-keratoconus":
+      return KeratoconusLogo;
+    case "t-allergy-hk":
+      return AllergyHkLogo;
+    case "t-bluelight":
+      return BluelightLogo;
+    case "t-colour-vision":
+      return ColourVisionLogo;
+    case "t-steroid-sparing":
+      return SteroidSparingLogo;
+    case "t-glaucoma-monitor":
+      return GlaucomaMonitorLogo;
+    case "t-optic-neuritis":
+      return OpticNeuritisLogo;
+    case "t-corneal-transplant":
+      return CornealTransplantLogo;
     default:
       return undefined;
   }
