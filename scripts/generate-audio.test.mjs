@@ -1,0 +1,169 @@
+#!/usr/bin/env node
+import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { describe, it } from "node:test";
+import {
+  generateAudio,
+  hashScriptText,
+  parseGenerateAudioArgs,
+  parseOnlyList,
+  shouldSkipUnchanged,
+  MIN_AUDIO_BYTES,
+} from "./generate-audio.mjs";
+
+describe("generate-audio CLI", () => {
+  it("defaults --only to the d1–d10 pilot", () => {
+    const parsed = parseGenerateAudioArgs([]);
+    assert.equal(parsed.error, undefined);
+    assert.deepEqual(parsed.only, [
+      "d1",
+      "d2",
+      "d3",
+      "d4",
+      "d5",
+      "d6",
+      "d7",
+      "d8",
+      "d9",
+      "d10",
+    ]);
+    assert.equal(parsed.dryRun, false);
+  });
+
+  it("parses --only=d1,d2 and --dry-run", () => {
+    const parsed = parseGenerateAudioArgs(["--only=d1,d2", "--dry-run"]);
+    assert.equal(parsed.error, undefined);
+    assert.deepEqual(parsed.only, ["d1", "d2"]);
+    assert.equal(parsed.dryRun, true);
+  });
+
+  it("parses --only d1,d2 as a separate argument", () => {
+    const parsed = parseGenerateAudioArgs(["--only", "d1,d2"]);
+    assert.deepEqual(parsed.only, ["d1", "d2"]);
+  });
+
+  it("rejects non-pilot topic ids", () => {
+    const parsed = parseOnlyList("d1,t-cataract");
+    assert.match(parsed.error ?? "", /non-pilot/);
+    const cli = parseGenerateAudioArgs(["--only=d11"]);
+    assert.match(cli.error ?? "", /non-pilot/);
+  });
+
+  it("rejects unknown flags", () => {
+    const parsed = parseGenerateAudioArgs(["--all"]);
+    assert.match(parsed.error ?? "", /unexpected argument/);
+  });
+});
+
+describe("generate-audio hash skip", () => {
+  it("hashes script bytes stably", () => {
+    assert.equal(hashScriptText("abc"), hashScriptText("abc"));
+    assert.notEqual(hashScriptText("abc"), hashScriptText("abd"));
+  });
+
+  it("skips when hash matches and output is larger than 5 KB", () => {
+    const root = mkdtempSync(join(tmpdir(), "eyesinfo-audio-skip-"));
+    try {
+      const out = join(root, "d1.m4a");
+      writeFileSync(out, Buffer.alloc(MIN_AUDIO_BYTES + 1, 1));
+      const hash = hashScriptText("script-v1");
+      assert.equal(
+        shouldSkipUnchanged({
+          hash,
+          manifestEntry: { hash },
+          outputFile: out,
+        }),
+        true,
+      );
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("does not skip when the hash changed, the file is tiny, or --force is set", () => {
+    const root = mkdtempSync(join(tmpdir(), "eyesinfo-audio-noskip-"));
+    try {
+      const out = join(root, "d1.m4a");
+      writeFileSync(out, Buffer.alloc(MIN_AUDIO_BYTES + 8, 1));
+      const hash = hashScriptText("script-v1");
+      assert.equal(
+        shouldSkipUnchanged({
+          hash: hashScriptText("script-v2"),
+          manifestEntry: { hash },
+          outputFile: out,
+        }),
+        false,
+      );
+      writeFileSync(out, Buffer.alloc(100, 1));
+      assert.equal(
+        shouldSkipUnchanged({
+          hash,
+          manifestEntry: { hash },
+          outputFile: out,
+        }),
+        false,
+      );
+      writeFileSync(out, Buffer.alloc(MIN_AUDIO_BYTES + 8, 1));
+      assert.equal(
+        shouldSkipUnchanged({
+          hash,
+          force: true,
+          manifestEntry: { hash },
+          outputFile: out,
+        }),
+        false,
+      );
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("dry-run skips unchanged hashes and reports would-synthesize otherwise", () => {
+    const root = mkdtempSync(join(tmpdir(), "eyesinfo-audio-dry-"));
+    try {
+      mkdirSync(join(root, "src/data/audio-scripts/yue"), { recursive: true });
+      mkdirSync(join(root, "src/data/audio-scripts/cmn"), { recursive: true });
+      mkdirSync(join(root, "src/data/audio-scripts/en"), { recursive: true });
+      mkdirSync(join(root, "src/data/audio-scripts/ja"), { recursive: true });
+      mkdirSync(join(root, "public/audio/yue"), { recursive: true });
+
+      const notices = {
+        yue: "不能代替註冊醫生。以繁體中文為準。",
+        cmn: "不能代替注册医生。以繁体中文为准。",
+        en: "This cannot replace a registered doctor. Traditional Chinese text on this site prevails.",
+        ja: "登録医の代わりにはなりません。繁体字中国語を基準とします。",
+      };
+      for (const lang of ["yue", "cmn", "en", "ja"]) {
+        writeFileSync(
+          join(root, "src/data/audio-scripts", lang, "d1.json"),
+          `${JSON.stringify({ topicId: "d1", lang, text: notices[lang] }, null, 2)}\n`,
+        );
+      }
+
+      const yueRaw = `${JSON.stringify({ topicId: "d1", lang: "yue", text: notices.yue }, null, 2)}\n`;
+      const yueHash = hashScriptText(yueRaw);
+      writeFileSync(join(root, "public/audio/yue/d1.m4a"), Buffer.alloc(MIN_AUDIO_BYTES + 32, 2));
+      writeFileSync(
+        join(root, "src/data/audio-manifest.json"),
+        `${JSON.stringify(
+          {
+            version: 1,
+            tracks: { d1: { yue: { hash: yueHash, bytes: MIN_AUDIO_BYTES + 32 } } },
+          },
+          null,
+          2,
+        )}\n`,
+      );
+
+      const { results } = generateAudio(root, { only: ["d1"], dryRun: true });
+      const yue = results.find((r) => r.lang === "yue");
+      const en = results.find((r) => r.lang === "en");
+      assert.equal(yue?.status, "skipped");
+      assert.equal(en?.status, "would-synthesize");
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+});

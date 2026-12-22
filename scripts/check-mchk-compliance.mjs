@@ -12,6 +12,7 @@
  *   - src/i18n/**
  *   - src/components/**
  *   - src/routes/**
+ *   - src/data/audio-scripts/** (also fails closed on missing notices)
  *   - index.html (if present)
  *   - any *.md under src/ or content/
  *
@@ -119,6 +120,64 @@ const BAN_RULES = /** @type {BanRule[]} */ ([
   { id: "一定好", pattern: /一定好/, label: "一定好" },
   { id: "包靚", pattern: /包靚|包靓/, label: "包靚" },
 
+  // Simplified Chinese publicity / canvassing
+  { id: "最好的医生", pattern: /最好的医生/, label: "最好的医生" },
+  { id: "第一医生", pattern: /第一医生|第一醫生/, label: "第一医生／第一醫生" },
+  {
+    id: "患者见证",
+    pattern: /患者见证|患者見證|患者证言|患者證言/,
+    label: "患者见证／证言",
+    skipNegated: true,
+  },
+  { id: "马上预约", pattern: /马上预约|立即预约诊所|立刻预约诊所/, label: "马上预约" },
+  { id: "包治", pattern: /包治(?:百病)?/, label: "包治", skipNegated: true },
+  {
+    id: "保证见效",
+    pattern: /保证见效|保證見效|保证康复|保證康復/,
+    label: "保证见效／康复",
+    skipNegated: true,
+  },
+  { id: "百分百成功", pattern: /百分百成功|百分之百成功/, label: "百分百成功" },
+
+  // Colloquial Cantonese canvassing / guarantees
+  { id: "包你好", pattern: /包你好|包你睇好|包醫好|包医好/, label: "包你好／包醫好" },
+  { id: "一定醫得好", pattern: /一定醫得好|一定医得好|一定搞掂/, label: "一定醫得好／一定搞掂" },
+  {
+    id: "保證搞掂",
+    pattern: /保證搞掂|保证搞掂|保證見效|保证见效/,
+    label: "保證搞掂／見效",
+    skipNegated: true,
+  },
+  { id: "最勁醫生", pattern: /最勁醫生|最劲医生|最勁眼科/, label: "最勁醫生" },
+  { id: "即刻預約", pattern: /即刻預約|即刻预约|而家預約|而家预约/, label: "即刻預約" },
+  { id: "平靚正", pattern: /平靚正|平靓正/, label: "平靚正" },
+
+  // Japanese publicity / guarantees (保証 is distinct from 保證／保证)
+  { id: "最高の医師", pattern: /最高の医師|最高の眼科医|一番の医師|一番の眼科医/, label: "最高の医師" },
+  { id: "名医", pattern: /名医/, label: "名医", skipNegated: true },
+  {
+    id: "完治保証",
+    pattern: /完治保証|保証完治|絶対に治る|必ず治ります/,
+    label: "完治保証／絶対に治る",
+    skipNegated: true,
+  },
+  {
+    id: "体験談",
+    pattern: /患者の体験談|体験談|口コミ/,
+    label: "体験談／口コミ",
+    skipNegated: true,
+  },
+  { id: "割引", pattern: /割引/, label: "割引", skipNegated: true },
+  { id: "特価-ja", pattern: /特価/, label: "特価", skipNegated: true },
+  { id: "今すぐ予約", pattern: /今すぐ予約|直ちに予約/, label: "今すぐ予約" },
+  { id: "キャンペーン", pattern: /キャンペーン/, label: "キャンペーン", skipNegated: true },
+  {
+    id: "保証します",
+    pattern: /保証します|保証いたします/,
+    label: "保証します",
+    skipNegated: true,
+  },
+
   // Bare 「保證」when not clearly negated. Bare 「根治」is NOT banned.
   {
     id: "保證-bare",
@@ -126,7 +185,98 @@ const BAN_RULES = /** @type {BanRule[]} */ ([
     label: "保證（非否定）",
     skipNegated: true,
   },
+  {
+    id: "保証-bare",
+    pattern: /保証/,
+    label: "保証（非否定）",
+    skipNegated: true,
+  },
 ]);
+
+/**
+ * Drug / drop / IOL / device trade names. Education copy must use INN or class
+ * only. Latin names are case-insensitive whole tokens. `t-protopic` (legacy
+ * slug) is not a display brand mention.
+ * @type {BanRule[]}
+ */
+const BRAND_RULES = [
+  { id: "brand-restasis", pattern: /\bRestasis\b/i, label: "brand: Restasis" },
+  { id: "brand-xiidra", pattern: /\bXiidra\b/i, label: "brand: Xiidra" },
+  { id: "brand-ikervis", pattern: /\bIkervis\b/i, label: "brand: Ikervis" },
+  {
+    id: "brand-protopic",
+    pattern: /(?<!t-)\bProtopic\b/i,
+    label: "brand: Protopic",
+  },
+  { id: "brand-lumigan", pattern: /\bLumigan\b/i, label: "brand: Lumigan" },
+  { id: "brand-xalatan", pattern: /\bXalatan\b/i, label: "brand: Xalatan" },
+  { id: "brand-travatan", pattern: /\bTravatan\b/i, label: "brand: Travatan" },
+  { id: "brand-cosopt", pattern: /\bCosopt\b/i, label: "brand: Cosopt" },
+  { id: "brand-azopt", pattern: /\bAzopt\b/i, label: "brand: Azopt" },
+  { id: "brand-alphagan", pattern: /\bAlphagan\b/i, label: "brand: Alphagan" },
+  { id: "brand-timoptol", pattern: /\bTimoptol\b/i, label: "brand: Timoptol" },
+  { id: "brand-ganfort", pattern: /\bGanfort\b/i, label: "brand: Ganfort" },
+  { id: "brand-combigan", pattern: /\bCombigan\b/i, label: "brand: Combigan" },
+  { id: "brand-saflutan", pattern: /\bSaflutan\b/i, label: "brand: Saflutan" },
+  { id: "brand-taptiqom", pattern: /\bTaptiqom\b/i, label: "brand: Taptiqom" },
+  { id: "brand-duotrav", pattern: /\bDuoTrav\b/i, label: "brand: DuoTrav" },
+  { id: "brand-simbrinza", pattern: /\bSimbrinza\b/i, label: "brand: Simbrinza" },
+  { id: "brand-systane", pattern: /\bSystane\b/i, label: "brand: Systane" },
+  {
+    id: "brand-refresh-tears",
+    pattern: /\bRefresh\s+(?:Tears|Plus|Optive|Liquigel)\b/i,
+    label: "brand: Refresh Tears/Plus/Optive",
+  },
+  { id: "brand-genteal", pattern: /\bGenTeal\b/i, label: "brand: GenTeal" },
+  { id: "brand-hylo", pattern: /\bHylo(?:-Comod|-Gel)?\b/i, label: "brand: Hylo" },
+  { id: "brand-artelac", pattern: /\bArtelac\b/i, label: "brand: Artelac" },
+  { id: "brand-optive", pattern: /\bOptive\b/i, label: "brand: Optive" },
+  { id: "brand-hycosan", pattern: /\bHycosan\b/i, label: "brand: Hycosan" },
+  { id: "brand-thealoz", pattern: /\bThealoz\b/i, label: "brand: Thealoz" },
+  { id: "brand-vismed", pattern: /\bVismed\b/i, label: "brand: Vismed" },
+  {
+    id: "brand-tears-naturale",
+    pattern: /\bTears\s+Naturale\b/i,
+    label: "brand: Tears Naturale",
+  },
+  { id: "brand-cravit", pattern: /\bCravit\b/i, label: "brand: Cravit" },
+  { id: "brand-vigamox", pattern: /\bVigamox\b/i, label: "brand: Vigamox" },
+  { id: "brand-ciloxan", pattern: /\bCiloxan\b/i, label: "brand: Ciloxan" },
+  { id: "brand-tobrex", pattern: /\bTobrex\b/i, label: "brand: Tobrex" },
+  { id: "brand-tobradex", pattern: /\bTobradex\b/i, label: "brand: Tobradex" },
+  { id: "brand-maxitrol", pattern: /\bMaxitrol\b/i, label: "brand: Maxitrol" },
+  { id: "brand-predforte", pattern: /\bPred\s*Forte\b/i, label: "brand: Pred Forte" },
+  { id: "brand-lotemax", pattern: /\bLotemax\b/i, label: "brand: Lotemax" },
+  { id: "brand-acular", pattern: /\bAcular\b/i, label: "brand: Acular" },
+  { id: "brand-nevanac", pattern: /\bNevanac\b/i, label: "brand: Nevanac" },
+  { id: "brand-patanol", pattern: /\bPatanol\b/i, label: "brand: Patanol" },
+  { id: "brand-pataday", pattern: /\bPataday\b/i, label: "brand: Pataday" },
+  { id: "brand-zaditen", pattern: /\bZaditen\b/i, label: "brand: Zaditen" },
+  { id: "brand-lucentis", pattern: /\bLucentis\b/i, label: "brand: Lucentis" },
+  { id: "brand-eylea", pattern: /\bEylea\b/i, label: "brand: Eylea" },
+  { id: "brand-avastin", pattern: /\bAvastin\b/i, label: "brand: Avastin" },
+  { id: "brand-vabysmo", pattern: /\bVabysmo\b/i, label: "brand: Vabysmo" },
+  { id: "brand-beovu", pattern: /\bBeovu\b/i, label: "brand: Beovu" },
+  { id: "brand-ozurdex", pattern: /\bOzurdex\b/i, label: "brand: Ozurdex" },
+  { id: "brand-iluvien", pattern: /\bIluvien\b/i, label: "brand: Iluvien" },
+  { id: "brand-jetrea", pattern: /\bJetrea\b/i, label: "brand: Jetrea" },
+  { id: "brand-visudyne", pattern: /\bVisudyne\b/i, label: "brand: Visudyne" },
+  { id: "brand-acuvue", pattern: /\bAcuvue\b/i, label: "brand: Acuvue" },
+  { id: "brand-acrysof", pattern: /\bAcrySof\b/i, label: "brand: AcrySof" },
+  { id: "brand-panoptix", pattern: /\bPanOptix\b/i, label: "brand: PanOptix" },
+  { id: "brand-vivity", pattern: /\bVivity\b/i, label: "brand: Vivity" },
+  { id: "brand-clareon", pattern: /\bClareon\b/i, label: "brand: Clareon" },
+  { id: "brand-tecnis", pattern: /\bTecnis\b/i, label: "brand: Tecnis" },
+  { id: "brand-symfony", pattern: /\bSymfony\b/i, label: "brand: Symfony" },
+  { id: "brand-eyhance", pattern: /\bEyhance\b/i, label: "brand: Eyhance" },
+  { id: "brand-finevision", pattern: /\bFineVision\b/i, label: "brand: FineVision" },
+  { id: "brand-rayone", pattern: /\bRayOne\b/i, label: "brand: RayOne" },
+  { id: "brand-visumax", pattern: /\bVisuMax\b/i, label: "brand: VisuMax" },
+  { id: "brand-lensx", pattern: /\bLenSx\b/i, label: "brand: LenSx" },
+  { id: "brand-catalys", pattern: /\bCatalys\b/i, label: "brand: Catalys" },
+  { id: "brand-wavelight", pattern: /\bWaveLight\b/i, label: "brand: WaveLight" },
+  { id: "brand-leakwei", pattern: /淚然|新淚然|亮視|舒視能/, label: "brand: 淚然／亮視／舒視能" },
+];
 
 /** Clinic contact / booking pitches. */
 const CONTACT_RULES = /** @type {BanRule[]} */ ([
@@ -176,7 +326,7 @@ const CONTACT_RULES = /** @type {BanRule[]} */ ([
   },
   {
     id: "tel-label",
-    pattern: /(?:電話|电话|致電|致电|查詢熱線|查询热线|聯絡電話|联络电话|Tel\.?|Phone)[:：\s]*[+\d][\d\s\-]{7,}/i,
+    pattern: /(?:電話|电话|致電|致电|查詢熱線|查询热线|聯絡電話|联络电话|Tel\.?|Phone)[:：\s]*[+\d][\d\s-]{7,}/i,
     label: "phone contact",
   },
   {
@@ -191,18 +341,24 @@ const ALLOW_RE = /compliance-allow:\s*([^\n*]+)/i;
 const EN_NEGATION_RE =
   /\b(?:there\s+are\s+)?(?:no|not|never|without|neither|nor)\b/i;
 
+const JA_AFTER_NEGATION_RE =
+  /^(?:[はがをにも、。\s]*)(?:でき)?(?:ません|ない)|^(?:[はがをにも、。\s]*)(?:では|じゃ)?(?:ありません|ない)|^(?:[はがをにも、。\s]*)でもない|^(?:[はがをにも、。\s]*)(?:しません|しない|ではない|とは限らない|用いません|言いません)/;
+
 /**
  * Tight negation: a denial cue must appear in a short window immediately
  * before the match (covers 「不能保證痊癒」「不是術後保證」「不作效果保證」
  * 「本站沒有 WhatsApp」). English uses a modestly longer window so
- * “There are no … testimonials” still works.
+ * “There are no … testimonials” still works. Japanese educational copy
+ * usually negates *after* the noun (「保証できません」「保証ではない」
+ * 「体験談…用いません」).
  * @param {string} line  (preferably already normalised)
  * @param {number} matchIndex
+ * @param {number} [matchLen]
  */
-export function isNegatedAt(line, matchIndex) {
+export function isNegatedAt(line, matchIndex, matchLen = 0) {
   const before = line.slice(Math.max(0, matchIndex - 14), matchIndex);
   if (
-    /(?:不(?:能|是|足|作|以|會|会|屬|属)?|並非|并非|沒有|没有|唔係|唔系|無需|无需|非|無|无|勿|莫)/.test(
+    /(?:不(?:能|是|足|作|以|會|会|屬|属)?|並非|并非|沒有|没有|唔係|唔系|唔會|唔会|唔保證|唔保证|唔使|唔好|唔比較|唔比较|冇|無需|无需|無須|无须|非|無|无|勿|莫)/.test(
       before,
     )
   ) {
@@ -212,8 +368,49 @@ export function isNegatedAt(line, matchIndex) {
   const beforeEn = line.slice(Math.max(0, matchIndex - 80), matchIndex);
   if (EN_NEGATION_RE.test(beforeEn)) return true;
 
+  const after = line.slice(matchIndex + matchLen, matchIndex + matchLen + 40);
+  if (JA_AFTER_NEGATION_RE.test(after)) return true;
+  if (
+    /(?:ない|なし|なく|ません|ありません|ではなく|でもなく|唱えません|なりません|用いません|言いません|しません|ではない|でもない|とは限らない|書かない)/.test(
+      after,
+    )
+  ) {
+    return true;
+  }
+  // 体験談…用いません sits farther along the same disclaimer sentence.
+  const afterWide = line.slice(matchIndex + matchLen, matchIndex + matchLen + 48);
+  if (/(?:用いません|言いません)/.test(afterWide)) return true;
+
   return false;
 }
+
+/** @typedef {{ lang: string, disclaimer: RegExp, authority: RegExp }} AudioNoticeRule */
+
+/** @type {Record<string, AudioNoticeRule>} */
+export const AUDIO_NOTICE_RULES = {
+  yue: {
+    lang: "yue",
+    disclaimer: /不能代替註冊醫生/,
+    authority: /以(?:本站)?繁體中文(?:版)?為準/,
+  },
+  cmn: {
+    lang: "cmn",
+    disclaimer: /不能代替(?:註冊|注册)醫生|不能代替注册医生/,
+    authority: /以(?:本站)?繁[體体]中文(?:版)?[為为]準|以(?:本站)?繁体中文(?:版)?为准/,
+  },
+  en: {
+    lang: "en",
+    disclaimer:
+      /(?:cannot|can't|does not|do not|not a)\s+(?:replace|substitute(?:\s+for)?).{0,40}registered doctor|registered doctor.{0,40}(?:cannot|not a substitute)/i,
+    authority:
+      /Traditional Chinese.{0,80}(?:prevails|authoritative|takes precedence)|zh-Hant.{0,40}prevails/i,
+  },
+  ja: {
+    lang: "ja",
+    disclaimer: /登録医(?:師|师)?(?:の)?(?:個別評価の)?(?:代わりにはなりません|代替にはなりません|対面(?:診察|診療)?の代わりにはなりません)/,
+    authority: /繁体字中国語|繁體中文|zh-Hant/,
+  },
+};
 
 const SCAN_ROOTS = ["src/data", "src/i18n", "src/components", "src/routes"];
 const SCAN_EXTS = new Set([".ts", ".tsx", ".js", ".jsx", ".mjs", ".mts", ".md", ".json", ".html"]);
@@ -315,7 +512,11 @@ export function isExactAllowlisted(matched, allows) {
  * @param {string} text
  * @param {BanRule[]} rules
  */
-export function findViolationsInText(filePath, text, rules = [...BAN_RULES, ...CONTACT_RULES]) {
+export function findViolationsInText(
+  filePath,
+  text,
+  rules = [...BAN_RULES, ...CONTACT_RULES, ...BRAND_RULES],
+) {
   const lines = text.split(/\r?\n/);
   /** @type {{ file: string, line: number, phrase: string, snippet: string }[]} */
   const hits = [];
@@ -334,7 +535,7 @@ export function findViolationsInText(filePath, text, rules = [...BAN_RULES, ...C
       while ((m = re.exec(line)) !== null) {
         const matched = m[0];
         if (isExactAllowlisted(matched, allows)) continue;
-        if (rule.skipNegated && isNegatedAt(line, m.index)) continue;
+        if (rule.skipNegated && isNegatedAt(line, m.index, matched.length)) continue;
         if (rule.id === "hk-mobile" && /pmid\s*:/i.test(line)) continue;
         hits.push({
           file: filePath,
@@ -384,6 +585,68 @@ export function findMissingRefsWarnings(filePath, text) {
 }
 
 /**
+ * Language folder from `.../audio-scripts/{yue,cmn,en,ja}/file.json`.
+ * @param {string} relPath
+ */
+export function audioScriptLangFromPath(relPath) {
+  const norm = relPath.replace(/\\/g, "/");
+  const m = norm.match(/audio-scripts\/(yue|cmn|en|ja)\//);
+  return m ? m[1] : null;
+}
+
+/**
+ * Fail closed when an audio script omits the registered-doctor disclaimer
+ * or the Traditional Chinese authority notice in its language.
+ * Missing `src/data/audio-scripts` is allowed (pilot scripts land later).
+ * @param {string} filePath
+ * @param {string} text
+ */
+export function findAudioScriptNoticeViolations(filePath, text) {
+  const lang = audioScriptLangFromPath(filePath);
+  /** @type {{ file: string, line: number, phrase: string, snippet: string }[]} */
+  const hits = [];
+  if (!lang) {
+    hits.push({
+      file: filePath,
+      line: 1,
+      phrase: "audio-script language folder",
+      snippet: "audio script must live under audio-scripts/{yue,cmn,en,ja}/",
+    });
+    return hits;
+  }
+  const rule = AUDIO_NOTICE_RULES[lang];
+  const hay = normalizeForMatch(text);
+  if (!rule.disclaimer.test(hay)) {
+    hits.push({
+      file: filePath,
+      line: 1,
+      phrase: "missing registered-doctor disclaimer",
+      snippet: `audio script (${lang}) omits the registered-doctor disclaimer`,
+    });
+  }
+  if (!rule.authority.test(hay)) {
+    hits.push({
+      file: filePath,
+      line: 1,
+      phrase: "missing 以繁體中文為準 authority notice",
+      snippet: `audio script (${lang}) omits the Traditional Chinese authority notice`,
+    });
+  }
+  return hits;
+}
+
+/**
+ * @param {string} root
+ * @returns {string[]}
+ */
+export function listAudioScriptFiles(root) {
+  /** @type {string[]} */
+  const out = [];
+  walk(join(root, "src/data/audio-scripts"), out);
+  return out.sort();
+}
+
+/**
  * @param {string} root
  */
 export function runComplianceCheck(root = DEFAULT_ROOT) {
@@ -400,7 +663,18 @@ export function runComplianceCheck(root = DEFAULT_ROOT) {
     warnings.push(...findMissingRefsWarnings(rel, text));
   }
 
-  return { filesScanned: files.length, violations, warnings };
+  const audioFiles = listAudioScriptFiles(root);
+  for (const abs of audioFiles) {
+    const text = readFileSync(abs, "utf8");
+    const rel = relative(root, abs);
+    violations.push(...findAudioScriptNoticeViolations(rel, text));
+  }
+
+  return {
+    filesScanned: files.length + audioFiles.filter((abs) => !files.includes(abs)).length,
+    violations,
+    warnings,
+  };
 }
 
 function main(argv = process.argv.slice(2)) {
