@@ -600,7 +600,157 @@
         "durationSec": 105.624,
         "engine": "edge-tts"
       }
+    },
+    "t-early": {
+      "yue": {
+        "src": "/audio/yue/t-early.m4a",
+        "hash": "a70851a69b06349fb76634aa55dc45e83c63d778119a7f9fe503c31e29dbe6cb",
+        "bytes": 271143,
+        "durationSec": 86.112,
+        "engine": "edge-tts"
+      },
+      "cmn": {
+        "src": "/audio/cmn/t-early.m4a",
+        "hash": "ca5ec69a483d7decec55fd40a2a7bf85b7703a6c61c3289fccde252bf292c80b",
+        "bytes": 208805,
+        "durationSec": 64.704,
+        "engine": "edge-tts"
+      },
+      "en": {
+        "src": "/audio/en/t-early.m4a",
+        "hash": "2a3c4bc6ba5465bc4aa4b4f5fe5793aa539ba93e42b620d0a96f190808f2f421",
+        "bytes": 238371,
+        "durationSec": 76.008,
+        "engine": "edge-tts"
+      },
+      "ja": {
+        "src": "/audio/ja/t-early.m4a",
+        "hash": "d4d877bfffdca62610770ff1083d5f0e3f632a4bb3b98dfb4731377fba8b2b3d",
+        "bytes": 304331,
+        "durationSec": 97.344,
+        "engine": "edge-tts"
+      }
+    },
+    "t-yag": {
+      "yue": {
+        "src": "/audio/yue/t-yag.m4a",
+        "hash": "a186e1ab4714ac21b0e8305ef79bda4b6008663eec83720608e98bc4aad508e5",
+        "bytes": 282551,
+        "durationSec": 89.784,
+        "engine": "edge-tts"
+      },
+      "cmn": {
+        "src": "/audio/cmn/t-yag.m4a",
+        "hash": "f1cc395b31147cfd341a05ac7bdd4c4ff1c7cbcb99a3a10738912f75d247270c",
+        "bytes": 219058,
+        "durationSec": 68.28,
+        "engine": "edge-tts"
+      },
+      "en": {
+        "src": "/audio/en/t-yag.m4a",
+        "hash": "4255c4f11ad37c1ff51149586422929372af159dcc8a4e1f9eeaf1529af61938",
+        "bytes": 239719,
+        "durationSec": 76.512,
+        "engine": "edge-tts"
+      },
+      "ja": {
+        "src": "/audio/ja/t-yag.m4a",
+        "hash": "7e88ef2ad3a47456d3859a968b0f717c9017244f3a55a4a21c58e1ae662067dd",
+        "bytes": 299490,
+        "durationSec": 95.736,
+        "engine": "edge-tts"
+      }
+    },
+    "t-mfiol": {
+      "yue": {
+        "src": "/audio/yue/t-mfiol.m4a",
+        "hash": "7ad8f00e148a41905bc583bc8fe70d410daa1ef04b1fda8a11f446313827f5db",
+        "bytes": 250392,
+        "durationSec": 79.296,
+        "engine": "edge-tts"
+      },
+      "cmn": {
+        "src": "/audio/cmn/t-mfiol.m4a",
+        "hash": "dc0f774acbf4228decd96a0f35e4a7af5c88183cb37cd3b85d64e615dd6a8c53",
+        "bytes": 191271,
+        "durationSec": 60.432,
+        "engine": "edge-tts"
+      },
+      "en": {
+        "src": "/audio/en/t-mfiol.m4a",
+        "hash": "3b7c41040207fdcd5308bd885fd87da98b3a4b6cf4382c575e211cfb2a59351d",
+        "bytes": 226948,
+        "durationSec": 71.928,
+        "engine": "edge-tts"
+      },
+      "ja": {
+        "src": "/audio/ja/t-mfiol.m4a",
+        "hash": "8f1e285329076e19a6c59d6b2a153eb629c620d905f79ad94de117f8fbb757d6",
+        "bytes": 280065,
+        "durationSec": 89.184,
+        "engine": "edge-tts"
+      }
+    },
+    "t-octm": {
+      "yue": {
+        "src": "/audio/yue/t-octm.m4a",
+        "hash": "2dc3e3eeb51daf636d86e62fc9923c8ac9a6357e3359abd81e31b962395b58e8",
+        "bytes": 294209,
+        "durationSec": 93.408,
+        "engine": "edge-tts"
+      },
+      "cmn": {
+        "src": "/audio/cmn/t-octm.m4a",
+        "hash": "d10d49555b12d95b581f428db0939dd1105c2950a90ddacd15f923403f175332",
+        "bytes": 227529,
+        "durationSec": 71.208,
+        "engine": "edge-tts"
+      },
+      "en": {
+        "src": "/audio/en/t-octm.m4a",
+        "hash": "84d77cb45586cf5f0dcc3e7e6c4dc985a04479d8f0f818639413c763cdfc3b1b",
+        "bytes": 262176,
+        "durationSec": 83.88,
+        "engine": "edge-tts"
+      },
+      "ja": {
+        "src": "/audio/ja/t-octm.m4a",
+        "hash": "fa9d72f642b574bee6357f81b2ca8c4cc3fb08008e6474f1a213bef99be6decc",
+        "bytes": 326219,
+        "durationSec": 104.496,
+        "engine": "edge-tts"
+      }
+    },
+    "t-presbyopia": {
+      "yue": {
+        "src": "/audio/yue/t-presbyopia.m4a",
+        "hash": "3424fa0f3e4bea34576dc3acdccae9a622e64d7a6ba94761f7166666f9b76e4c",
+        "bytes": 297513,
+        "durationSec": 94.776,
+        "engine": "edge-tts"
+      },
+      "cmn": {
+        "src": "/audio/cmn/t-presbyopia.m4a",
+        "hash": "740efa26d5eeade5595d28c12193ba179dbdc5b4e8a4b6333d4d0af4ce4f4f8e",
+        "bytes": 235659,
+        "durationSec": 73.776,
+        "engine": "edge-tts"
+      },
+      "en": {
+        "src": "/audio/en/t-presbyopia.m4a",
+        "hash": "75354e24f79e1f7da9062adbb5bf20976b3389d242e491fad3c5b055352a9c58",
+        "bytes": 249187,
+        "durationSec": 78.816,
+        "engine": "edge-tts"
+      },
+      "ja": {
+        "src": "/audio/ja/t-presbyopia.m4a",
+        "hash": "a32b377168f032fbf18973425fd32157e0eb27f3dfe7c64148a2c637e18a1ebd",
+        "bytes": 331142,
+        "durationSec": 105.024,
+        "engine": "edge-tts"
+      }
     }
   },
-  "generatedAt": "2026-12-22T07:58:58.306Z"
+  "generatedAt": "2026-12-22T08:19:03.593Z"
 }
