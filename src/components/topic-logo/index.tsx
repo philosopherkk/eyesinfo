@@ -74,6 +74,13 @@ import {
   PalStairsLogo,
 } from "./batch-8";
 import {
+  BarrierLaserLogo,
+  CataractDayLogo,
+  ChalazionDayLogo,
+  IvtDayLogo,
+  YagCapLogo,
+} from "./batch-9";
+import {
   D1Logo,
   D2Logo,
   D3Logo,
@@ -261,6 +268,16 @@ function topicArtFor(
       return EltMigsLogo;
     case "t-pal-stairs":
       return PalStairsLogo;
+    case "t-ivt-day":
+      return IvtDayLogo;
+    case "t-chalazion-day":
+      return ChalazionDayLogo;
+    case "t-barrier-laser":
+      return BarrierLaserLogo;
+    case "t-yag-cap":
+      return YagCapLogo;
+    case "t-cataract-day":
+      return CataractDayLogo;
     default:
       return undefined;
   }
