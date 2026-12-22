@@ -2,6 +2,15 @@ import type { ReactNode } from "react";
 import { getTopic } from "@/data/topics";
 import { cn } from "@/lib/utils";
 import {
+  AllergyLogo,
+  CataractLogo,
+  ChalazionLogo,
+  DemodexLogo,
+  MyopiaLogo,
+  VegfLogo,
+  WarmCompressLogo,
+} from "./batch-1";
+import {
   D1Logo,
   D2Logo,
   D3Logo,
@@ -77,6 +86,20 @@ function topicArtFor(
       return D9Logo;
     case "d10":
       return D10Logo;
+    case "t-allergy":
+      return AllergyLogo;
+    case "t-vegf":
+      return VegfLogo;
+    case "t-chalazion":
+      return ChalazionLogo;
+    case "t-myopia":
+      return MyopiaLogo;
+    case "t-cataract":
+      return CataractLogo;
+    case "t-warm":
+      return WarmCompressLogo;
+    case "t-demodex":
+      return DemodexLogo;
     default:
       return undefined;
   }
