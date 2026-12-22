@@ -369,18 +369,18 @@ export function isNegatedAt(line, matchIndex, matchLen = 0) {
   const beforeEn = line.slice(Math.max(0, matchIndex - 80), matchIndex);
   if (EN_NEGATION_RE.test(beforeEn)) return true;
 
-  const after = line.slice(matchIndex + matchLen, matchIndex + matchLen + 40);
+  const after = line.slice(matchIndex + matchLen, matchIndex + matchLen + 48);
   if (JA_AFTER_NEGATION_RE.test(after)) return true;
   if (
-    /(?:ない|なし|なく|ません|ありません|ではなく|でもなく|唱えません|なりません|用いません|言いません|しません|ではない|でもない|とは限らない|書かない)/.test(
+    /(?:ない|なし|なく|ません|ありません|ではなく|でもなく|唱えません|なりません|用いません|言いません|しません|ではない|でもない|とは限らない|書かない|行いません)/.test(
       after,
     )
   ) {
     return true;
   }
-  // 体験談…用いません sits farther along the same disclaimer sentence.
+  // 体験談…用いません / 保証すること…行いません sit farther along the same disclaimer sentence.
   const afterWide = line.slice(matchIndex + matchLen, matchIndex + matchLen + 48);
-  if (/(?:用いません|言いません)/.test(afterWide)) return true;
+  if (/(?:用いません|言いません|行いません)/.test(afterWide)) return true;
 
   return false;
 }
