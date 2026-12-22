@@ -3,7 +3,10 @@ import { getTopic } from "@/data/topics";
 import { hasTopicLocalePack, localizeTopic, useI18n } from "@/i18n";
 import { toHans } from "@/i18n/hans";
 import type { Locale } from "@/i18n/locale";
-import { buildTopicQuizQuestions } from "@/lib/topic-quiz-build";
+import {
+  buildTopicQuizQuestions,
+  isPageKeyPoint,
+} from "@/lib/topic-quiz-build";
 
 /** Everyday hub topics that carry the optional comprehension quiz. */
 const QUIZ_TOPIC_IDS = [
@@ -141,17 +144,21 @@ export function TopicQuiz({ topicId }: { topicId: string }) {
   const { locale, legal } = useI18n();
   const chrome = chromeFor(locale);
   const packMissing = !hasTopicLocalePack(topicId, locale);
-  const questions = useMemo(() => {
+  const keyPoints = useMemo(() => {
     if (!isQuizTopicId(topicId)) return [];
     const raw = getTopic(topicId);
     if (!raw) return [];
-    const loc = localizeTopic(raw, locale);
-    return buildTopicQuizQuestions({
-      topicId,
-      locale,
-      keyPoints: loc.keyPoints ?? [],
-    });
+    return localizeTopic(raw, locale).keyPoints ?? [];
   }, [topicId, locale]);
+  const questions = useMemo(
+    () =>
+      buildTopicQuizQuestions({
+        topicId,
+        locale,
+        keyPoints,
+      }),
+    [topicId, locale, keyPoints],
+  );
 
   const [started, setStarted] = useState(false);
   const [index, setIndex] = useState(0);
@@ -163,7 +170,9 @@ export function TopicQuiz({ topicId }: { topicId: string }) {
 
   const total = questions.length;
   const question = questions[index];
-  const score = answers.filter((answer, i) => answer === questions[i]?.correct).length;
+  const score = answers.filter((answer) =>
+    answer ? isPageKeyPoint(answer, keyPoints) : false,
+  ).length;
   const revealed = Boolean(picked && question);
 
   function reset() {
@@ -266,10 +275,12 @@ export function TopicQuiz({ topicId }: { topicId: string }) {
           {revealed ? (
             <div className="mt-3 rounded-lg border border-line bg-paper/80 px-3 py-2" role="status">
               <p className="text-[0.84rem] font-semibold text-navy">
-                {picked === question.correct ? chrome.correct : chrome.incorrect}
+                {picked && isPageKeyPoint(picked, keyPoints)
+                  ? chrome.correct
+                  : chrome.incorrect}
               </p>
               <p className="mt-1 text-[0.82rem] leading-relaxed text-ink">
-                {chrome.explanation}：{question.correct}
+                {chrome.explanation}：{picked}
               </p>
             </div>
           ) : null}
@@ -291,14 +302,15 @@ export function TopicQuiz({ topicId }: { topicId: string }) {
           </p>
           <ol className="space-y-2 pl-5 text-[0.84rem] leading-relaxed">
             {questions.map((item, i) => {
-              const ok = answers[i] === item.correct;
+              const pickedAnswer = answers[i];
+              const ok = pickedAnswer ? isPageKeyPoint(pickedAnswer, keyPoints) : false;
               return (
                 <li key={item.promptKey}>
                   <p className="font-semibold text-navy">
                     {ok ? chrome.correct : chrome.incorrect}
                   </p>
                   <p className="mt-0.5 text-muted">
-                    {chrome.explanation}：{item.correct}
+                    {chrome.explanation}：{pickedAnswer}
                   </p>
                 </li>
               );

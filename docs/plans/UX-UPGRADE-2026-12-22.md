@@ -13,7 +13,7 @@ KK: do what the law permits; do **not** do the symptoms search.
 3. Sticky-header clearance: `--header-h` follows the observed header height (including type-size changes). Heading `scroll-margin-top` uses that value so TOC jumps do not land under the sticky bar.
 4. Floating 回到頁頂 control, shown after about 600px of scroll, hidden when printing, clear of the bottom nav and safe area, with a visible text label.
 5. Quiz state resets when the topic id changes (`key={topicId}`).
-6. Quiz options are verbatim sentences from that topic’s own `keyPoints` only. Myth-card wording, body paragraphs, warnings and notes are not used as prompts or options. An emergency instruction is never a wrong choice; if a key point is itself an emergency instruction, it is not used as a distractor. If a topic cannot form a question under these limits, the quiz shows fewer questions or hides. Immediate gentle feedback shows the exact approved key-point sentence. The notice 「學習小測驗，並非醫療診斷」 stays. A wrong pick is not presented as a diagnosis.
+6. Quiz options are verbatim non-emergency sentences from that topic’s own `keyPoints` only. Emergency instructions, including 「立即急症室」 and 999 lines, are not quiz choices, including as a designated correct answer. Picking any verbatim key point of the current page is marked 「與本頁重點相符」 and counts as matching the page. Myth-card wording, body paragraphs, warnings and notes are not used. If a topic has no non-emergency key points, the quiz hides. The notice 「學習小測驗，並非醫療診斷」 stays.
 7. Homepage anatomy cards: topic-count badges and expand/collapse `aria-label`s. Duplicate homepage footer links removed because AppShell already renders the same legal / privacy / accessibility / resources links. No homepage search bar.
 8. `TopicRow` uses the locale-aware link so `?lang=` stays intact.
 
@@ -24,8 +24,10 @@ KK asked to follow the quiz suggestion after the preview check of draft PR #141.
 - Prompts and every option come only from that topic’s own key points, quoted verbatim.
 - Myth-card text is not used. Evidence: `/t/d8` myth wording dropped 「不要」, and `/t/d2` 「仍可當作」 is not the body sentence.
 - Body paragraphs, warnings and notes are not quiz prompts or options.
-- Emergency instructions such as 「立即急症室」 are not offered as wrong choices.
-- No invented medical wording. Topics that cannot make a question under these limits show fewer questions or hide the quiz.
+- Emergency instructions such as 「立即急症室」 and 999 lines are not offered as quiz choices at all, including as the designated correct answer.
+- Picking any verbatim key point of the current page is marked 「與本頁重點相符」 and counts as matching the page. Another true key point is not treated as wrong.
+- The prompt 「請選出列於本頁重點的一句」 stays, because every offered choice is a key point of that page.
+- No invented medical wording. If a topic has no non-emergency key points, the quiz hides.
 
 ## Held pending the compliance check
 

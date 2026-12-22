@@ -1,12 +1,12 @@
 /**
- * Same-topic learning checks. Every option is a verbatim key-point
- * sentence from this page. Myth-card wording, body paragraphs, warnings
- * and notes are not used. Emergency instructions are never distractors.
+ * Same-topic learning checks. Every option is a verbatim non-emergency
+ * key-point sentence from this page. Myth-card wording, body paragraphs,
+ * warnings and notes are not used. Emergency instructions, including
+ * 立即急症室 and 999 lines, are not quiz choices.
  */
 
 export type TopicQuizQuestion = {
   promptKey: string;
-  correct: string;
   options: string[];
 };
 
@@ -15,6 +15,12 @@ const EMERGENCY_INSTRUCTION =
 
 export function isEmergencyInstruction(sentence: string): boolean {
   return EMERGENCY_INSTRUCTION.test(sentence);
+}
+
+export function isPageKeyPoint(sentence: string, keyPoints: string[]): boolean {
+  const picked = sentence.trim();
+  if (!picked) return false;
+  return keyPoints.some((point) => point.trim() === picked);
 }
 
 function unique(items: string[]): string[] {
@@ -50,37 +56,9 @@ function shuffleStable<T>(items: T[], seed: string): T[] {
   return next;
 }
 
-function pickDistractors(
-  pool: string[],
-  avoid: Set<string>,
-  seed: string,
-  count: number,
-): string[] {
-  const candidates = unique(pool).filter(
-    (item) => !avoid.has(item) && !isEmergencyInstruction(item),
-  );
-  return shuffleStable(candidates, seed).slice(0, count);
-}
-
-function makeQuestion(
-  promptKey: string,
-  correct: string,
-  keyPoints: string[],
-  seed: string,
-): TopicQuizQuestion | null {
-  const distractors = pickDistractors(keyPoints, new Set([correct]), seed, 2);
-  if (distractors.length < 2) return null;
-  return {
-    promptKey,
-    correct,
-    options: shuffleStable([correct, ...distractors], `${seed}:opts`),
-  };
-}
-
 /**
- * Up to three same-topic checks. Prompts stay as quiz chrome; every
- * option is a verbatim key point from this page. If two non-emergency
- * distractors cannot be formed, that question is skipped. An empty
+ * One recognition check. Options are verbatim non-emergency key points
+ * from this page. Any of those key points matches the page. An empty
  * list hides the quiz.
  */
 export function buildTopicQuizQuestions(input: {
@@ -88,25 +66,20 @@ export function buildTopicQuizQuestions(input: {
   locale: string;
   keyPoints: string[];
 }): TopicQuizQuestion[] {
-  const keyPoints = unique(input.keyPoints.map((s) => s.trim()).filter(Boolean));
-  if (keyPoints.length < 3) return [];
+  const offered = unique(
+    input.keyPoints
+      .map((s) => s.trim())
+      .filter((s) => s && !isEmergencyInstruction(s)),
+  );
+  if (offered.length === 0) return [];
 
-  const questions: TopicQuizQuestion[] = [];
-  const usedCorrect = new Set<string>();
-
-  for (const [index, point] of keyPoints.entries()) {
-    if (questions.length >= 3) break;
-    if (usedCorrect.has(point)) continue;
-    const question = makeQuestion(
-      `${input.topicId}-key-${index}`,
-      point,
-      keyPoints,
-      `${input.topicId}:${input.locale}:key:${index}`,
-    );
-    if (!question) continue;
-    questions.push(question);
-    usedCorrect.add(point);
-  }
-
-  return questions;
+  return [
+    {
+      promptKey: `${input.topicId}-keypoints`,
+      options: shuffleStable(offered, `${input.topicId}:${input.locale}:keypoints`).slice(
+        0,
+        3,
+      ),
+    },
+  ];
 }
