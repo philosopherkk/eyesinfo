@@ -223,31 +223,49 @@ section[aria-labelledby="topic-key-points-title"] {
 section[aria-labelledby="topic-key-points-title"] h2 {
   letter-spacing: 0.04em;
 }
-.topic-myth-card {
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-sm);
-  background: var(--color-card);
+.topic-refs,
+.topic-cite-source {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
-.topic-myth-summary {
+.topic-audio-seek {
+  height: 2.75rem;
+  width: 100%;
   cursor: pointer;
-  list-style: none;
-  padding: 0.75rem 0.9rem;
+  accent-color: var(--color-navy);
 }
-.topic-myth-summary::-webkit-details-marker {
-  display: none;
+.topic-audio-seek:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
 }
-.topic-myth-kicker,
-.topic-fact-kicker {
-  display: block;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--color-steel);
+.topic-audio-seek::-webkit-slider-runnable-track {
+  height: 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-navy) 28%, var(--color-line));
 }
-.topic-myth-fact {
-  border-top: 1px solid var(--color-line);
-  padding: 0.7rem 0.9rem 0.85rem;
-  background: color-mix(in srgb, var(--color-iris) 45%, var(--color-card));
+.topic-audio-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1.55rem;
+  height: 1.55rem;
+  margin-top: -0.5rem;
+  border-radius: 999px;
+  border: 2px solid var(--color-paper);
+  background: var(--color-navy);
+}
+.topic-audio-seek::-moz-range-track {
+  height: 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-navy) 28%, var(--color-line));
+}
+.topic-audio-seek::-moz-range-thumb {
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 999px;
+  border: 2px solid var(--color-paper);
+  background: var(--color-navy);
 }
 .topic-quiz {
   box-shadow: 0 1px 0 color-mix(in srgb, var(--color-navy) 8%, transparent);
