@@ -160,7 +160,7 @@ export function HomePage() {
             <LayoutControl surface="paper" />
             <SpaHref
               href={hrefWithLang("/install", locale)}
-              className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full bg-brand px-3.5 text-[0.8rem] font-semibold text-paper no-underline sm:w-auto"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full bg-navy px-3.5 text-[0.8rem] font-semibold text-paper no-underline sm:w-auto"
             >
               <Download className="size-4" />
               {t("install")}

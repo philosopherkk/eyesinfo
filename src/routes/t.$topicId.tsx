@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { getTopic, topicEditorial, TOPICS } from "@/data/topics";
@@ -17,9 +18,9 @@ import { ShareButton } from "@/components/share-button";
 import { SpaHref } from "@/components/locale-href";
 import { topicSaveKey } from "@/lib/saved";
 import { collectTocEntries } from "@/lib/topic-anchors";
-import { useI18n, useLocalizedTopic, hasTopicLocalePack, localizeTopic } from "@/i18n";
+import { useI18n, useLocalizedTopic, hasTopicLocalePack, localizeTopic, editorialBits } from "@/i18n";
 import type { UiKey } from "@/i18n/ui";
-import { pageHead } from "@/lib/page-seo";
+import { pageHead, seoSiteName } from "@/lib/page-seo";
 import { hrefWithLang, localeFromMatch, localeFromSearch } from "@/lib/locale-path";
 import { uiText } from "@/lib/ui-text";
 import { seoDescriptionFor, seoTitleFor } from "@/lib/seo-description";
@@ -110,11 +111,18 @@ function TopicPage() {
   const topic = useLocalizedTopic(raw ?? TOPICS[0]);
   const tools = TOPIC_TOOLS[raw?.id ?? ""] ?? [];
   const { t, legal, locale } = useI18n();
+  const path = raw ? `/t/${raw.id}` : `/t/${topicId}`;
+  useEffect(() => {
+    if (!raw) return;
+    const site = seoSiteName(locale);
+    const seoTitle = seoTitleFor(path, locale);
+    document.title =
+      seoTitle ?? (topic.title === site ? site : `${topic.title}｜${site}`);
+  }, [raw, path, locale, topic.title]);
   if (!raw) throw notFound();
   const tocEntries = collectTocEntries(topic.blocks);
   const hasRefs = (raw.refs?.length ?? 0) > 0;
   const showLocaleFallback = !hasTopicLocalePack(raw.id, locale);
-  const path = `/t/${raw.id}`;
   const jsonLdDescription = seoDescriptionFor(
     path,
     locale,
@@ -170,7 +178,7 @@ function TopicPage() {
           {locale === "en" ? ": " : "："}
           {editorial.lastReviewed}
           {" · "}
-          {editorial.reviewer.name}
+          {editorialBits(locale).name}
         </p>
         {showLocaleFallback ? (
           <p

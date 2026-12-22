@@ -101,7 +101,7 @@ export function ThemeControl({
             pref === option
               ? onNavy
                 ? "border-[#f3f0e9]/40 bg-[#f3f0e9] text-brand"
-                : "border-brand bg-brand text-paper"
+                : "border-navy bg-navy text-paper"
               : onNavy
                 ? "border-[#f3f0e9]/25 bg-navy-2/40 text-[#f3f0e9]/90"
                 : "border-line bg-card text-muted",

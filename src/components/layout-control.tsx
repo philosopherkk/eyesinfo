@@ -90,7 +90,7 @@ export function LayoutControl({
             mode === option
               ? onNavy
                 ? "border border-[#f3f0e9]/40 bg-[#f3f0e9] text-brand"
-                : "border border-brand bg-brand text-paper"
+                : "border border-navy bg-navy text-paper"
               : onNavy
                 ? "border border-[#f3f0e9]/25 bg-navy-2/40 text-[#f3f0e9]/90"
                 : "border border-line bg-card text-muted",

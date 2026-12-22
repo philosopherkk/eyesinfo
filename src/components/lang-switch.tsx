@@ -50,8 +50,8 @@ export function LangSwitch({
                 ? "bg-navy text-paper"
                 : "border border-line bg-card text-muted"
               : locale === l.id
-                ? "bg-paper text-navy"
-                : "bg-navy-2/40 text-paper/90",
+                ? "border border-[#f3f0e9]/40 bg-[#f3f0e9] text-brand"
+                : "border border-[#f3f0e9]/25 bg-navy-2/40 text-[#f3f0e9]/90",
           )}
           aria-pressed={locale === l.id}
         >

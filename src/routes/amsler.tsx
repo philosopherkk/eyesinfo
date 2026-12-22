@@ -120,11 +120,9 @@ function AmslerPage() {
 
   if (testing) {
     const onDark = inverted;
-    const fg = onDark ? "text-paper" : "text-navy";
-    const muted = onDark ? "text-paper/80" : "text-navy/75";
-    const ghostBtn = onDark
-      ? "border border-paper/35 text-paper"
-      : "border border-navy/30 text-navy";
+    const fg = onDark ? "text-[#f6f4ee]" : "text-[#003153]";
+    const muted = onDark ? "text-[#f6f4ee]/80" : "text-[#003153]/75";
+    const ghostBtn = onDark ? "border border-[#f6f4ee]/35 text-[#f6f4ee]" : "border border-[#003153]/30 text-[#003153]";
     return (
       <div
         className="fixed inset-0 z-50 flex flex-col px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-[max(0.75rem,env(safe-area-inset-top))]"
