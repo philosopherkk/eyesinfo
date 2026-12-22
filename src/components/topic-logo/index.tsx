@@ -11,6 +11,15 @@ import {
   WarmCompressLogo,
 } from "./batch-1";
 import {
+  DropsLogo,
+  DryLadderLogo,
+  EarlyAngleLogo,
+  IolLogo,
+  MultifocalLogo,
+  OctMaculaLogo,
+  YagLogo,
+} from "./batch-2";
+import {
   D1Logo,
   D2Logo,
   D3Logo,
@@ -100,6 +109,20 @@ function topicArtFor(
       return WarmCompressLogo;
     case "t-demodex":
       return DemodexLogo;
+    case "t-dry":
+      return DryLadderLogo;
+    case "t-drops":
+      return DropsLogo;
+    case "t-iol":
+      return IolLogo;
+    case "t-early":
+      return EarlyAngleLogo;
+    case "t-yag":
+      return YagLogo;
+    case "t-mfiol":
+      return MultifocalLogo;
+    case "t-octm":
+      return OctMaculaLogo;
     default:
       return undefined;
   }
