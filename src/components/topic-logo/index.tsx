@@ -65,6 +65,15 @@ import {
   SteroidSparingLogo,
 } from "./batch-7";
 import {
+  EltMigsLogo,
+  ErmLogo,
+  MacularHoleLogo,
+  MltLogo,
+  NystagmusLogo,
+  OcularTumoursLogo,
+  PalStairsLogo,
+} from "./batch-8";
+import {
   D1Logo,
   D2Logo,
   D3Logo,
@@ -238,6 +247,20 @@ function topicArtFor(
       return OpticNeuritisLogo;
     case "t-corneal-transplant":
       return CornealTransplantLogo;
+    case "t-nystagmus":
+      return NystagmusLogo;
+    case "t-ocular-tumours":
+      return OcularTumoursLogo;
+    case "t-macular-hole":
+      return MacularHoleLogo;
+    case "t-erm":
+      return ErmLogo;
+    case "t-mlt":
+      return MltLogo;
+    case "t-elt-migs":
+      return EltMigsLogo;
+    case "t-pal-stairs":
+      return PalStairsLogo;
     default:
       return undefined;
   }
