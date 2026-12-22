@@ -4,8 +4,8 @@ import { join } from "node:path";
 import test from "node:test";
 
 const root = join(process.cwd(), "src/data/audio-scripts");
-const drop999 = new Set(["d1", "d2", "d3", "d5", "d6", "d7", "d8", "d10"]);
-const keep999 = new Set(["d4", "d9"]);
+const drop999 = new Set(["d1", "d2", "d3", "d5", "d6", "d7", "d10"]);
+const keep999 = new Set(["d4", "d8", "d9"]);
 const reminders = ["再提醒一次：", "再次提醒：", "To repeat:", "繰り返しますが、"];
 const removedTears = [
   "人工淚液、眼瞼護理同其他處理須由註冊醫生按個案決定",

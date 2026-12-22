@@ -44,9 +44,9 @@ All 40 pilot scripts (d1–d10 × Cantonese, Mandarin, English, Japanese) had ga
 
 `/t/d1`, `/t/d2`, `/t/d3`, `/t/d5`, `/t/d6`, `/t/d7` and `/t/d10` do not mention 999 in the visible page. Cap: a teaching-page red flag points back to `/urgent`. Do not add a separate 999 instruction in the new audio. Keep “go to A&E” where the page already says 立即急症室.
 
-`/t/d8` also has no 999 in the visible page (it says 立即急症室 only). The same rule was applied to d8. Do not put 999 back on d8 unless the page text gains it.
+`/t/d8` does say 999 on the visible page, including 「請由他人接送或致電 999」 and 「無法自行前往：致電 999」. The topic is marked an immediate emergency, so the emergency notice is on the page. The four d8 scripts **keep** the previous 999 sentence. An earlier edit on this branch removed it; that was wrong and has been put back. The trailing authority reminder stays removed.
 
-`/t/d4` and `/t/d9` already say 致電 999 / 999／急症室. Those eight scripts (two topics × four languages) **keep** the 999 sentence.
+`/t/d4` and `/t/d9` already say 致電 999 / 999／急症室. Those scripts **keep** the 999 sentence as well. Together with d8, that is twelve scripts (three topics × four languages).
 
 Do not remove 999 from the homepage emergency banner or from `/urgent`.
 
@@ -66,7 +66,7 @@ All 40 scripts said the Traditional Chinese authority sentence twice: once at th
 | `src/lib/myth-facts.test.ts` | Covers dry eye, cataract (one card), congenital nystagmus, dropped labels, EN and JA, and the cap of 4. |
 | `src/components/topic-body.tsx` | Topic pages call `extractMythFacts` from that module. The old “any quote near a negation” patterns are gone. The card intro now says the block only restates a belief the page already rejects. |
 | `package.json` | `npm test` runs `src/lib/myth-facts.test.ts`. |
-| `src/data/audio-scripts/{yue,cmn,en,ja}/d1.json` … `d10.json` | 40 transcript edits. Trailing reminder removed. 999 half-sentence removed on d1, d2, d3, d5, d6, d7, d8, d10. 999 kept on d4 and d9. d2 care wording replaced in all four languages. `durationHintSec` unchanged. |
+| `src/data/audio-scripts/{yue,cmn,en,ja}/d1.json` … `d10.json` | 40 transcript edits. Trailing reminder removed. 999 half-sentence removed on d1, d2, d3, d5, d6, d7 and d10. 999 kept on d4, d8 and d9, because those pages already say 致電 999. d2 care wording replaced in all four languages. `durationHintSec` unchanged. |
 | `scripts/audio-script-review.test.mjs` | Locks those transcript rules. Picked up by `scripts/**/*.test.mjs`. |
 | `CHANGELOG.md` | Short preview entry. No site-version bump. |
 | `docs/plans/PREVIEW-REVIEW-FIXES-2026-12-22.md` | This note. |
@@ -83,7 +83,7 @@ All 40 scripts said the Traditional Chinese authority sentence twice: once at th
   ```
 
   A hash mismatch already tells that script to resynthesize. Do not hand-edit the manifest hashes. Do not commit API keys. This Linux preview agent did not regenerate the files: `edge-tts` and `afconvert` are not available here. `ffmpeg` is present, and it is not the encoder the script uses.
-- After regeneration, listen to d2 (care wording), d4 and d9 (999 still spoken), and one of d1/d8 (A&E without 999, no second authority sentence).
+- After regeneration, listen to d2 (care wording), d4, d8 and d9 (999 still spoken), and one of d1 or d10 (A&E without 999, no second authority sentence).
 - KK still reviews the 繁體 myth cards on the preview before anything goes toward `main`.
 
 ## Check
