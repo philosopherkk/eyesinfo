@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { getTopic, topicEditorial, TOPICS } from "@/data/topics";
@@ -6,7 +7,7 @@ import { TopicBody } from "@/components/topic-body";
 import { TopicRefs } from "@/components/topic-refs";
 import { TopicRelated } from "@/components/topic-related";
 import { TopicToc } from "@/components/topic-toc";
-import { TopicAudioPlayer } from "@/components/topic-audio-player";
+import { TopicAudioPlayer, TopicAudioToggleButton } from "@/components/topic-audio-player";
 import { HkosVideoCard } from "@/components/hkos-video-card";
 import { EditorialFooter } from "@/components/editorial-footer";
 import { EmergencyShell } from "@/components/emergency-shell";
@@ -110,6 +111,10 @@ function TopicPage() {
   const topic = useLocalizedTopic(raw ?? TOPICS[0]);
   const tools = TOPIC_TOOLS[raw?.id ?? ""] ?? [];
   const { t, legal, locale } = useI18n();
+  const [audioOpen, setAudioOpen] = useState(false);
+  useEffect(() => {
+    setAudioOpen(false);
+  }, [raw?.id]);
   if (!raw) throw notFound();
   const tocEntries = collectTocEntries(topic.blocks);
   const hasRefs = (raw.refs?.length ?? 0) > 0;
@@ -154,6 +159,12 @@ function TopicPage() {
           <div className="mt-0.5 flex shrink-0 items-center gap-1.5">
             <SaveButton saveId={topicSaveKey(raw.id)} />
             <ShareButton path={path} pageTitle={topic.title} />
+            <TopicAudioToggleButton
+              topicId={raw.id}
+              expanded={audioOpen}
+              onToggle={() => setAudioOpen((open) => !open)}
+              controlsId={`topic-audio-panel-${raw.id}`}
+            />
           </div>
         </div>
         {topic.meta ? (
@@ -182,8 +193,14 @@ function TopicPage() {
           <EmergencyShell />
         </div>
       ) : null}
-      {/* Hidden when this topic has no playable tracks in audio-manifest.json. */}
-      <TopicAudioPlayer topicId={raw.id} />
+      {/* Collapsed until the header toggle opens it. Unmounting stops playback. */}
+      {audioOpen ? (
+        <TopicAudioPlayer
+          id={`topic-audio-panel-${raw.id}`}
+          topicId={raw.id}
+          onClose={() => setAudioOpen(false)}
+        />
+      ) : null}
       <div className="min-w-0 px-4 pb-6 layout-lg:px-6">
         {/* Skip duplicate immediate callout when EmergencyShell already covers A&E. */}
         {seekCareLevel &&

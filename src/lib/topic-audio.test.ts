@@ -2,9 +2,11 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   AUDIO_AUTHORITY_RIBBON,
+  AUDIO_SPEEDS,
   audioLangForLocale,
   clampSeek,
   formatAudioClock,
+  formatAudioSpeed,
   pickAudioLang,
   topicHasAudio,
   type AudioManifest,
@@ -58,6 +60,15 @@ describe("topic audio helpers", () => {
     assert.equal(formatAudioClock(0), "0:00");
     assert.equal(formatAudioClock(75.9), "1:15");
     assert.equal(formatAudioClock(Number.NaN), "0:00");
+  });
+
+  it("offers 1.5x and 2.0x and labels whole-number speed as 2.0x", () => {
+    assert.deepEqual([...AUDIO_SPEEDS], [0.85, 1, 1.25, 1.5, 2]);
+    assert.equal(formatAudioSpeed(0.85), "0.85x");
+    assert.equal(formatAudioSpeed(1), "1x");
+    assert.equal(formatAudioSpeed(1.25), "1.25x");
+    assert.equal(formatAudioSpeed(1.5), "1.5x");
+    assert.equal(formatAudioSpeed(2), "2.0x");
   });
 
   it("keeps the Traditional Chinese authority ribbon", () => {

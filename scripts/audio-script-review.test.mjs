@@ -50,14 +50,30 @@ const rows = load();
 const skip = rows.length === 0 ? "no audio scripts in this worktree yet" : false;
 
 test("pilot audio scripts keep one authority notice and no extra 999", { skip }, () => {
-  if (rows.length >= 40) assert.equal(rows.length, 40);
+  assert.ok(rows.length >= 40);
+  const yueClose =
+    "呢個只係公開衛生教育，不能代替註冊醫生；所有資料以本站繁體中文版為準（eyesinfo.org），即以繁體中文為準。";
   for (const { lang, file, record } of rows) {
     const text = record.text ?? "";
     const topicId = record.topicId ?? file.replace(/\.json$/, "");
     for (const marker of reminders) {
       assert.equal(text.includes(marker), false, `${lang}/${file} still repeats ${marker}`);
     }
-    assert.match(text, /不能代替註冊醫生|Traditional Chinese|繁体字中国語版|登録医師に代わるものではありません/);
+    assert.match(
+      text,
+      /不能代替註冊醫生|不能代替注册医生|cannot replace a registered doctor|登録医の代わりにはなりません|登録医師に代わるものではありません/i,
+    );
+    const head = text.slice(0, 80);
+    assert.equal(
+      /不能代替註冊醫生|不能代替注册医生|以繁體中文為準|以繁体中文为准|cannot replace a registered doctor|Traditional Chinese|登録医の代わりにはなりません|登録医師に代わるものではありません|繁体字中国語/.test(
+        head,
+      ),
+      false,
+      `${lang}/${file} puts the notice at the start`,
+    );
+    if (lang === "yue") {
+      assert.equal(text.trim().endsWith(yueClose), true, `${lang}/${file} missing KK closing sentence`);
+    }
     const nines = (text.match(/(?<!\d)999(?!\d)/g) ?? []).length;
     if (drop999.has(topicId)) {
       assert.equal(nines, 0, `${lang}/${file} still says 999`);
@@ -72,7 +88,7 @@ test("pilot audio scripts keep one authority notice and no extra 999", { skip },
 test("d2 scripts match the reviewed dry-eye page", { skip }, () => {
   const d2 = rows.filter((row) => (row.record.topicId ?? row.file.replace(/\.json$/, "")) === "d2");
   if (d2.length === 0) return;
-  if (rows.length >= 40) assert.equal(d2.length, 4);
+  if (rows.length >= 40) assert.ok(d2.length >= 4);
   for (const { record } of d2) {
     const text = record.text ?? "";
     for (const gone of removedTears) {

@@ -4,8 +4,13 @@ import type { Locale } from "@/i18n/locale";
 export const AUDIO_LANGS = ["yue", "cmn", "en", "ja"] as const;
 export type AudioLang = (typeof AUDIO_LANGS)[number];
 
-export const AUDIO_SPEEDS = [0.85, 1, 1.25] as const;
+export const AUDIO_SPEEDS = [0.85, 1, 1.25, 1.5, 2] as const;
 export type AudioSpeed = (typeof AUDIO_SPEEDS)[number];
+
+/** Button label. Whole-number 2 is shown as 2.0x. */
+export function formatAudioSpeed(rate: AudioSpeed): string {
+  return rate === 2 ? "2.0x" : `${rate}x`;
+}
 
 export const AUDIO_SEEK_SECONDS = 10;
 

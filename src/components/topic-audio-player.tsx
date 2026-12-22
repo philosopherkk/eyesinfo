@@ -1,4 +1,4 @@
-import { ChevronDown, Pause, Play } from "lucide-react";
+import { ChevronDown, ChevronUp, Pause, Play, Volume2 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import audioManifest from "@/data/audio-manifest.json";
 import { useI18n } from "@/i18n";
@@ -10,9 +10,11 @@ import {
   AUDIO_SPEEDS,
   clampSeek,
   formatAudioClock,
+  formatAudioSpeed,
   pickAudioLang,
   playableSrc,
   topicAudioTracks,
+  topicHasAudio,
   type AudioLang,
   type AudioManifest,
   type AudioSpeed,
@@ -44,10 +46,58 @@ function isAudioSpeed(v: number): v is AudioSpeed {
 }
 
 /**
+ * Header control that expands the topic audio panel. Hidden when the
+ * topic has no playable entry in src/data/audio-manifest.json.
+ */
+export function TopicAudioToggleButton({
+  topicId,
+  expanded,
+  onToggle,
+  controlsId,
+  className,
+}: {
+  topicId: string;
+  expanded: boolean;
+  onToggle: () => void;
+  controlsId: string;
+  className?: string;
+}) {
+  const { t } = useI18n();
+  if (!topicHasAudio(audioManifest as AudioManifest, topicId)) return null;
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-expanded={expanded}
+      aria-controls={controlsId}
+      aria-label={t("audioPlayerLabel")}
+      className={cn(
+        "inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[0.85rem] font-semibold no-print transition-colors sm:px-3.5",
+        expanded ? "bg-navy text-paper" : "border-2 border-navy bg-card text-navy",
+        className,
+      )}
+    >
+      <Volume2 className="size-4" aria-hidden />
+      <span aria-hidden="true" className="hidden sm:inline">
+        {t("audioPlayerLabel")}
+      </span>
+    </button>
+  );
+}
+
+/**
  * Topic listen-along player. Hidden when the topic has no playable
  * entry in src/data/audio-manifest.json. Education only — not a test.
  */
-export function TopicAudioPlayer({ topicId }: { topicId: string }) {
+export function TopicAudioPlayer({
+  topicId,
+  id,
+  onClose,
+}: {
+  topicId: string;
+  id?: string;
+  onClose?: () => void;
+}) {
   const { t, locale } = useI18n();
   const manifest = audioManifest as AudioManifest;
   const tracks = topicAudioTracks(manifest, topicId);
@@ -153,11 +203,25 @@ export function TopicAudioPlayer({ topicId }: { topicId: string }) {
 
   return (
     <section
+      id={id}
       className="no-print mx-4 mb-4 rounded-lg border border-line bg-card px-3.5 py-3 layout-lg:mx-6"
       aria-label={t("audioPlayerLabel")}
       aria-describedby={`topic-audio-authority-${topicId}`}
     >
-      <p className="text-[0.78rem] font-semibold text-navy">{t("audioPlayerLabel")}</p>
+      <div className="flex items-center gap-2">
+        <p className="min-w-0 flex-1 text-[0.78rem] font-semibold text-navy">{t("audioPlayerLabel")}</p>
+        {onClose ? (
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={t("audioPlayerLabel")}
+            aria-expanded="true"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-line bg-paper text-navy"
+          >
+            <ChevronUp className="size-4" aria-hidden />
+          </button>
+        ) : null}
+      </div>
 
       <div
         className="mt-2 flex flex-wrap gap-1.5"
@@ -252,7 +316,7 @@ export function TopicAudioPlayer({ topicId }: { topicId: string }) {
                 : "border border-line bg-paper text-navy",
             )}
           >
-            {rate}x
+            {formatAudioSpeed(rate)}
           </button>
         ))}
       </div>
