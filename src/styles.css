@@ -86,6 +86,224 @@ html[data-theme="dark"] .urgent-on-danger {
   color: #1a1012;
 }
 
+/* Eyeball Buddy topic logos — brand palette, daylight + dark. */
+.topic-logo {
+  --logo-ink: #003153;
+  --logo-sclera: #fffdf8;
+  --logo-paper: #f3f0e9;
+  --logo-iris: #dce8ef;
+  --logo-gold: #e0c27a;
+  --logo-blush: #f3d6d4;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+.topic-logo-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.topic-logo.topic-logo-hero {
+  width: 48px !important;
+  height: 48px !important;
+}
+@media (width >= 40rem) {
+  .topic-logo.topic-logo-hero {
+    width: 84px !important;
+    height: 84px !important;
+  }
+}
+html[data-theme="dark"] .topic-logo {
+  --logo-ink: #d5e6f2;
+  --logo-sclera: #1b3346;
+  --logo-paper: #132736;
+  --logo-iris: #2a4a5e;
+  --logo-gold: #e0c27a;
+  --logo-blush: #4a3034;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .topic-logo .logo-idle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: topic-logo-idle 4.8s ease-in-out infinite;
+  }
+  a:hover .topic-logo .logo-idle,
+  .topic-logo:hover .logo-idle {
+    animation: topic-logo-hover 0.55s ease-in-out;
+  }
+}
+@keyframes topic-logo-idle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.4px);
+  }
+}
+@keyframes topic-logo-hover {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  40% {
+    transform: rotate(-4deg);
+  }
+  70% {
+    transform: rotate(3deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .topic-logo .logo-idle {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Topic reading UX: progress, callouts, key points, myth/fact, quiz. */
+.topic-read-progress {
+  position: sticky;
+  z-index: 20;
+  height: 3px;
+  margin: 0 0 0.35rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-line) 85%, transparent);
+}
+.topic-read-progress-fill {
+  height: 100%;
+  background: var(--color-navy);
+}
+.topic-callout {
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 0.9rem 0.85rem 0.95rem;
+}
+.topic-callout-kicker {
+  margin: 0 0 0.3rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.topic-callout-warn {
+  border: 1px solid color-mix(in srgb, var(--color-danger) 35%, transparent);
+  border-left: 3px solid var(--color-danger);
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+.topic-callout-warn .topic-callout-kicker {
+  color: var(--color-danger);
+}
+.topic-callout-note {
+  border: 1px solid var(--color-line);
+  border-left: 3px solid var(--color-steel);
+  background: color-mix(in srgb, var(--color-line) 28%, var(--color-card));
+  color: var(--color-muted);
+}
+.topic-callout-note .topic-callout-kicker {
+  color: var(--color-steel);
+}
+section[aria-labelledby="topic-key-points-title"] {
+  border-color: color-mix(in srgb, var(--color-navy) 22%, var(--color-line));
+  border-left: 3px solid var(--color-navy);
+  background: var(--color-card);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--color-navy) 8%, transparent);
+}
+section[aria-labelledby="topic-key-points-title"] h2 {
+  letter-spacing: 0.04em;
+}
+.topic-myth-card {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-card);
+}
+.topic-myth-summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 0.75rem 0.9rem;
+}
+.topic-myth-summary::-webkit-details-marker {
+  display: none;
+}
+.topic-myth-kicker,
+.topic-fact-kicker {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--color-steel);
+}
+.topic-myth-fact {
+  border-top: 1px solid var(--color-line);
+  padding: 0.7rem 0.9rem 0.85rem;
+  background: color-mix(in srgb, var(--color-iris) 45%, var(--color-card));
+}
+.topic-quiz {
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--color-navy) 8%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .topic-read-progress-fill {
+    transition: none;
+  }
+}
+
+/* Home 2000%: tactile education cards, chips, daily fact. Tokens follow theme. */
+.home-fact-card {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+  padding: 0.9rem 0.95rem 1rem;
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--color-navy) 8%, transparent),
+    0 8px 18px color-mix(in srgb, var(--color-navy) 7%, transparent);
+}
+.home-chip,
+.home-tool-card,
+.home-cat-card {
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--color-navy) 10%, transparent);
+  transition:
+    transform 140ms ease,
+    box-shadow 140ms ease,
+    border-color 140ms ease;
+}
+.home-chip:hover,
+.home-tool-card:hover,
+.home-cat-card:hover {
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--color-navy) 12%, transparent),
+    0 10px 20px color-mix(in srgb, var(--color-navy) 10%, transparent);
+}
+.home-chip:active,
+.home-tool-card:active,
+.home-cat-card:active {
+  transform: translateY(1px);
+}
+.home-cat-emblem {
+  filter: drop-shadow(0 1px 0 color-mix(in srgb, #000 18%, transparent));
+}
+.home-tool-thumb {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-navy) 12%, transparent);
+}
+html[data-theme="dark"] .home-fact-card,
+html[data-theme="dark"] .home-chip,
+html[data-theme="dark"] .home-tool-card {
+  box-shadow:
+    0 1px 0 color-mix(in srgb, #000 35%, transparent),
+    0 10px 22px color-mix(in srgb, #000 28%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-chip,
+  .home-tool-card,
+  .home-cat-card {
+    transition: none;
+  }
+  .home-chip:active,
+  .home-tool-card:active,
+  .home-cat-card:active {
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html[data-theme] body,
   html[data-theme] .theme-surface {
@@ -385,6 +603,14 @@ html[data-theme="dark"] .urgent-on-danger {
     --color-danger-bg: #f8e8ea;
     --color-iris: #dce8ef;
   }
+  .topic-logo {
+    --logo-ink: #003153;
+    --logo-sclera: #fffdf8;
+    --logo-paper: #f3f0e9;
+    --logo-iris: #dce8ef;
+    --logo-gold: #e0c27a;
+    --logo-blush: #f3d6d4;
+  }
   header,
   nav,
   .no-print,
@@ -393,6 +619,15 @@ html[data-theme="dark"] .urgent-on-danger {
   }
   .print-only {
     display: block !important;
+  }
+  .home-fact-card,
+  .home-chip,
+  .home-tool-card,
+  .home-cat-card,
+  .topic-quiz,
+  section[aria-labelledby="topic-key-points-title"] {
+    box-shadow: none !important;
+    transform: none !important;
   }
   main {
     padding: 0 !important;

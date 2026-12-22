@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
 import type { Topic } from "@/data/topics";
 import { topicCardTitle } from "@/data/topics";
+import { TopicLogo } from "@/components/topic-logo";
 import { useLocalizedTopic } from "@/i18n";
 import { cn } from "@/lib/utils";
 
@@ -25,18 +26,20 @@ export function TopicRow({
         className,
       )}
     >
-      <span className="grid size-9 shrink-0 place-items-center rounded-md bg-navy text-[0.72rem] font-semibold text-paper">
-        {loc.num}
-      </span>
+      <TopicLogo
+        topicId={topic.id}
+        categoryId={topic.category}
+        size={40}
+        className="shrink-0"
+      />
       <span className="min-w-0 flex-1">
         <span className="block font-semibold leading-snug text-ink">
           {cardTitle}
         </span>
-        {sub ? (
-          <span className="mt-0.5 block text-[0.78rem] leading-snug text-muted">
-            {sub}
-          </span>
-        ) : null}
+        <span className="mt-0.5 block text-[0.78rem] leading-snug text-muted">
+          {loc.num}
+          {sub ? ` · ${sub}` : ""}
+        </span>
       </span>
       {loc.tag ? (
         <span className="hidden max-w-24 truncate rounded-full bg-paper px-2 py-0.5 text-[0.68rem] text-steel sm:inline">

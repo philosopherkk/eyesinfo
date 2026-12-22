@@ -2,6 +2,7 @@ import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { getTopic, topicEditorial, TOPICS } from "@/data/topics";
 import { TOPIC_TOOLS } from "@/data/tools";
+import { TopicLogo } from "@/components/topic-logo";
 import { TopicBody } from "@/components/topic-body";
 import { TopicRefs } from "@/components/topic-refs";
 import { TopicRelated } from "@/components/topic-related";
@@ -147,6 +148,12 @@ function TopicPage() {
           {t(CAT_TITLE[raw.category])} · {topic.num}
         </p>
         <div className="mt-1 flex items-start gap-2 sm:gap-3">
+          <TopicLogo
+            topicId={raw.id}
+            categoryId={raw.category}
+            size={84}
+            className="topic-logo-hero mt-0.5 shrink-0"
+          />
           <h1 className="min-w-0 flex-1 text-[1.2rem] font-semibold leading-snug text-navy sm:text-[1.35rem] layout-lg:text-[1.5rem]">
             {topic.title}
           </h1>
@@ -175,6 +182,7 @@ function TopicPage() {
         ) : null}
         <TopicToc entries={tocEntries} includeRefs={hasRefs} />
       </header>
+      {/* TopicAudioPlayer mounts here, directly below the topic header. */}
       {/* Exact A&E banner for acute topics (shared with home /urgent). */}
       {raw.isAcuteEmergency ? (
         <div className="mx-4 mb-4 layout-lg:mx-6">
