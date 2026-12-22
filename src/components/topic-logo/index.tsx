@@ -29,6 +29,15 @@ import {
   TacrolimusLidLogo,
 } from "./batch-3";
 import {
+  ChildLogo,
+  ContactLensLogo,
+  NldoLogo,
+  RolesLogo,
+  SteroidLogo,
+  StrabLogo,
+  TedLogo,
+} from "./batch-4";
+import {
   D1Logo,
   D2Logo,
   D3Logo,
@@ -146,6 +155,20 @@ function topicArtFor(
       return EpiblepharonLogo;
     case "t-ptosis":
       return PtosisLogo;
+    case "t-nldo":
+      return NldoLogo;
+    case "t-strab":
+      return StrabLogo;
+    case "t-child":
+      return ChildLogo;
+    case "t-cl":
+      return ContactLensLogo;
+    case "t-steroid":
+      return SteroidLogo;
+    case "t-ted":
+      return TedLogo;
+    case "t-roles":
+      return RolesLogo;
     default:
       return undefined;
   }
