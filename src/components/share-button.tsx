@@ -74,7 +74,7 @@ export function ShareButton({
       onClick={() => void onShare()}
       aria-label={label}
       className={cn(
-        "inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[0.85rem] font-semibold no-print transition-colors sm:px-3.5",
+        "inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-3 text-[0.78rem] font-semibold no-print transition-colors sm:px-3.5 sm:text-[0.85rem]",
         copied
           ? "bg-navy text-paper"
           : "border-2 border-navy bg-card text-navy",
@@ -82,13 +82,11 @@ export function ShareButton({
       )}
     >
       {copied ? (
-        <Check className="size-4" aria-hidden />
+        <Check className="size-4 shrink-0" aria-hidden />
       ) : (
-        <Share2 className="size-4" aria-hidden />
+        <Share2 className="size-4 shrink-0" aria-hidden />
       )}
-      <span aria-hidden="true" className="hidden sm:inline">
-        {label}
-      </span>
+      <span>{label}</span>
     </button>
   );
 }

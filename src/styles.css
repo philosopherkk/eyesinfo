@@ -45,6 +45,9 @@
   --color-steel: #4d6d86;
   --color-danger: #8b1e2d;
   --color-danger-bg: #f8e8ea;
+  --color-same-day-bg: #fff7ed;
+  --color-same-day-ink: #9a3412;
+  --color-same-day-border: #e2a26d;
   --color-iris: #dce8ef;
   --color-amsler-dark: #0c0c0c;
   --color-amsler-light: #f6f4ee;
@@ -78,6 +81,9 @@ html[data-theme="dark"] {
   --color-steel: #8aa4b8;
   --color-danger: #d46a76;
   --color-danger-bg: #3a1c24;
+  --color-same-day-bg: #2e1f12;
+  --color-same-day-ink: #f6b888;
+  --color-same-day-border: #6f4c30;
   --color-iris: #2a4a5e;
 }
 
@@ -87,14 +93,9 @@ html[data-theme="dark"] .urgent-on-danger {
 }
 
 .seek-care-same-day {
-  border: 1px solid color-mix(in srgb, #c2410c 40%, transparent);
-  background: #fff7ed;
-  color: #9a3412;
-}
-html[data-theme="dark"] .seek-care-same-day {
-  border-color: rgba(246, 184, 136, 0.38);
-  background: #2e1f12;
-  color: #f6b888;
+  border: 1px solid var(--color-same-day-border);
+  background: var(--color-same-day-bg);
+  color: var(--color-same-day-ink);
 }
 
 /* Eyeball Buddy topic logos — brand palette, daylight + dark. */
@@ -651,6 +652,9 @@ html[data-theme="dark"] .home-tool-card {
     --color-steel: #4d6d86;
     --color-danger: #8b1e2d;
     --color-danger-bg: #f8e8ea;
+    --color-same-day-bg: #fff7ed;
+    --color-same-day-ink: #9a3412;
+    --color-same-day-border: #e2a26d;
     --color-iris: #dce8ef;
   }
   .topic-logo {

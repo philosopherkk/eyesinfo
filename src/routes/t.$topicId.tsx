@@ -191,19 +191,17 @@ function TopicPage() {
           <h1 className="min-w-[10rem] flex-1 text-[1.2rem] font-semibold leading-snug text-navy sm:text-[1.35rem] layout-lg:text-[1.5rem]">
             {topic.title}
           </h1>
-          <div className="flex shrink-0 flex-wrap items-center gap-1.5 sm:mt-0.5">
+          <div className="flex min-w-0 max-w-full flex-wrap items-center gap-1.5 sm:mt-0.5 sm:shrink-0">
             <SaveButton saveId={topicSaveKey(raw.id)} />
             <ShareButton path={path} pageTitle={topic.title} />
             <button
               type="button"
               onClick={() => window.print()}
               aria-label={printLabel}
-              className="no-print inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border-2 border-navy bg-card px-2.5 text-[0.85rem] font-semibold text-navy transition-colors sm:px-3.5"
+              className="no-print inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border-2 border-navy bg-card px-3 text-[0.78rem] font-semibold text-navy transition-colors sm:px-3.5 sm:text-[0.85rem]"
             >
-              <Printer className="size-4" aria-hidden />
-              <span aria-hidden="true" className="hidden sm:inline">
-                {printLabel}
-              </span>
+              <Printer className="size-4 shrink-0" aria-hidden />
+              <span>{printLabel}</span>
             </button>
           </div>
         </div>
