@@ -5,7 +5,7 @@ import {
 import { useI18n } from "@/i18n";
 
 /**
- * Compact in-page directory for long factsheets (6+ body H2 sections).
+ * Compact in-page directory for multi-section factsheets (4+ body H2 sections).
  * Labels come from existing headings only — no new clinical copy.
  */
 export function TopicToc({
@@ -25,16 +25,16 @@ export function TopicToc({
 
   return (
     <nav
-      className="mt-3 rounded-lg border border-line/80 bg-line/20 px-3 py-2.5"
+      className="mt-3 rounded-xl border border-line bg-card/70 px-3 py-2.5"
       aria-label={t("pageToc")}
     >
       <p className="text-[0.78rem] font-semibold text-muted">{t("pageToc")}</p>
-      <ol className="mt-1.5 flex list-none flex-wrap gap-x-3 gap-y-1 p-0 text-[0.8rem] leading-snug">
+      <ol className="mt-2 flex list-none flex-wrap gap-2 p-0">
         {items.map((item) => (
-          <li key={item.id}>
+          <li key={item.id} className="max-w-full">
             <a
               href={`#${item.id}`}
-              className="text-navy underline-offset-2 hover:underline"
+              className="inline-flex min-h-10 max-w-full items-center rounded-full border border-line bg-card px-3.5 py-1.5 text-[0.82rem] font-medium leading-snug text-navy no-underline transition-colors hover:border-navy/45 hover:bg-iris/35"
             >
               {item.text}
             </a>

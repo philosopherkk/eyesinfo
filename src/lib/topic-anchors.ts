@@ -55,4 +55,4 @@ export function collectTocEntries(
 }
 
 /** Show「本頁目錄」when the factsheet has this many body sections or more. */
-export const TOC_MIN_SECTIONS = 6;
+export const TOC_MIN_SECTIONS = 4;
