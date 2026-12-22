@@ -351,9 +351,9 @@ describe("topic structure polish", () => {
 
     assert.match(ja, /「熟してから」手術？/);
     assert.match(ja, /FACT（Dayら、Ophthalmology 2020）/);
-    assert.match(ja, /なぜ「点しても点しても」楽にならないのか/);
+    assert.match(ja, /なぜ「点眼を繰り返しても」楽にならないのか/);
     assert.match(ja, /DREAM無作為試験/);
-    assert.match(ja, /医師が話し合う三大の対処方向/);
+    assert.match(ja, /医師が話し合う3つの対処方向/);
 
     for (const id of ["fact2020", "femcat2020", "dream2018"]) {
       assert.match(cites, new RegExp(`${id}:`));
@@ -422,16 +422,16 @@ describe("topic structure polish", () => {
     assert.match(en, /not a guarantee of curing nystagmus/);
     assert.match(en, /not your personal prognosis, and they are not a brand comparison/);
 
-    assert.match(ja, /多焦点が不適な状況/);
-    assert.match(ja, /術後黄斑浮腫は起こり得る；糖尿病・後嚢破損では高め/);
+    assert.match(ja, /慎重な検討が必要な場合、または多焦点レンズに不向きな場合/);
+    assert.match(ja, /術後黄斑浮腫は起こり得ます。糖尿病や後嚢破損がある場合は高めです/);
     assert.doesNotMatch(ja, /文献上まれではない；糖尿病・後嚢破損で高め/);
     assert.doesNotMatch(ja, /術後4–6週にピークが多い/);
     assert.match(ja, /早期文献にみられ/);
     assert.match(ja, /Montesanoら/);
-    assert.match(ja, /拒絶リスクは人・病状により異なりますが、ゼロではありません/);
+    assert.match(ja, /拒絶のリスクは人や病状によって異なり、ゼロではありません/);
     assert.doesNotMatch(ja, /実質臓器移植より拒絶/);
-    assert.match(ja, /眼振の治癒」や視力正常化の保証ではありません/);
-    assert.match(ja, /個人予後でも、ブランド比較でもありません/);
+    assert.match(ja, /眼振を治癒する」ことや視力を正常化することを保証するものではありません/);
+    assert.match(ja, /個人の予後でもブランド比較でもありません/);
 
     assert.match(extra, /排斥風險因人／病情而異，但絕非零風險/);
     assert.doesNotMatch(extra, /低於部分實質器官移植/);
