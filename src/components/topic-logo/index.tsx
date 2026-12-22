@@ -38,6 +38,15 @@ import {
   TedLogo,
 } from "./batch-4";
 import {
+  DilateLogo,
+  GlaucomaDropsLogo,
+  LasikLogo,
+  LubeLogo,
+  PterygiumLogo,
+  RvoLogo,
+  UveitisLogo,
+} from "./batch-5";
+import {
   D1Logo,
   D2Logo,
   D3Logo,
@@ -169,6 +178,20 @@ function topicArtFor(
       return TedLogo;
     case "t-roles":
       return RolesLogo;
+    case "t-dilate":
+      return DilateLogo;
+    case "t-pterygium":
+      return PterygiumLogo;
+    case "t-lube":
+      return LubeLogo;
+    case "t-rvo":
+      return RvoLogo;
+    case "t-lasik":
+      return LasikLogo;
+    case "t-uveitis":
+      return UveitisLogo;
+    case "t-gldrops":
+      return GlaucomaDropsLogo;
     default:
       return undefined;
   }
