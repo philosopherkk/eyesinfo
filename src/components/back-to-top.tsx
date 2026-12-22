@@ -1,28 +1,18 @@
 import { useEffect, useState } from "react";
 import { useI18n } from "@/i18n";
-import { toHans } from "@/i18n/hans";
 import type { Locale } from "@/i18n/locale";
 
 const SHOW_AFTER_PX = 600;
 
-type BackChrome = { label: string };
-
-const CHROME_HANT: BackChrome = { label: "回到頁頂" };
-
-const CHROME: Record<Locale, BackChrome> = {
-  "zh-Hant": CHROME_HANT,
-  "zh-Hans": { label: toHans(CHROME_HANT.label) },
-  en: { label: "Back to top" },
-  ja: { label: "ページ上部へ" },
-};
-
-function chromeFor(locale: Locale): BackChrome {
+function labelFor(locale: Locale, tx: (s: string) => string): string {
   switch (locale) {
     case "zh-Hant":
     case "zh-Hans":
+      return tx("回到頁頂");
     case "en":
+      return "Back to top";
     case "ja":
-      return CHROME[locale];
+      return "ページ上部へ";
     default: {
       const _never: never = locale;
       return _never;
@@ -31,8 +21,8 @@ function chromeFor(locale: Locale): BackChrome {
 }
 
 export function BackToTop() {
-  const { locale } = useI18n();
-  const chrome = chromeFor(locale);
+  const { locale, tx } = useI18n();
+  const label = labelFor(locale, tx);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -55,7 +45,7 @@ export function BackToTop() {
         window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
       }}
     >
-      {chrome.label}
+      {label}
     </button>
   );
 }
