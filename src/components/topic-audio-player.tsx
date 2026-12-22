@@ -155,6 +155,7 @@ export function TopicAudioPlayer({ topicId }: { topicId: string }) {
     <section
       className="no-print mx-4 mb-4 rounded-lg border border-line bg-card px-3.5 py-3 layout-lg:mx-6"
       aria-label={t("audioPlayerLabel")}
+      aria-describedby={`topic-audio-authority-${topicId}`}
     >
       <p className="text-[0.78rem] font-semibold text-navy">{t("audioPlayerLabel")}</p>
 
@@ -223,7 +224,12 @@ export function TopicAudioPlayer({ topicId }: { topicId: string }) {
         >
           +10s
         </button>
-        <p className="ml-auto text-[0.75rem] tabular-nums text-muted" aria-live="off">
+        <p
+          className="ml-auto text-[0.75rem] tabular-nums text-muted"
+          aria-live="off"
+          aria-label={t("audioTrackClock")}
+        >
+          <span className="mr-1 font-sans font-semibold">{t("audioTrackClock")}</span>
           {formatAudioClock(current)} / {formatAudioClock(duration)}
         </p>
       </div>
@@ -270,6 +276,9 @@ export function TopicAudioPlayer({ topicId }: { topicId: string }) {
             role="region"
             aria-label={t("audioTranscript")}
           >
+            <p className="mb-1.5 text-[0.72rem] font-semibold text-muted">
+              {t("audioTranscriptCaption")}
+            </p>
             {transcript ? (
               <p className="whitespace-pre-wrap">{transcript}</p>
             ) : (
@@ -279,7 +288,14 @@ export function TopicAudioPlayer({ topicId }: { topicId: string }) {
         ) : null}
       </div>
 
-      <p className="mt-3 text-[0.75rem] font-semibold leading-snug text-navy">
+      <p
+        id={`topic-audio-authority-${topicId}`}
+        className="mt-3 text-[0.75rem] font-semibold leading-snug text-navy"
+        role="note"
+      >
+        <span className="mb-0.5 block text-[0.68rem] font-semibold tracking-wide text-muted">
+          {t("audioComplianceLabel")}
+        </span>
         {AUDIO_AUTHORITY_RIBBON}
       </p>
     </section>

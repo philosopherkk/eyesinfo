@@ -80,6 +80,9 @@ const zhHant = {
   audioSpeed: "播放速度",
   audioTranscript: "譯本／講稿",
   audioTranscriptMissing: "此語言講稿尚未載入。",
+  audioTranscriptCaption: "以下是目前所選語言的講稿。",
+  audioTrackClock: "所選音軌時間",
+  audioComplianceLabel: "合規提示",
   eduToolBadge: "教育工具 · 自我察覺",
   eduToolCaveat:
     "本工具並非診斷工具。結果無論正常或異常，均不能代替眼科檢查。如有新出現的視力變化，請盡快求醫。",
@@ -795,6 +798,9 @@ const en: Record<Key, string> = {
   audioSpeed: "Playback speed",
   audioTranscript: "Transcript",
   audioTranscriptMissing: "The transcript for this language is not loaded yet.",
+  audioTranscriptCaption: "The text below is the script for the selected language.",
+  audioTrackClock: "Selected track time",
+  audioComplianceLabel: "Compliance notice",
   eduToolBadge: "Education tool · self-awareness",
   eduToolCaveat:
     "This tool is not a diagnostic tool. Whether results appear normal or abnormal, they cannot replace an eye examination. If you notice new vision changes, seek care promptly.",
@@ -1458,6 +1464,9 @@ const ja: Record<Key, string> = {
   audioSpeed: "再生速度",
   audioTranscript: "原稿",
   audioTranscriptMissing: "この言語の原稿はまだ読み込まれていません。",
+  audioTranscriptCaption: "下は選択した言語の原稿です。",
+  audioTrackClock: "選択中の音声の時間",
+  audioComplianceLabel: "遵守の注意",
   eduToolBadge: "教育ツール · 自己観察",
   eduToolCaveat:
     "本ツールは診断ツールではありません。結果が正常でも異常でも、眼科検査の代わりにはなりません。新たに視力の変化があれば、できるだけ早く受診してください。",

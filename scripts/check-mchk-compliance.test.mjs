@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
   findAudioScriptNoticeViolations,
+  findTrailingAuthorityReminders,
   findViolationsInText,
   isExactAllowlisted,
   isNegatedAt,
@@ -204,6 +205,22 @@ describe("check-mchk-compliance", () => {
       ).length,
       0,
     );
+  });
+
+  it("rejects a second trailing authority reminder", () => {
+    for (const marker of ["再提醒一次：", "再次提醒：", "To repeat:", "繰り返しますが、"]) {
+      const hits = findTrailingAuthorityReminders(
+        "src/data/audio-scripts/yue/d1.json",
+        `不能代替註冊醫生。以繁體中文為準。${marker}不能代替註冊醫生。`,
+      );
+      assert.equal(hits.length, 1, marker);
+      assert.equal(hits[0]?.phrase, "repeated authority reminder");
+    }
+    const opening = findAudioScriptNoticeViolations(
+      "src/data/audio-scripts/yue/d1.json",
+      '{"text":"不能代替註冊醫生。以本站繁體中文版為準，即以繁體中文為準。"}',
+    );
+    assert.equal(opening.length, 0);
   });
 
   it("runComplianceCheck fails closed on audio scripts missing notices", () => {
