@@ -430,7 +430,7 @@ export function TopicBody({
       <ReadingProgressBar target={articleEl} label={chrome.progress} />
       {nodes}
       <MythFactCards cards={mythCards} chrome={chrome} />
-      {topicId ? <TopicQuiz topicId={topicId} /> : null}
+      {topicId ? <TopicQuiz key={topicId} topicId={topicId} /> : null}
     </div>
   );
 }

@@ -274,7 +274,7 @@ export function TopicQuiz({ topicId }: { topicId: string }) {
       {!started ? (
         <button
           type="button"
-          className="mt-3 inline-flex min-h-11 items-center rounded-full bg-brand px-3.5 text-[0.8rem] font-semibold text-paper"
+          className="mt-3 inline-flex min-h-11 items-center rounded-full bg-navy px-3.5 text-[0.8rem] font-semibold text-paper"
           onClick={() => setStarted(true)}
         >
           {chrome.start}
@@ -310,7 +310,7 @@ export function TopicQuiz({ topicId }: { topicId: string }) {
           </div>
           <button
             type="button"
-            className="mt-3 inline-flex min-h-11 items-center rounded-full bg-brand px-3.5 text-[0.8rem] font-semibold text-paper disabled:opacity-50"
+            className="mt-3 inline-flex min-h-11 items-center rounded-full bg-navy px-3.5 text-[0.8rem] font-semibold text-paper disabled:opacity-50"
             disabled={!picked}
             onClick={commitAnswer}
           >

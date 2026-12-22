@@ -34,6 +34,7 @@ const FACT_SOURCES: { topicId: string; pointIndex: number }[] = [
 type FactChrome = {
   kicker: string;
   fromKeyPoints: string;
+  prev: string;
   next: string;
   readTopic: string;
 };
@@ -41,6 +42,7 @@ type FactChrome = {
 const CHROME_HANT: FactChrome = {
   kicker: "每日護眼一點",
   fromKeyPoints: "摘自已覆核專題重點，不是新的醫學主張。",
+  prev: "上一則",
   next: "下一則",
   readTopic: "閱讀專題",
 };
@@ -50,18 +52,21 @@ const CHROME: Record<Locale, FactChrome> = {
   "zh-Hans": {
     kicker: toHans(CHROME_HANT.kicker),
     fromKeyPoints: toHans(CHROME_HANT.fromKeyPoints),
+    prev: toHans(CHROME_HANT.prev),
     next: toHans(CHROME_HANT.next),
     readTopic: toHans(CHROME_HANT.readTopic),
   },
   en: {
     kicker: "Daily eye fact",
     fromKeyPoints: "Taken from reviewed topic key points — not a new medical claim.",
+    prev: "Previous",
     next: "Next fact",
     readTopic: "Read the topic",
   },
   ja: {
     kicker: "今日の目のポイント",
     fromKeyPoints: "確認済みの解説の要点から。新しい医学的主張ではありません。",
+    prev: "前へ",
     next: "次のポイント",
     readTopic: "解説を読む",
   },
@@ -117,41 +122,21 @@ export function DailyEyeFact() {
   const chrome = chromeFor(locale);
   const facts = useMemo(() => resolveFacts(locale), [locale]);
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     if (facts.length === 0) return;
     setIndex(localDayNumber() % facts.length);
   }, [facts.length]);
 
-  useEffect(() => {
-    if (facts.length < 2 || paused) return;
-    const reduce =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
-    const id = window.setInterval(() => {
-      setIndex((current) => (current + 1) % facts.length);
-    }, 12_000);
-    return () => window.clearInterval(id);
-  }, [facts.length, paused]);
-
   if (facts.length === 0) return null;
 
-  const fact = facts[index % facts.length];
+  const safeIndex = ((index % facts.length) + facts.length) % facts.length;
+  const fact = facts[safeIndex];
 
   return (
     <section
       className="home-fact-card mx-4 mb-3 sm:mb-4 layout-lg:mx-6"
       aria-labelledby="daily-eye-fact-title"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-          setPaused(false);
-        }
-      }}
     >
       <div className="flex items-start gap-3">
         <TopicLogo
@@ -185,11 +170,20 @@ export function DailyEyeFact() {
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <LocaleHrefLink
               path={`/t/${fact.topicId}`}
-              className="inline-flex min-h-11 items-center gap-1 rounded-full bg-brand px-3.5 text-[0.8rem] font-semibold text-paper no-underline"
+              className="inline-flex min-h-11 items-center gap-1 rounded-full bg-navy px-3.5 text-[0.8rem] font-semibold text-paper no-underline"
             >
               {chrome.readTopic}
               <ChevronRight className="size-4" aria-hidden />
             </LocaleHrefLink>
+            <button
+              type="button"
+              className="no-print inline-flex min-h-11 items-center rounded-full border border-line bg-card px-3.5 text-[0.8rem] font-semibold text-navy"
+              onClick={() =>
+                setIndex((current) => (current - 1 + facts.length) % facts.length)
+              }
+            >
+              {chrome.prev}
+            </button>
             <button
               type="button"
               className="no-print inline-flex min-h-11 items-center rounded-full border border-line bg-card px-3.5 text-[0.8rem] font-semibold text-navy"
@@ -199,6 +193,9 @@ export function DailyEyeFact() {
             >
               {chrome.next}
             </button>
+            <span className="text-[0.75rem] tabular-nums text-muted">
+              {safeIndex + 1} / {facts.length}
+            </span>
           </div>
         </div>
       </div>

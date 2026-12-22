@@ -86,6 +86,17 @@ html[data-theme="dark"] .urgent-on-danger {
   color: #1a1012;
 }
 
+.seek-care-same-day {
+  border: 1px solid color-mix(in srgb, #c2410c 40%, transparent);
+  background: #fff7ed;
+  color: #9a3412;
+}
+html[data-theme="dark"] .seek-care-same-day {
+  border-color: rgba(246, 184, 136, 0.38);
+  background: #2e1f12;
+  color: #f6b888;
+}
+
 /* Eyeball Buddy topic logos — brand palette, daylight + dark. */
 .topic-logo {
   --logo-ink: #003153;

@@ -90,7 +90,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </a>
 
       <header
-        className="sticky top-0 z-30 border-b border-line/80 bg-brand text-paper no-print"
+        className="sticky top-0 z-30 border-b border-line/80 bg-brand text-[#f3f0e9] no-print"
         data-locale={locale}
         style={{ paddingTop: "max(0.35rem, env(safe-area-inset-top))" }}
       >
@@ -111,7 +111,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <span className="whitespace-nowrap text-[0.88rem] font-semibold tracking-tight sm:text-[0.95rem] layout-lg:text-[1rem]">
                 {t("brand")}
               </span>
-              <span className="hidden truncate text-[0.68rem] text-paper/80 sm:inline layout-lg:text-[0.72rem]">
+              <span className="hidden truncate text-[0.68rem] text-[#f3f0e9]/80 sm:inline layout-lg:text-[0.72rem]">
                 {t("brandSub")}
               </span>
             </span>
