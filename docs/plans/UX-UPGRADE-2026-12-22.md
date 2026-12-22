@@ -13,9 +13,19 @@ KK: do what the law permits; do **not** do the symptoms search.
 3. Sticky-header clearance: `--header-h` follows the observed header height (including type-size changes). Heading `scroll-margin-top` uses that value so TOC jumps do not land under the sticky bar.
 4. Floating 回到頁頂 control, shown after about 600px of scroll, hidden when printing, clear of the bottom nav and safe area, with a visible text label.
 5. Quiz state resets when the topic id changes (`key={topicId}`).
-6. Quiz distractors are same-topic sentences from that page’s approved key points, blocks, and existing myth-fact extraction. Immediate gentle feedback shows the exact approved sentence. A wrong pick is not presented as a diagnosis.
+6. Quiz options are verbatim sentences from that topic’s own `keyPoints` only. Myth-card wording, body paragraphs, warnings and notes are not used as prompts or options. An emergency instruction is never a wrong choice; if a key point is itself an emergency instruction, it is not used as a distractor. If a topic cannot form a question under these limits, the quiz shows fewer questions or hides. Immediate gentle feedback shows the exact approved key-point sentence. The notice 「學習小測驗，並非醫療診斷」 stays. A wrong pick is not presented as a diagnosis.
 7. Homepage anatomy cards: topic-count badges and expand/collapse `aria-label`s. Duplicate homepage footer links removed because AppShell already renders the same legal / privacy / accessibility / resources links. No homepage search bar.
 8. `TopicRow` uses the locale-aware link so `?lang=` stays intact.
+
+## Quiz correction after preview check
+
+KK asked to follow the quiz suggestion after the preview check of draft PR #141.
+
+- Prompts and every option come only from that topic’s own key points, quoted verbatim.
+- Myth-card text is not used. Evidence: `/t/d8` myth wording dropped 「不要」, and `/t/d2` 「仍可當作」 is not the body sentence.
+- Body paragraphs, warnings and notes are not quiz prompts or options.
+- Emergency instructions such as 「立即急症室」 are not offered as wrong choices.
+- No invented medical wording. Topics that cannot make a question under these limits show fewer questions or hide the quiz.
 
 ## Held pending the compliance check
 

@@ -29,8 +29,6 @@ type QuizChrome = {
   start: string;
   questionOf: string;
   pickKey: string;
-  pickMyth: string;
-  mythLead: string;
   next: string;
   seeResult: string;
   retry: string;
@@ -45,12 +43,10 @@ const CHROME_HANT: QuizChrome = {
   notice: "學習小測驗，並非醫療診斷",
   fallbackNotice:
     "本專題暫無完整英／日譯文，小測驗題目以繁體中文顯示（本站以繁體為準）。",
-  fromKeyPoints: "題目只重述本頁已覆核重點與原文，不是新的醫學主張。",
+  fromKeyPoints: "題目只重述本頁已覆核重點，不是新的醫學主張。",
   start: "開始小測驗",
   questionOf: "第 {n} 題，共 {total} 題",
   pickKey: "請選出列於本頁重點的一句",
-  pickMyth: "請選出本頁用來說明的原文",
-  mythLead: "本頁提到的說法",
   next: "下一題",
   seeResult: "查看結果",
   retry: "再做一次",
@@ -70,8 +66,6 @@ const CHROME: Record<Locale, QuizChrome> = {
     start: toHans(CHROME_HANT.start),
     questionOf: toHans(CHROME_HANT.questionOf),
     pickKey: toHans(CHROME_HANT.pickKey),
-    pickMyth: toHans(CHROME_HANT.pickMyth),
-    mythLead: toHans(CHROME_HANT.mythLead),
     next: toHans(CHROME_HANT.next),
     seeResult: toHans(CHROME_HANT.seeResult),
     retry: toHans(CHROME_HANT.retry),
@@ -86,12 +80,10 @@ const CHROME: Record<Locale, QuizChrome> = {
     fallbackNotice:
       "This topic has no full English pack yet. Quiz lines stay in Traditional Chinese, the source language.",
     fromKeyPoints:
-      "Questions only restate reviewed sentences on this page — not a new medical claim.",
+      "Questions only restate this page’s reviewed key points — not a new medical claim.",
     start: "Start the learning check",
     questionOf: "Question {n} of {total}",
     pickKey: "Choose the sentence that is listed in this page’s key points",
-    pickMyth: "Choose this page’s own sentence for that point",
-    mythLead: "A wording this page names",
     next: "Next question",
     seeResult: "See result",
     retry: "Try again",
@@ -105,12 +97,10 @@ const CHROME: Record<Locale, QuizChrome> = {
     notice: "學習小測驗，並非醫療診斷 — 学習用の確認であり、医療診断ではありません",
     fallbackNotice:
       "この解説にはまだ完全な日本語訳がありません。設問は正本の繁体字中国語で表示します。",
-    fromKeyPoints: "設問はこの頁の確認済み原文の確認であり、新しい医学的主張ではありません。",
+    fromKeyPoints: "設問はこの頁の確認済み要点の確認であり、新しい医学的主張ではありません。",
     start: "ミニテストを始める",
     questionOf: "第 {n} 問／全 {total} 問",
     pickKey: "この頁の要点に挙がっている文を選んでください",
-    pickMyth: "この頁がその点を説明する原文を選んでください",
-    mythLead: "この頁が挙げた言い方",
     next: "次の問題",
     seeResult: "結果を見る",
     retry: "もう一度",
@@ -160,7 +150,6 @@ export function TopicQuiz({ topicId }: { topicId: string }) {
       topicId,
       locale,
       keyPoints: loc.keyPoints ?? [],
-      blocks: loc.blocks,
     });
   }, [topicId, locale]);
 
@@ -245,18 +234,13 @@ export function TopicQuiz({ topicId }: { topicId: string }) {
           <p className="text-[0.75rem] font-semibold text-steel">
             {fill(chrome.questionOf, { n: index + 1, total })}
           </p>
-          {question.myth ? (
-            <p className="mt-1 text-[0.88rem] leading-relaxed text-ink">
-              {chrome.mythLead}：{question.myth}
-            </p>
-          ) : null}
           <p className="mt-1 text-[0.88rem] leading-relaxed text-ink">
-            {question.myth ? chrome.pickMyth : chrome.pickKey}
+            {chrome.pickKey}
           </p>
           <div
             className="mt-2 grid gap-2"
             role="radiogroup"
-            aria-label={question.myth ? chrome.pickMyth : chrome.pickKey}
+            aria-label={chrome.pickKey}
           >
             {question.options.map((option) => {
               const selected = picked === option;
