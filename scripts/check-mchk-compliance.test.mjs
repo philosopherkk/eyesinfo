@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
   findAudioScriptNoticeViolations,
+  findAudioTtsHygieneViolations,
   findTrailingAuthorityReminders,
   findViolationsInText,
   isExactAllowlisted,
@@ -194,7 +195,7 @@ describe("check-mchk-compliance", () => {
     assert.equal(
       findAudioScriptNoticeViolations(
         "src/data/audio-scripts/en/d1.json",
-        '{"text":"This cannot replace a registered doctor. All materials are governed by the Traditional Chinese version on eyesinfo.org (以繁體中文為準)."}',
+        '{"text":"This cannot replace a registered doctor. All materials are governed by the Traditional Chinese version on eyesinfo.org."}',
       ).length,
       0,
     );
@@ -221,6 +222,50 @@ describe("check-mchk-compliance", () => {
       '{"text":"不能代替註冊醫生。以本站繁體中文版為準，即以繁體中文為準。"}',
     );
     assert.equal(opening.length, 0);
+  });
+
+  it("rejects English CJK, authority stutter, and yue 公開衛生教育", () => {
+    const cjk = findAudioTtsHygieneViolations(
+      "src/data/audio-scripts/en/d1.json",
+      '{"text":"This cannot replace a registered doctor (不能代替註冊醫生)."}',
+      "en",
+    );
+    assert.ok(cjk.some((hit) => hit.phrase === "English audio contains CJK"));
+
+    const cleanEn = findAudioTtsHygieneViolations(
+      "src/data/audio-scripts/en/d1.json",
+      '{"text":"This cannot replace a registered doctor. Traditional Chinese prevails."}',
+      "en",
+    );
+    assert.equal(cleanEn.length, 0);
+
+    const opening = findAudioTtsHygieneViolations(
+      "src/data/audio-scripts/yue/d1.json",
+      '{"text":"不能代替註冊醫生。以本站繁體中文版為準，即以繁體中文為準。"}',
+      "yue",
+    );
+    assert.equal(opening.length, 0);
+
+    const stutter = findAudioTtsHygieneViolations(
+      "src/data/audio-scripts/cmn/d1.json",
+      '{"text":"以繁體中文為準。稍後再以繁體中文為準。"}',
+      "cmn",
+    );
+    assert.ok(stutter.some((hit) => hit.phrase === "authority notice stutter"));
+
+    const simplified = findAudioTtsHygieneViolations(
+      "src/data/audio-scripts/cmn/d1.json",
+      '{"text":"以繁体中文为准。稍后再以繁体中文为准。"}',
+      "cmn",
+    );
+    assert.ok(simplified.some((hit) => hit.phrase === "authority notice stutter"));
+
+    const yue = findAudioTtsHygieneViolations(
+      "src/data/audio-scripts/yue/d1.json",
+      '{"text":"呢個係公開衛生教育，不能代替註冊醫生。"}',
+      "yue",
+    );
+    assert.ok(yue.some((hit) => hit.phrase === "yue 公開衛生教育"));
   });
 
   it("runComplianceCheck fails closed on audio scripts missing notices", () => {

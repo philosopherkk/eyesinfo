@@ -28,7 +28,7 @@ export const TOPICS = [
   {
     id: "d8",
     isAcuteEmergency: true,
-    blocks: [{ type: "p", text: "請由他人接送或致電 999。" }],
+    blocks: [{ type: "p", text: "視野簾幕或突然失明：立即急症室。" }],
   },
   {
     id: "d9",
@@ -49,14 +49,17 @@ export const TOPICS = [
 `;
 
 describe("check-999-parity", () => {
-  it("marks a topic visible-999 from 999 text or isAcuteEmergency", () => {
+  it("splits literal body 999 from spoken acute 999", () => {
     const topics = parseCanonicalTopics(CANON);
-    assert.equal(topics.get("d1")?.requires999, false);
-    assert.equal(topics.get("d4")?.requires999, true);
-    assert.equal(topics.get("d8")?.requires999, true);
-    assert.equal(topics.get("d9")?.requires999, true);
-    assert.equal(topics.get("d10")?.requires999, false);
-    assert.equal(topics.get("t-year")?.requires999, false);
+    assert.equal(topics.get("d1")?.bodyHas999, false);
+    assert.equal(topics.get("d1")?.audioRequires999, false);
+    assert.equal(topics.get("d4")?.bodyHas999, true);
+    assert.equal(topics.get("d4")?.audioRequires999, true);
+    assert.equal(topics.get("d8")?.bodyHas999, false);
+    assert.equal(topics.get("d8")?.audioRequires999, true);
+    assert.equal(topics.get("d9")?.bodyHas999, true);
+    assert.equal(topics.get("d10")?.bodyHas999, false);
+    assert.equal(topics.get("t-year")?.bodyHas999, false);
   });
 
   it("reads locale-pack keys and ignores a longer number", () => {
@@ -75,7 +78,10 @@ describe("check-999-parity", () => {
   it("fails audio scripts that inject or drop 999", () => {
     const canonical = parseCanonicalTopics(CANON);
     const map = new Map(
-      [...canonical.entries()].map(([id, rec]) => [id, { requires999: rec.requires999 }]),
+      [...canonical.entries()].map(([id, rec]) => [
+        id,
+        { audioRequires999: rec.audioRequires999, requires999: rec.audioRequires999 },
+      ]),
     );
     const injected = findAudio999Violations(
       "src/data/audio-scripts/en/d1.json",
@@ -89,6 +95,12 @@ describe("check-999-parity", () => {
       map,
     );
     assert.ok(dropped.some((hit) => hit.phrase === "999 parity dropped"));
+    const acuteDropped = findAudio999Violations(
+      "src/data/audio-scripts/yue/d8.json",
+      "立即急症室。不能代替註冊醫生。",
+      map,
+    );
+    assert.ok(acuteDropped.some((hit) => hit.phrase === "999 parity dropped"));
     const kept = findAudio999Violations(
       "src/data/audio-scripts/ja/d9.json",
       "999。登録医の代わりにはなりません。",
@@ -108,6 +120,7 @@ describe("check-999-parity", () => {
         `export const EN_PACKS = {
           d1: { blocks: [{ type: "p", text: "call 999" }] },
           d4: { blocks: [{ type: "p", text: "A&E now" }] },
+          d8: { blocks: [{ type: "p", text: "A&E now" }] },
           d10: { blocks: [{ type: "p", text: "A&E now" }] },
         };\n`,
       );
@@ -123,20 +136,33 @@ describe("check-999-parity", () => {
     }
   });
 
-  it("locks the live d1–d10 visible-999 set to d4, d8 and d9", () => {
+  it("locks live d1–d10 body digits to d4 and d9, and spoken 999 to d4, d8 and d9", () => {
     const canonical = loadCanonical999();
+    for (const id of ["d4", "d9"]) {
+      assert.equal(canonical.get(id)?.bodyHas999, true, id);
+    }
+    for (const id of ["d1", "d2", "d3", "d5", "d6", "d7", "d8", "d10"]) {
+      assert.equal(canonical.get(id)?.bodyHas999, false, id);
+    }
     for (const id of ["d4", "d8", "d9"]) {
-      assert.equal(canonical.get(id)?.requires999, true, id);
+      assert.equal(canonical.get(id)?.audioRequires999, true, id);
     }
     for (const id of ["d1", "d2", "d3", "d5", "d6", "d7", "d10"]) {
-      assert.equal(canonical.get(id)?.requires999, false, id);
+      assert.equal(canonical.get(id)?.audioRequires999, false, id);
     }
+    assert.equal(canonical.get("t-early")?.bodyHas999, false);
+    assert.equal(canonical.get("t-rd")?.bodyHas999, false);
+    assert.equal(canonical.get("t-early")?.audioRequires999, true);
+    assert.equal(canonical.get("t-rd")?.audioRequires999, true);
   });
 
   it("auditI18n999 does not invent drift for a pack that matches", () => {
     const canonical = parseCanonicalTopics(CANON);
     const map = new Map(
-      [...canonical.entries()].map(([id, rec]) => [id, { requires999: rec.requires999, file: "x" }]),
+      [...canonical.entries()].map(([id, rec]) => [
+        id,
+        { bodyHas999: rec.bodyHas999, requires999: rec.bodyHas999, file: "x" },
+      ]),
     );
     const root = mkdtempSync(join(tmpdir(), "eyesinfo-999-ok-"));
     try {

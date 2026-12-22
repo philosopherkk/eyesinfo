@@ -662,6 +662,58 @@ export function findAudioScriptNoticeViolations(filePath, text) {
     });
   }
   hits.push(...findTrailingAuthorityReminders(filePath, text));
+  hits.push(...findAudioTtsHygieneViolations(filePath, text, lang));
+  return hits;
+}
+
+const CJK_RE = /[\u4E00-\u9FFF\u3400-\u4DBF]/;
+const AUTHORITY_STUTTER_RE = /為準.{0,30}為準|为准.{0,30}为准/;
+const APPROVED_AUTHORITY_OPENING_RE =
+  /以本站繁[體体]中文版[為为]準[，,]\s*即以繁[體体]中文[為为]準|以本站繁体中文版为准[，,]\s*即以繁体中文为准/g;
+
+/**
+ * TTS hygiene for spoken scripts.
+ * The approved opening may say 為準 twice in one sentence; that is not a stutter.
+ * @param {string} filePath
+ * @param {string} text
+ * @param {string} lang
+ */
+export function findAudioTtsHygieneViolations(filePath, text, lang) {
+  /** @type {{ file: string, line: number, phrase: string, snippet: string }[]} */
+  const hits = [];
+  let spoken = text;
+  try {
+    const parsed = JSON.parse(text);
+    if (parsed && typeof parsed.text === "string") spoken = parsed.text;
+  } catch {
+    spoken = text;
+  }
+  const hay = normalizeForMatch(spoken);
+  if (lang === "en" && CJK_RE.test(hay)) {
+    hits.push({
+      file: filePath,
+      line: 1,
+      phrase: "English audio contains CJK",
+      snippet: "en audio script contains CJK characters",
+    });
+  }
+  const withoutOpening = hay.replace(APPROVED_AUTHORITY_OPENING_RE, " ");
+  if (AUTHORITY_STUTTER_RE.test(withoutOpening)) {
+    hits.push({
+      file: filePath,
+      line: 1,
+      phrase: "authority notice stutter",
+      snippet: "audio script repeats 為準／为准 within 30 characters",
+    });
+  }
+  if (lang === "yue" && hay.includes("公開衛生教育")) {
+    hits.push({
+      file: filePath,
+      line: 1,
+      phrase: "yue 公開衛生教育",
+      snippet: "yue audio script should say 公眾, not 公開衛生教育",
+    });
+  }
   return hits;
 }
 
