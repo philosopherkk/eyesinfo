@@ -47,6 +47,15 @@ import {
   UveitisLogo,
 } from "./batch-5";
 import {
+  ChemBurnLogo,
+  GcaLogo,
+  HighMyopiaPathologyLogo,
+  KeratoconusLogo,
+  MigraineLogo,
+  ScleritisLogo,
+  StrabSurgeryLogo,
+} from "./batch-6";
+import {
   D1Logo,
   D2Logo,
   D3Logo,
@@ -192,6 +201,20 @@ function topicArtFor(
       return UveitisLogo;
     case "t-gldrops":
       return GlaucomaDropsLogo;
+    case "t-migraine":
+      return MigraineLogo;
+    case "t-strabsx":
+      return StrabSurgeryLogo;
+    case "t-scleritis":
+      return ScleritisLogo;
+    case "t-gca":
+      return GcaLogo;
+    case "t-chem":
+      return ChemBurnLogo;
+    case "t-high-myopia-pathology":
+      return HighMyopiaPathologyLogo;
+    case "t-keratoconus":
+      return KeratoconusLogo;
     default:
       return undefined;
   }
