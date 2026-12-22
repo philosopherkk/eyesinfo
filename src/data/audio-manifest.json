@@ -1350,7 +1350,157 @@
         "durationSec": 89.352,
         "engine": "edge-tts"
       }
+    },
+    "t-migraine": {
+      "yue": {
+        "src": "/audio/yue/t-migraine.m4a",
+        "hash": "74ee4f458810f9ee723c8685d67755c4d5996bb7340b65e957729adc319f9bad",
+        "bytes": 300004,
+        "durationSec": 95.664,
+        "engine": "edge-tts"
+      },
+      "cmn": {
+        "src": "/audio/cmn/t-migraine.m4a",
+        "hash": "b956309dd2f4b0775e8a33f5632c9e641f667524873790e9b9207ef7daf8966c",
+        "bytes": 227855,
+        "durationSec": 71.136,
+        "engine": "edge-tts"
+      },
+      "en": {
+        "src": "/audio/en/t-migraine.m4a",
+        "hash": "450e25b1587a79b78830cc5adf070cb40fdd91621a339a04cb0ea1c48c0d5922",
+        "bytes": 242869,
+        "durationSec": 77.064,
+        "engine": "edge-tts"
+      },
+      "ja": {
+        "src": "/audio/ja/t-migraine.m4a",
+        "hash": "1ab3860a156ba9c9105e2b14f6f8289d425849c86b4d6db30085752f133db884",
+        "bytes": 287877,
+        "durationSec": 91.536,
+        "engine": "edge-tts"
+      }
+    },
+    "t-strabsx": {
+      "yue": {
+        "src": "/audio/yue/t-strabsx.m4a",
+        "hash": "69c23113d9c5f74c7872e8f2bac55179ede4f6e015e56b5c5a06c3f73127b363",
+        "bytes": 295057,
+        "durationSec": 93.864,
+        "engine": "edge-tts"
+      },
+      "cmn": {
+        "src": "/audio/cmn/t-strabsx.m4a",
+        "hash": "fac6fa5847ddb013cb11b7ff76f28872caecefee47fe17151f817b03ad0478fa",
+        "bytes": 227349,
+        "durationSec": 70.92,
+        "engine": "edge-tts"
+      },
+      "en": {
+        "src": "/audio/en/t-strabsx.m4a",
+        "hash": "3929de30d73ceeb601ea7bdb0e933811af6633399fb4bc45a6d977dd4cfdddc7",
+        "bytes": 251020,
+        "durationSec": 79.896,
+        "engine": "edge-tts"
+      },
+      "ja": {
+        "src": "/audio/ja/t-strabsx.m4a",
+        "hash": "0edb34bab51c507b59ec640ea3a9e70536339999a9b98deed7dccedf5ab9461d",
+        "bytes": 311515,
+        "durationSec": 99.36,
+        "engine": "edge-tts"
+      }
+    },
+    "t-scleritis": {
+      "yue": {
+        "src": "/audio/yue/t-scleritis.m4a",
+        "hash": "cf12449f4ea11c622afc40ec71649de9e3f27b4a3de1b4a1421c595d041c5119",
+        "bytes": 316675,
+        "durationSec": 101.088,
+        "engine": "edge-tts"
+      },
+      "cmn": {
+        "src": "/audio/cmn/t-scleritis.m4a",
+        "hash": "5f74b2c2546933b67927da8c8c8006cf8f04d354738a37dd5f0b5993cec1e8e4",
+        "bytes": 248606,
+        "durationSec": 78,
+        "engine": "edge-tts"
+      },
+      "en": {
+        "src": "/audio/en/t-scleritis.m4a",
+        "hash": "799549bb1cf86af0570913d9c9092af4df6637136e81e9f1b08cf4301d83ab08",
+        "bytes": 265229,
+        "durationSec": 84.576,
+        "engine": "edge-tts"
+      },
+      "ja": {
+        "src": "/audio/ja/t-scleritis.m4a",
+        "hash": "e3e315f01061d3c0a55a1c4e5b55052b5813a1092a5b1eb1782557b3154193a4",
+        "bytes": 339321,
+        "durationSec": 107.616,
+        "engine": "edge-tts"
+      }
+    },
+    "t-gca": {
+      "yue": {
+        "src": "/audio/yue/t-gca.m4a",
+        "hash": "1de3e00511d1025be646fcde3ee35e5e0b6841842696627167a986c68d00b565",
+        "bytes": 294206,
+        "durationSec": 93.744,
+        "engine": "edge-tts"
+      },
+      "cmn": {
+        "src": "/audio/cmn/t-gca.m4a",
+        "hash": "1cfcbfc43f9569f3abca2e4856ec1f0b87cfd0ba1c84947ff6026fc90f245b07",
+        "bytes": 241623,
+        "durationSec": 75.552,
+        "engine": "edge-tts"
+      },
+      "en": {
+        "src": "/audio/en/t-gca.m4a",
+        "hash": "9a32fa38793387bdf7116a4cfe10f35ba055a40864aec16992e8a7932d81b723",
+        "bytes": 254945,
+        "durationSec": 81.552,
+        "engine": "edge-tts"
+      },
+      "ja": {
+        "src": "/audio/ja/t-gca.m4a",
+        "hash": "555c5d69f2f1a14e863f84db2d2f0d85ac66a4ce6ee9ebfa41a2d2974bebe91e",
+        "bytes": 306316,
+        "durationSec": 98.112,
+        "engine": "edge-tts"
+      }
+    },
+    "t-chem": {
+      "yue": {
+        "src": "/audio/yue/t-chem.m4a",
+        "hash": "1e0176f22b99a5bb6cda0fc18904542f50a101bb700e5ff60525beefc996948f",
+        "bytes": 286084,
+        "durationSec": 90.528,
+        "engine": "edge-tts"
+      },
+      "cmn": {
+        "src": "/audio/cmn/t-chem.m4a",
+        "hash": "12c95f3ce4500c583c97fbde1de4df83a620fa2bc99db15cb97ad4e7b82011b6",
+        "bytes": 228603,
+        "durationSec": 71.4,
+        "engine": "edge-tts"
+      },
+      "en": {
+        "src": "/audio/en/t-chem.m4a",
+        "hash": "59a27962727d0e5caed86cfa77c5a45a525da5a8ba295c58ec9bdb99228f03bc",
+        "bytes": 237124,
+        "durationSec": 74.952,
+        "engine": "edge-tts"
+      },
+      "ja": {
+        "src": "/audio/ja/t-chem.m4a",
+        "hash": "3a7a43b17b83a6d3a48848c051a76ce9710349fa694099cfd781371e84106809",
+        "bytes": 290837,
+        "durationSec": 92.952,
+        "engine": "edge-tts"
+      }
     }
   },
-  "generatedAt": "2026-12-22T13:46:32.589Z"
+  "generatedAt": "2026-12-22T14:08:42.519Z"
 }
