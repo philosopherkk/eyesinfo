@@ -2,12 +2,17 @@
 /**
  * Canonical 999 parity for teaching pages.
  *
- * A topic is a visible-999 topic when its canonical zh-Hant object in
- * src/data/{topics,extra-topics,procedure-day-topics}.ts contains the digits
- * 999, or sets isAcuteEmergency: true. Homepage /urgent copy is not a topic.
+ * Locale body packs are compared with literal 999 digits in the canonical
+ * zh-Hant topic object only. isAcuteEmergency pages such as d8, t-early and
+ * t-rd already show 999 through EmergencyShell, so a body pack that omits
+ * those digits is not drift.
+ *
+ * Spoken audio has no visual banner, so an audio script must carry 999 when
+ * the canonical body contains the digits or sets isAcuteEmergency: true.
+ * Homepage /urgent copy is not a topic.
  *
  * Audio scripts fail closed in check-mchk-compliance when they inject 999 on
- * a non-999 topic or drop 999 on a visible-999 topic.
+ * a non-999 topic or drop 999 on a spoken-999 topic.
  *
  * This script also reports the same drift in locale packs. It is not part of
  * `npm run check:compliance`, so known i18n drift stays visible here without
@@ -150,19 +155,36 @@ function openingBraceBefore(source, index) {
 }
 
 /**
+ * Literal 999 digits in the canonical zh-Hant body. Used for locale packs.
  * @param {string} body
  */
-export function topicRequires999(body) {
+export function topicBodyHas999(body) {
+  return NINE_RE.test(body);
+}
+
+/**
+ * Spoken tracks have no EmergencyShell banner, so acute pages still need 999.
+ * @param {string} body
+ */
+export function topicAudioRequires999(body) {
   return NINE_RE.test(body) || ACUTE_RE.test(body);
+}
+
+/**
+ * @param {string} body
+ * @deprecated Use topicAudioRequires999. Kept for older callers.
+ */
+export function topicRequires999(body) {
+  return topicAudioRequires999(body);
 }
 
 /**
  * Topic objects keyed by `id: "..."`, limited to objects that ship `blocks`.
  * @param {string} source
- * @returns {Map<string, { requires999: boolean, body: string }>}
+ * @returns {Map<string, { bodyHas999: boolean, audioRequires999: boolean, requires999: boolean, body: string }>}
  */
 export function parseCanonicalTopics(source) {
-  /** @type {Map<string, { requires999: boolean, body: string }>} */
+  /** @type {Map<string, { bodyHas999: boolean, audioRequires999: boolean, requires999: boolean, body: string }>} */
   const topics = new Map();
   const idRe = /\bid\s*:\s*"([^"]+)"/g;
   let match;
@@ -173,7 +195,14 @@ export function parseCanonicalTopics(source) {
     if (!body || !/\bblocks\s*:/.test(body)) continue;
     const id = match[1];
     if (!id || topics.has(id)) continue;
-    topics.set(id, { requires999: topicRequires999(body), body });
+    const bodyHas999 = topicBodyHas999(body);
+    const audioRequires999 = topicAudioRequires999(body);
+    topics.set(id, {
+      bodyHas999,
+      audioRequires999,
+      requires999: audioRequires999,
+      body,
+    });
   }
   return topics;
 }
@@ -226,13 +255,18 @@ export function parseLocalePack(source) {
  * @param {string} root
  */
 export function loadCanonical999(root = DEFAULT_ROOT) {
-  /** @type {Map<string, { requires999: boolean, file: string }>} */
+  /** @type {Map<string, { bodyHas999: boolean, audioRequires999: boolean, requires999: boolean, file: string }>} */
   const topics = new Map();
   for (const rel of CANONICAL_REL_PATHS) {
     const abs = join(root, rel);
     if (!existsSync(abs)) continue;
     for (const [id, rec] of parseCanonicalTopics(readFileSync(abs, "utf8"))) {
-      topics.set(id, { requires999: rec.requires999, file: rel });
+      topics.set(id, {
+        bodyHas999: rec.bodyHas999,
+        audioRequires999: rec.audioRequires999,
+        requires999: rec.audioRequires999,
+        file: rel,
+      });
     }
   }
   return topics;
@@ -250,7 +284,7 @@ export function topicIdFromAudioPath(relPath) {
 /**
  * @param {string} filePath
  * @param {string} text
- * @param {Map<string, { requires999: boolean }>} canonical
+ * @param {Map<string, { requires999?: boolean, audioRequires999?: boolean }>} canonical
  */
 export function findAudio999Violations(filePath, text, canonical) {
   /** @type {{ file: string, line: number, phrase: string, snippet: string }[]} */
@@ -260,6 +294,7 @@ export function findAudio999Violations(filePath, text, canonical) {
   if (!topicId) return hits;
   const topic = canonical.get(topicId);
   const has999 = NINE_RE.test(text);
+  const needs999 = topic ? Boolean(topic.audioRequires999 ?? topic.requires999) : false;
   if (!topic) {
     hits.push({
       file: filePath,
@@ -269,15 +304,15 @@ export function findAudio999Violations(filePath, text, canonical) {
     });
     return hits;
   }
-  if (topic.requires999 && !has999) {
+  if (needs999 && !has999) {
     hits.push({
       file: filePath,
       line: 1,
       phrase: "999 parity dropped",
-      snippet: `audio script "${topicId}" omits 999 that the visible zh-Hant page already states`,
+      snippet: `audio script "${topicId}" omits 999 required for a spoken acute or visible-999 page`,
     });
   }
-  if (!topic.requires999 && has999) {
+  if (!needs999 && has999) {
     hits.push({
       file: filePath,
       line: 1,
@@ -307,14 +342,15 @@ export function auditI18n999(root = DEFAULT_ROOT, canonical = loadCanonical999(r
     for (const [topicId, rec] of pack) {
       const canon = canonical.get(topicId);
       if (!canon) continue;
-      if (canon.requires999 && !rec.has999) {
+      const bodyHas999 = Boolean(canon.bodyHas999 ?? canon.requires999);
+      if (bodyHas999 && !rec.has999) {
         drifts.push({
           file: rel,
           topicId,
           kind: "dropped",
           canonicalRequires999: true,
         });
-      } else if (!canon.requires999 && rec.has999) {
+      } else if (!bodyHas999 && rec.has999) {
         drifts.push({
           file: rel,
           topicId,
@@ -364,7 +400,7 @@ export function run999Parity(root = DEFAULT_ROOT) {
   const i18n = auditI18n999(root, canonical);
   const audio = listAudio999Violations(root, canonical);
   const visible = [...canonical.entries()]
-    .filter(([, rec]) => rec.requires999)
+    .filter(([, rec]) => rec.bodyHas999 ?? rec.requires999)
     .map(([id]) => id)
     .sort();
   return { canonical, visible, ...i18n, audio };
@@ -377,7 +413,7 @@ function main(argv = process.argv.slice(2)) {
   }
   const report = run999Parity(root);
   console.log(
-    `[check-999-parity] visible-999 topics: ${report.visible.length} (canonical text contains 999 or isAcuteEmergency: true)`,
+    `[check-999-parity] body packs with literal 999: ${report.visible.length} (isAcuteEmergency alone is audio-only)`,
   );
   for (const rel of report.absent) {
     console.log(`NOTE  ${rel}: not in this worktree`);

@@ -644,24 +644,115 @@ export function findAudioScriptNoticeViolations(filePath, text) {
     return hits;
   }
   const rule = AUDIO_NOTICE_RULES[lang];
-  const hay = normalizeForMatch(text);
-  if (!rule.disclaimer.test(hay)) {
+  const spoken = normalizeForMatch(spokenAudioText(text)).trim();
+  const tail = spoken.slice(-240);
+  if (!rule.disclaimer.test(tail)) {
     hits.push({
       file: filePath,
       line: 1,
       phrase: "missing registered-doctor disclaimer",
-      snippet: `audio script (${lang}) omits the registered-doctor disclaimer`,
+      snippet: `audio script (${lang}) notice must appear at end of audio clip`,
     });
   }
-  if (!rule.authority.test(hay)) {
+  if (!rule.authority.test(tail)) {
     hits.push({
       file: filePath,
       line: 1,
       phrase: "missing 以繁體中文為準 authority notice",
-      snippet: `audio script (${lang}) omits the Traditional Chinese authority notice`,
+      snippet: `audio script (${lang}) notice must appear at end of audio clip`,
     });
   }
-  hits.push(...findTrailingAuthorityReminders(filePath, text));
+  const tailStart = Math.max(0, spoken.length - 240);
+  const closingDisclaimerAt = lastMatchIndex(tail, rule.disclaimer);
+  const bodyBeforeClosing =
+    closingDisclaimerAt >= 0
+      ? spoken.slice(0, tailStart + closingDisclaimerAt)
+      : spoken.slice(0, tailStart);
+  if (rule.disclaimer.test(bodyBeforeClosing) || rule.authority.test(bodyBeforeClosing)) {
+    hits.push({
+      file: filePath,
+      line: 1,
+      phrase: "opening or repeated authority notice",
+      snippet: `audio script (${lang}) puts the disclaimer or authority notice before the closing sentence`,
+    });
+  }
+  hits.push(...findTrailingAuthorityReminders(filePath, spoken));
+  hits.push(...findAudioTtsHygieneViolations(filePath, text, lang));
+  return hits;
+}
+
+/**
+ * @param {string} text
+ */
+export function spokenAudioText(text) {
+  try {
+    const parsed = JSON.parse(text);
+    if (parsed && typeof parsed.text === "string") return parsed.text;
+  } catch {
+    // Raw spoken text is accepted in unit tests.
+  }
+  return text;
+}
+
+/**
+ * @param {string} hay
+ * @param {RegExp} pattern
+ */
+function lastMatchIndex(hay, pattern) {
+  const flags = pattern.flags.includes("g") ? pattern.flags : `${pattern.flags}g`;
+  const re = new RegExp(pattern.source, flags);
+  let last = -1;
+  let match;
+  while ((match = re.exec(hay)) !== null) {
+    last = match.index;
+    if (match[0].length === 0) re.lastIndex += 1;
+  }
+  return last;
+}
+
+const CJK_RE = /[\u4E00-\u9FFF\u3400-\u4DBF]/;
+const AUTHORITY_STUTTER_RE = /為準.{0,30}為準|为准.{0,30}为准/;
+/** KK closing sentence may say 為準 twice; optional eyesinfo.org is part of that one close. */
+export const APPROVED_AUTHORITY_CLOSING_RE =
+  /以本站繁體中文版為準(?:（eyesinfo\.org）|\(eyesinfo\.org\))?[，,]\s*即以繁體中文為準|以本站繁体中文版为准(?:（eyesinfo\.org）|\(eyesinfo\.org\))?[，,]\s*即以繁体中文为准/g;
+const JA_RAW_CHINESE_PAREN_RE = /[（(]不能代替註冊醫生[）)]|[（(]以本站繁體中文版為準/;
+
+/**
+ * TTS hygiene for spoken scripts.
+ * The approved closing may say 為準 twice in one sentence; that is not a stutter.
+ * @param {string} filePath
+ * @param {string} text
+ * @param {string} lang
+ */
+export function findAudioTtsHygieneViolations(filePath, text, lang) {
+  /** @type {{ file: string, line: number, phrase: string, snippet: string }[]} */
+  const hits = [];
+  const hay = normalizeForMatch(spokenAudioText(text));
+  if (lang === "en" && CJK_RE.test(hay)) {
+    hits.push({
+      file: filePath,
+      line: 1,
+      phrase: "English audio contains CJK",
+      snippet: "en audio script contains CJK characters",
+    });
+  }
+  if (lang === "ja" && JA_RAW_CHINESE_PAREN_RE.test(hay)) {
+    hits.push({
+      file: filePath,
+      line: 1,
+      phrase: "Japanese audio raw Chinese parenthetical",
+      snippet: "ja audio script contains a raw Traditional Chinese parenthetical",
+    });
+  }
+  const withoutClosing = hay.replace(APPROVED_AUTHORITY_CLOSING_RE, " ");
+  if (AUTHORITY_STUTTER_RE.test(withoutClosing)) {
+    hits.push({
+      file: filePath,
+      line: 1,
+      phrase: "authority notice stutter",
+      snippet: "audio script repeats 為準／为准 within 30 characters",
+    });
+  }
   return hits;
 }
 

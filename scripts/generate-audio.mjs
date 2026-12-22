@@ -9,7 +9,8 @@
  * Usage:
  *   node scripts/generate-audio.mjs [--only=d1,d2] [--dry-run] [--force] [--root <dir>]
  *
- * Default --only is the d1–d10 pilot. Any other topic id fails closed.
+ * Default selection is the d1–d10 pilot. --all selects every canonical topic.
+ * --only accepts any canonical topic id and rejects unknown ids such as d11.
  */
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -26,6 +27,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { runComplianceCheck } from "./check-mchk-compliance.mjs";
+import { loadCanonical999 } from "./check-999-parity.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_ROOT = join(__dirname, "..");
@@ -70,11 +72,21 @@ export function hashScriptText(text) {
 }
 
 /**
+ * @param {string} [root]
+ * @returns {string[]}
+ */
+export function loadCanonicalTopicIds(root = DEFAULT_ROOT) {
+  return [...loadCanonical999(root).keys()];
+}
+
+/**
  * @param {string[]} argv
  */
 export function parseGenerateAudioArgs(argv) {
-  /** @type {{ only: string[], dryRun: boolean, force: boolean, root: string | null, error?: string }} */
-  const out = { only: [...PILOT_TOPIC_IDS], dryRun: false, force: false, root: null };
+  /** @type {{ only: string[], dryRun: boolean, force: boolean, all: boolean, root: string | null, error?: string }} */
+  const out = { only: [...PILOT_TOPIC_IDS], dryRun: false, force: false, all: false, root: null };
+  /** @type {string | null} */
+  let onlySpec = null;
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === "--dry-run") {
@@ -85,6 +97,10 @@ export function parseGenerateAudioArgs(argv) {
       out.force = true;
       continue;
     }
+    if (arg === "--all") {
+      out.all = true;
+      continue;
+    }
     if (arg === "--root") {
       const next = argv[++i];
       if (!next) return { ...out, error: "--root requires a directory" };
@@ -92,20 +108,26 @@ export function parseGenerateAudioArgs(argv) {
       continue;
     }
     if (arg.startsWith("--only=")) {
-      const parsed = parseOnlyList(arg.slice("--only=".length));
-      if (parsed.error) return { ...out, error: parsed.error };
-      out.only = parsed.only;
+      onlySpec = arg.slice("--only=".length);
       continue;
     }
     if (arg === "--only") {
       const next = argv[++i];
-      if (!next) return { ...out, error: "--only requires a comma-separated pilot list" };
-      const parsed = parseOnlyList(next);
-      if (parsed.error) return { ...out, error: parsed.error };
-      out.only = parsed.only;
+      if (!next) return { ...out, error: "--only requires a comma-separated topic list" };
+      onlySpec = next;
       continue;
     }
     return { ...out, error: `unexpected argument: ${arg}` };
+  }
+  const allowed = loadCanonicalTopicIds(out.root || DEFAULT_ROOT);
+  if (out.all) {
+    out.only = allowed;
+    return out;
+  }
+  if (onlySpec != null) {
+    const parsed = parseOnlyList(onlySpec, allowed);
+    if (parsed.error) return { ...out, error: parsed.error };
+    out.only = parsed.only;
   }
   return out;
 }
@@ -113,17 +135,17 @@ export function parseGenerateAudioArgs(argv) {
 /**
  * @param {string} raw
  */
-export function parseOnlyList(raw) {
+export function parseOnlyList(raw, allowedIds = loadCanonicalTopicIds()) {
   const only = raw
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean);
   if (only.length === 0) return { only: [], error: "--only list is empty" };
-  const unknown = only.filter((id) => !PILOT_TOPIC_IDS.includes(id));
+  const unknown = only.filter((id) => !allowedIds.includes(id));
   if (unknown.length > 0) {
     return {
       only,
-      error: `refusing non-pilot topic id(s): ${unknown.join(", ")} (allowed: ${PILOT_TOPIC_IDS.join(",")})`,
+      error: `unknown topic id(s): ${unknown.join(", ")}`,
     };
   }
   return { only: [...new Set(only)] };

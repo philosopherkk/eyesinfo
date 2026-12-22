@@ -7,6 +7,7 @@ import { describe, it } from "node:test";
 import {
   generateAudio,
   hashScriptText,
+  loadCanonicalTopicIds,
   parseGenerateAudioArgs,
   parseOnlyList,
   shouldSkipUnchanged,
@@ -44,15 +45,35 @@ describe("generate-audio CLI", () => {
     assert.deepEqual(parsed.only, ["d1", "d2"]);
   });
 
-  it("rejects non-pilot topic ids", () => {
+  it("allows canonical topic ids and still rejects unknown ids", () => {
     const parsed = parseOnlyList("d1,t-cataract");
-    assert.match(parsed.error ?? "", /non-pilot/);
+    assert.equal(parsed.error, undefined);
+    assert.deepEqual(parsed.only, ["d1", "t-cataract"]);
     const cli = parseGenerateAudioArgs(["--only=d11"]);
-    assert.match(cli.error ?? "", /non-pilot/);
+    assert.match(cli.error ?? "", /d11/);
+  });
+
+  it("parses --all as every canonical topic id", () => {
+    const ids = loadCanonicalTopicIds();
+    assert.equal(ids.length, 71);
+    const parsed = parseGenerateAudioArgs(["--all"]);
+    assert.equal(parsed.error, undefined);
+    assert.equal(parsed.all, true);
+    assert.deepEqual(parsed.only, ids);
+  });
+
+  it("parses --root before validating --only", () => {
+    const root = process.cwd();
+    const before = parseGenerateAudioArgs(["--only=t-cataract", "--root", root]);
+    const after = parseGenerateAudioArgs(["--root", root, "--only=t-cataract"]);
+    assert.equal(before.error, undefined);
+    assert.equal(after.error, undefined);
+    assert.deepEqual(before.only, ["t-cataract"]);
+    assert.deepEqual(after.only, ["t-cataract"]);
   });
 
   it("rejects unknown flags", () => {
-    const parsed = parseGenerateAudioArgs(["--all"]);
+    const parsed = parseGenerateAudioArgs(["--everything"]);
     assert.match(parsed.error ?? "", /unexpected argument/);
   });
 });
