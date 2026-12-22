@@ -10,6 +10,7 @@ import { useI18n, localizeTopic } from "@/i18n";
 import { toHans } from "@/i18n/hans";
 import type { Locale } from "@/i18n/locale";
 import { TOOL_TEXT } from "@/i18n/catalog";
+import { extractMythFacts, type MythFact } from "@/lib/myth-facts";
 import { resolveHeadingId } from "@/lib/topic-anchors";
 import {
   buildMentionCatalog,
@@ -79,7 +80,7 @@ const BODY_CHROME_HANT: BodyChrome = {
   mythTitle: "迷思與事實",
   mythLabel: "迷思（頁內已點名）",
   factLabel: "事實（本頁已覆核原文）",
-  mythSource: "只摘錄本頁已出現的引號說法與對應原文，不是新的醫學主張。",
+  mythSource: "只整理本頁已經否定的說法；事實用本頁原文，不是新的醫學主張。",
 };
 
 const BODY_CHROME: Record<Locale, BodyChrome> = {
@@ -101,7 +102,7 @@ const BODY_CHROME: Record<Locale, BodyChrome> = {
     mythLabel: "Myth (phrase named on this page)",
     factLabel: "Fact (reviewed sentence on this page)",
     mythSource:
-      "Quoted phrases and matching sentences are taken only from this page — not a new medical claim.",
+      "Only a belief this page already rejects is restated. The fact is that page’s own sentence — not a new medical claim.",
   },
   ja: {
     progress: "読了の進み",
@@ -110,7 +111,8 @@ const BODY_CHROME: Record<Locale, BodyChrome> = {
     mythTitle: "誤解と事実",
     mythLabel: "誤解（この頁が挙げた言い方）",
     factLabel: "事実（この頁の確認済み原文）",
-    mythSource: "引用と対応する原文はこの頁からのみ取り、新しい医学的主張ではありません。",
+    mythSource:
+      "この頁がすでに否定している言い方だけを整理します。事実はこの頁の原文で、新しい医学的主張ではありません。",
   },
 };
 
@@ -128,21 +130,6 @@ function bodyChromeFor(locale: Locale): BodyChrome {
   }
 }
 
-type MythFact = { myth: string; fact: string };
-
-/**
- * Only quotes that sit next to a correction already written on the page.
- * Loose “any quote in a negated sentence” would pick up labels such as 「正常」.
- */
-const MYTH_PATTERNS: RegExp[] = [
-  /(?:不是|並非|並不是|不能等|不要當|勿當|不要自行判斷|唔好當|并非)[^「『“"]{0,20}[「『“"]([^」』”"]{2,48})[」』”"]/g,
-  /[「『“"]([^」』”"]{2,48})[」』”"][^。．.!！？?]{0,10}(?:並非|不是|并非|ではありません|ではない)/g,
-  /\bnot(?:\s+a|\s+to)?\s+[“"]([^”"]{2,48})[”"]/gi,
-  /[“"]([^”"]{2,48})[”"]\s+is not\b/gi,
-  /\bas\s+[“"]([^”"]{2,48})[”"]/gi,
-  /「([^」]{2,48})」ことではありません/g,
-];
-
 function collectApprovedSentences(
   blocks: Block[],
   keyPoints: string[],
@@ -157,28 +144,6 @@ function collectApprovedSentences(
     }
   }
   return sentences;
-}
-
-/** Myth cards only reuse quoted phrases that already appear with a correction on this page. */
-function extractMythFacts(sentences: string[]): MythFact[] {
-  const cards: MythFact[] = [];
-  const seenMyth = new Set<string>();
-  for (const fact of sentences) {
-    for (const pattern of MYTH_PATTERNS) {
-      pattern.lastIndex = 0;
-      let match: RegExpExecArray | null;
-      while ((match = pattern.exec(fact))) {
-        const myth = match[1]?.trim();
-        if (!myth) continue;
-        const key = myth.toLowerCase();
-        if (seenMyth.has(key)) continue;
-        seenMyth.add(key);
-        cards.push({ myth, fact });
-        if (cards.length >= 4) return cards;
-      }
-    }
-  }
-  return cards;
 }
 
 function ReadingProgressBar({
