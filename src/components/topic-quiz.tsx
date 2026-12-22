@@ -3,6 +3,7 @@ import { getTopic } from "@/data/topics";
 import { hasTopicLocalePack, localizeTopic, useI18n } from "@/i18n";
 import { toHans } from "@/i18n/hans";
 import type { Locale } from "@/i18n/locale";
+import { buildTopicQuizQuestions } from "@/lib/topic-quiz-build";
 
 /** Everyday hub topics that carry the optional comprehension quiz. */
 const QUIZ_TOPIC_IDS = [
@@ -27,7 +28,9 @@ type QuizChrome = {
   fromKeyPoints: string;
   start: string;
   questionOf: string;
-  pick: string;
+  pickKey: string;
+  pickMyth: string;
+  mythLead: string;
   next: string;
   seeResult: string;
   retry: string;
@@ -42,17 +45,19 @@ const CHROME_HANT: QuizChrome = {
   notice: "學習小測驗，並非醫療診斷",
   fallbackNotice:
     "本專題暫無完整英／日譯文，小測驗題目以繁體中文顯示（本站以繁體為準）。",
-  fromKeyPoints: "題目只重述本頁已覆核重點，不是新的醫學主張。",
+  fromKeyPoints: "題目只重述本頁已覆核重點與原文，不是新的醫學主張。",
   start: "開始小測驗",
   questionOf: "第 {n} 題，共 {total} 題",
-  pick: "請選出與本頁重點相符的一句",
+  pickKey: "請選出列於本頁重點的一句",
+  pickMyth: "請選出本頁用來說明的原文",
+  mythLead: "本頁提到的說法",
   next: "下一題",
   seeResult: "查看結果",
   retry: "再做一次",
   correct: "與本頁重點相符",
   incorrect: "請對照本頁重點",
   score: "答對 {score}／{total}",
-  explanation: "本頁重點",
+  explanation: "本頁原文",
 };
 
 const CHROME: Record<Locale, QuizChrome> = {
@@ -64,7 +69,9 @@ const CHROME: Record<Locale, QuizChrome> = {
     fromKeyPoints: toHans(CHROME_HANT.fromKeyPoints),
     start: toHans(CHROME_HANT.start),
     questionOf: toHans(CHROME_HANT.questionOf),
-    pick: toHans(CHROME_HANT.pick),
+    pickKey: toHans(CHROME_HANT.pickKey),
+    pickMyth: toHans(CHROME_HANT.pickMyth),
+    mythLead: toHans(CHROME_HANT.mythLead),
     next: toHans(CHROME_HANT.next),
     seeResult: toHans(CHROME_HANT.seeResult),
     retry: toHans(CHROME_HANT.retry),
@@ -79,34 +86,38 @@ const CHROME: Record<Locale, QuizChrome> = {
     fallbackNotice:
       "This topic has no full English pack yet. Quiz lines stay in Traditional Chinese, the source language.",
     fromKeyPoints:
-      "Questions only restate reviewed key points on this page — not a new medical claim.",
+      "Questions only restate reviewed sentences on this page — not a new medical claim.",
     start: "Start the learning check",
     questionOf: "Question {n} of {total}",
-    pick: "Choose the sentence that matches this page’s key points",
+    pickKey: "Choose the sentence that is listed in this page’s key points",
+    pickMyth: "Choose this page’s own sentence for that point",
+    mythLead: "A wording this page names",
     next: "Next question",
     seeResult: "See result",
     retry: "Try again",
     correct: "Matches this page’s key points",
     incorrect: "Please compare with this page’s key points",
     score: "{score} of {total} match the page",
-    explanation: "Key point on this page",
+    explanation: "Sentence on this page",
   },
   ja: {
     kicker: "学習ミニテスト",
     notice: "學習小測驗，並非醫療診斷 — 学習用の確認であり、医療診断ではありません",
     fallbackNotice:
       "この解説にはまだ完全な日本語訳がありません。設問は正本の繁体字中国語で表示します。",
-    fromKeyPoints: "設問はこの頁の確認済み要点の言い換えであり、新しい医学的主張ではありません。",
+    fromKeyPoints: "設問はこの頁の確認済み原文の確認であり、新しい医学的主張ではありません。",
     start: "ミニテストを始める",
     questionOf: "第 {n} 問／全 {total} 問",
-    pick: "この頁の要点と一致する文を選んでください",
+    pickKey: "この頁の要点に挙がっている文を選んでください",
+    pickMyth: "この頁がその点を説明する原文を選んでください",
+    mythLead: "この頁が挙げた言い方",
     next: "次の問題",
     seeResult: "結果を見る",
     retry: "もう一度",
     correct: "この頁の要点と一致します",
     incorrect: "この頁の要点と照らし合わせてください",
     score: "{total} 問中 {score} 問が一致",
-    explanation: "この頁の要点",
+    explanation: "この頁の原文",
   },
 };
 
@@ -136,108 +147,56 @@ function isQuizTopicId(id: string): id is QuizTopicId {
   return (QUIZ_TOPIC_IDS as readonly string[]).includes(id);
 }
 
-function hashSeed(text: string): number {
-  let h = 2166136261;
-  for (let i = 0; i < text.length; i += 1) {
-    h ^= text.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
-}
-
-function shuffleStable<T>(items: T[], seed: string): T[] {
-  const next = items.slice();
-  let state = hashSeed(seed) || 1;
-  for (let i = next.length - 1; i > 0; i -= 1) {
-    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
-    const j = state % (i + 1);
-    const tmp = next[i];
-    next[i] = next[j] as T;
-    next[j] = tmp as T;
-  }
-  return next;
-}
-
-type QuizQuestion = {
-  promptKey: string;
-  correct: string;
-  options: string[];
-};
-
-function localizedKeyPoints(topicId: string, locale: Locale): string[] {
-  const raw = getTopic(topicId);
-  if (!raw) return [];
-  return localizeTopic(raw, locale).keyPoints ?? [];
-}
-
-function distractorPool(topicId: string, locale: Locale, avoid: Set<string>): string[] {
-  const pool: string[] = [];
-  for (const id of QUIZ_TOPIC_IDS) {
-    if (id === topicId) continue;
-    for (const point of localizedKeyPoints(id, locale)) {
-      // Another topic’s 999 line is not a callout on this page.
-      if (/999/.test(point)) continue;
-      if (!avoid.has(point)) pool.push(point);
-    }
-  }
-  return pool;
-}
-
-function buildQuestions(topicId: string, locale: Locale): QuizQuestion[] {
-  const points = localizedKeyPoints(topicId, locale);
-  if (points.length < 3) return [];
-  const chosen = points.slice(0, 3);
-  const avoid = new Set(points);
-  const pool = distractorPool(topicId, locale, avoid);
-  if (pool.length < 2) return [];
-
-  return chosen.map((correct, index) => {
-    const first = pool[(index * 2) % pool.length] as string;
-    let second = pool[(index * 2 + 1) % pool.length] as string;
-    if (second === first) {
-      second = pool[(index * 2 + 2) % pool.length] as string;
-    }
-    const options = shuffleStable(
-      [correct, first, second],
-      `${topicId}:${locale}:${index}`,
-    );
-    return { promptKey: `${topicId}-${index}`, correct, options };
-  });
-}
-
 export function TopicQuiz({ topicId }: { topicId: string }) {
   const { locale, legal } = useI18n();
   const chrome = chromeFor(locale);
   const packMissing = !hasTopicLocalePack(topicId, locale);
-  const questions = useMemo(
-    () => (isQuizTopicId(topicId) ? buildQuestions(topicId, locale) : []),
-    [topicId, locale],
-  );
+  const questions = useMemo(() => {
+    if (!isQuizTopicId(topicId)) return [];
+    const raw = getTopic(topicId);
+    if (!raw) return [];
+    const loc = localizeTopic(raw, locale);
+    return buildTopicQuizQuestions({
+      topicId,
+      locale,
+      keyPoints: loc.keyPoints ?? [],
+      blocks: loc.blocks,
+    });
+  }, [topicId, locale]);
 
   const [started, setStarted] = useState(false);
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
-  const [answers, setAnswers] = useState<(string | null)[]>([null, null, null]);
+  const [answers, setAnswers] = useState<(string | null)[]>([]);
   const [done, setDone] = useState(false);
 
-  if (!isQuizTopicId(topicId) || questions.length !== 3) return null;
+  if (!isQuizTopicId(topicId) || questions.length === 0) return null;
 
+  const total = questions.length;
   const question = questions[index];
   const score = answers.filter((answer, i) => answer === questions[i]?.correct).length;
+  const revealed = Boolean(picked && question);
 
   function reset() {
     setStarted(false);
     setIndex(0);
     setPicked(null);
-    setAnswers([null, null, null]);
+    setAnswers([]);
     setDone(false);
   }
 
-  function commitAnswer() {
-    if (!picked || !question) return;
-    const nextAnswers = answers.slice();
-    nextAnswers[index] = picked;
-    setAnswers(nextAnswers);
+  function choose(option: string) {
+    if (picked || !question) return;
+    setPicked(option);
+    setAnswers((current) => {
+      const next = current.slice();
+      next[index] = option;
+      return next;
+    });
+  }
+
+  function goNext() {
+    if (!picked) return;
     if (index >= questions.length - 1) {
       setDone(true);
       return;
@@ -284,10 +243,21 @@ export function TopicQuiz({ topicId }: { topicId: string }) {
       {started && !done && question ? (
         <div className="mt-3">
           <p className="text-[0.75rem] font-semibold text-steel">
-            {fill(chrome.questionOf, { n: index + 1, total: 3 })}
+            {fill(chrome.questionOf, { n: index + 1, total })}
           </p>
-          <p className="mt-1 text-[0.88rem] leading-relaxed text-ink">{chrome.pick}</p>
-          <div className="mt-2 grid gap-2" role="radiogroup" aria-label={chrome.pick}>
+          {question.myth ? (
+            <p className="mt-1 text-[0.88rem] leading-relaxed text-ink">
+              {chrome.mythLead}：{question.myth}
+            </p>
+          ) : null}
+          <p className="mt-1 text-[0.88rem] leading-relaxed text-ink">
+            {question.myth ? chrome.pickMyth : chrome.pickKey}
+          </p>
+          <div
+            className="mt-2 grid gap-2"
+            role="radiogroup"
+            aria-label={question.myth ? chrome.pickMyth : chrome.pickKey}
+          >
             {question.options.map((option) => {
               const selected = picked === option;
               return (
@@ -296,23 +266,34 @@ export function TopicQuiz({ topicId }: { topicId: string }) {
                   type="button"
                   role="radio"
                   aria-checked={selected}
+                  disabled={Boolean(picked)}
                   className={
                     selected
                       ? "min-h-11 rounded-lg border border-navy bg-iris/60 px-3 py-2 text-left text-[0.84rem] leading-relaxed text-ink"
                       : "min-h-11 rounded-lg border border-line bg-paper/70 px-3 py-2 text-left text-[0.84rem] leading-relaxed text-ink"
                   }
-                  onClick={() => setPicked(option)}
+                  onClick={() => choose(option)}
                 >
                   {option}
                 </button>
               );
             })}
           </div>
+          {revealed ? (
+            <div className="mt-3 rounded-lg border border-line bg-paper/80 px-3 py-2" role="status">
+              <p className="text-[0.84rem] font-semibold text-navy">
+                {picked === question.correct ? chrome.correct : chrome.incorrect}
+              </p>
+              <p className="mt-1 text-[0.82rem] leading-relaxed text-ink">
+                {chrome.explanation}：{question.correct}
+              </p>
+            </div>
+          ) : null}
           <button
             type="button"
             className="mt-3 inline-flex min-h-11 items-center rounded-full bg-brand px-3.5 text-[0.8rem] font-semibold text-paper disabled:opacity-50"
             disabled={!picked}
-            onClick={commitAnswer}
+            onClick={goNext}
           >
             {index >= questions.length - 1 ? chrome.seeResult : chrome.next}
           </button>
@@ -322,14 +303,14 @@ export function TopicQuiz({ topicId }: { topicId: string }) {
       {done ? (
         <div className="mt-3 space-y-3">
           <p className="text-[0.9rem] font-semibold text-navy">
-            {fill(chrome.score, { score, total: 3 })}
+            {fill(chrome.score, { score, total })}
           </p>
           <ol className="space-y-2 pl-5 text-[0.84rem] leading-relaxed">
             {questions.map((item, i) => {
               const ok = answers[i] === item.correct;
               return (
                 <li key={item.promptKey}>
-                  <p className={ok ? "font-semibold text-navy" : "font-semibold text-danger"}>
+                  <p className="font-semibold text-navy">
                     {ok ? chrome.correct : chrome.incorrect}
                   </p>
                   <p className="mt-0.5 text-muted">

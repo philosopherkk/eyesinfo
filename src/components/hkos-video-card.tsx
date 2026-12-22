@@ -90,7 +90,7 @@ export function HkosVideoCard({ topicId }: { topicId: string }) {
     >
       <h2
         id={`hkos-video-${topicId}`}
-        className="scroll-mt-20 text-[0.95rem] font-semibold tracking-tight text-navy"
+        className="topic-heading-anchor text-[0.95rem] font-semibold tracking-tight text-navy"
       >
         {t("hkosSectionHeading")}
       </h2>
