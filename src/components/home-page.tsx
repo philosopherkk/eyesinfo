@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
-import { useRouterState } from "@tanstack/react-router";
-import { ChevronRight, Download } from "lucide-react";
+import { useEffect, useState, type FormEvent } from "react";
+import { useNavigate, useRouterState } from "@tanstack/react-router";
+import { ChevronRight, Download, Search } from "lucide-react";
 import {
   CATEGORIES,
   getTopic,
@@ -80,12 +80,112 @@ const QUICK_PICK_IDS = [
   "t-allergy-hk",
 ] as const;
 
+type QuickPickId = (typeof QUICK_PICK_IDS)[number];
+
+/**
+ * Relatable HK symptom/context hooks drawn directly from each topic's own
+ * reviewed copy across all 4 locales — zero invented medical claims.
+ */
+const QUICK_PICK_HOOKS: Record<
+  QuickPickId,
+  { zh: string; en: string; ja: string }
+> = {
+  d2: {
+    zh: "乾澀沙礫、間歇模糊",
+    en: "Gritty dryness, intermittent blur",
+    ja: "ゴロゴロ乾き・かすみ",
+  },
+  d3: {
+    zh: "視力漸矇、眩光",
+    en: "Gradual blur & glare",
+    ja: "徐々にかすむ・眩しさ",
+  },
+  d7: {
+    zh: "紅眼痕癢",
+    en: "Red, itchy eye",
+    ja: "充血とかゆみ",
+  },
+  d8: {
+    zh: "新閃光或飛蚊增多",
+    en: "New flashes or more floaters",
+    ja: "新しい光視・飛蚊の増加",
+  },
+  d5: {
+    zh: "直線變彎或中央暗點",
+    en: "Bent lines or central dark patch",
+    ja: "直線のゆがみ・中心暗点",
+  },
+  d1: {
+    zh: "近視、遠視、散光、老花",
+    en: "Myopia, hyperopia, astigmatism",
+    ja: "近視・遠視・乱視・老視",
+  },
+  d9: {
+    zh: "眼瞼紅腫硬粒",
+    en: "Red lid lumps",
+    ja: "まぶたの赤み・硬いしこり",
+  },
+  d10: {
+    zh: "眼白三角形肉膜",
+    en: "Triangular growth on the white",
+    ja: "白目の三角形の組織",
+  },
+  "t-myopia": {
+    zh: "戶外、阿托品、光學離焦",
+    en: "Outdoors, atropine, optical defocus",
+    ja: "屋外・アトロピン・光学的デフォーカス",
+  },
+  "t-presbyopia": {
+    zh: "近距離對焦吃力",
+    en: "Near focus gets harder",
+    ja: "近見のピントがつらい",
+  },
+  "t-bluelight": {
+    zh: "數碼視疲勞",
+    en: "Digital eye strain",
+    ja: "デジタル眼精疲労",
+  },
+  "t-allergy-hk": {
+    zh: "塵蟎、冷氣密閉",
+    en: "Dust mites, air-con indoors",
+    ja: "ダニ・エアコン密閉",
+  },
+};
+
+function quickPickHook(id: QuickPickId, locale: Locale): string {
+  const entry = QUICK_PICK_HOOKS[id];
+  switch (locale) {
+    case "zh-Hant":
+      return entry.zh;
+    case "zh-Hans":
+      return toHans(entry.zh);
+    case "en":
+      return entry.en;
+    case "ja":
+      return entry.ja;
+    default: {
+      const _never: never = locale;
+      return _never;
+    }
+  }
+}
+
 type HomeChrome = {
   quickPicks: string;
+  searchPlaceholder: string;
+  searchAction: string;
+  topicCount: (n: number) => string;
+  expandBranch: (title: string, n: number) => string;
+  collapseBranch: (title: string) => string;
 };
 
 const HOME_CHROME_HANT: HomeChrome = {
   quickPicks: "快速找專題",
+  searchPlaceholder: "搜尋症狀或眼疾，例如：眼乾、飛蚊、視力模糊、眼紅……",
+  searchAction: "搜尋",
+  topicCount: (n) => `${n} 篇`,
+  expandBranch: (title, n) => `展開${title}專題清單（${n} 篇）`,
+  collapseBranch: (title) => `收起${title}專題清單`,
 };
 
 function homeChrome(locale: Locale): HomeChrome {
@@ -93,11 +193,33 @@ function homeChrome(locale: Locale): HomeChrome {
     case "zh-Hant":
       return HOME_CHROME_HANT;
     case "zh-Hans":
-      return { quickPicks: toHans(HOME_CHROME_HANT.quickPicks) };
+      return {
+        quickPicks: toHans(HOME_CHROME_HANT.quickPicks),
+        searchPlaceholder: toHans(HOME_CHROME_HANT.searchPlaceholder),
+        searchAction: toHans(HOME_CHROME_HANT.searchAction),
+        topicCount: (n) => toHans(`${n} 篇`),
+        expandBranch: (title, n) => toHans(`展開${title}專題清單（${n} 篇）`),
+        collapseBranch: (title) => toHans(`收起${title}專題清單`),
+      };
     case "en":
-      return { quickPicks: "Quick topic picks" };
+      return {
+        quickPicks: "Quick topic picks",
+        searchPlaceholder:
+          "Search symptoms or topics, e.g. dry eye, floaters, blurry vision, red eye…",
+        searchAction: "Search",
+        topicCount: (n) => `${n} ${n === 1 ? "topic" : "topics"}`,
+        expandBranch: (title, n) => `Expand ${title} topic list (${n} topics)`,
+        collapseBranch: (title) => `Collapse ${title} topic list`,
+      };
     case "ja":
-      return { quickPicks: "解説をすぐ探す" };
+      return {
+        quickPicks: "解説をすぐ探す",
+        searchPlaceholder: "症状や病名で検索（例：目の乾き、飛蚊、かすみ、充血…）",
+        searchAction: "検索",
+        topicCount: (n) => `${n} 件`,
+        expandBranch: (title, n) => `${title}の解説一覧を開く（${n} 件）`,
+        collapseBranch: (title) => `${title}の解説一覧を閉じる`,
+      };
     default: {
       const _never: never = locale;
       return _never;
@@ -110,8 +232,19 @@ export function HomePage() {
   const { t, locale } = useI18n();
   const tools = TOOL_TEXT[locale];
   const chrome = homeChrome(locale);
+  const navigate = useNavigate();
+  const [searchQuery, setSearchQuery] = useState("");
   const [openBranch, setOpenBranch] = useState<AnatomyHomeBranchId | null>(null);
   const hash = useRouterState({ select: (s) => s.location.hash });
+
+  function onSearchSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const trimmed = searchQuery.trim();
+    const target = trimmed
+      ? `/search?q=${encodeURIComponent(trimmed)}`
+      : "/search";
+    void navigate({ href: hrefWithLang(target, locale) });
+  }
 
   useEffect(() => {
     if (hash.replace(/^#/, "") !== "home-topics") return;
@@ -173,6 +306,38 @@ export function HomePage() {
         <EmergencyShell />
       </div>
 
+      <form
+        role="search"
+        onSubmit={onSearchSubmit}
+        className="mx-4 mb-3 sm:mb-4 layout-lg:mx-6 no-print"
+      >
+        <div className="flex items-stretch gap-2">
+          <label htmlFor="home-search-q" className="relative min-w-0 flex-1">
+            <span className="sr-only">{t("searchLabel")}</span>
+            <Search
+              className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-faint"
+              aria-hidden
+            />
+            <input
+              id="home-search-q"
+              type="search"
+              name="q"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={chrome.searchPlaceholder}
+              autoComplete="off"
+              className="min-h-11 w-full rounded-xl border border-line bg-card py-2 pl-9 pr-3 text-[0.88rem] text-ink placeholder:text-faint"
+            />
+          </label>
+          <button
+            type="submit"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-navy px-3.5 text-[0.84rem] font-semibold text-paper"
+          >
+            {chrome.searchAction}
+          </button>
+        </div>
+      </form>
+
       <DailyEyeFact />
 
       <section className="px-4 pb-4 layout-lg:px-6" aria-labelledby="home-quick-picks">
@@ -182,16 +347,17 @@ export function HomePage() {
         >
           {chrome.quickPicks}
         </h2>
-        <div className="flex flex-wrap gap-2">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 layout-lg:grid-cols-3">
           {QUICK_PICK_IDS.map((id) => {
             const topic = getTopic(id);
             if (!topic || FRONT_PAGE_OMIT.has(topic.id)) return null;
             const loc = localizeTopic(topic, locale);
+            const hook = quickPickHook(id, locale);
             return (
               <LocaleHrefLink
                 key={topic.id}
                 path={`/t/${topic.id}`}
-                className="home-chip inline-flex min-h-11 max-w-full items-center gap-2 rounded-full border border-line bg-card px-2.5 py-1.5 text-[0.8rem] font-semibold text-navy no-underline"
+                className="home-chip flex min-h-14 min-w-0 items-center gap-2.5 rounded-2xl border border-line bg-card px-3 py-2 text-navy no-underline"
               >
                 <TopicLogo
                   topicId={topic.id}
@@ -199,8 +365,13 @@ export function HomePage() {
                   size={40}
                   className="shrink-0"
                 />
-                <span className="min-w-0 truncate">
-                  {topicCardTitle(loc.title, topic.id)}
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[0.84rem] font-semibold leading-snug text-navy">
+                    {topicCardTitle(loc.title, topic.id)}
+                  </span>
+                  <span className="mt-0.5 block text-[0.72rem] leading-snug text-muted">
+                    {hook}
+                  </span>
                 </span>
               </LocaleHrefLink>
             );
@@ -253,6 +424,7 @@ export function HomePage() {
               topics={topicsForHub(cat.id)}
               open={openBranch === cat.id}
               locale={locale}
+              chrome={chrome}
               onToggle={() =>
                 setOpenBranch((current) => (current === cat.id ? null : (cat.id as AnatomyHomeBranchId)))
               }
@@ -271,24 +443,6 @@ export function HomePage() {
           ))}
         </div>
       </section>
-
-      <p className="mx-4 mt-6 mb-4 text-[0.75rem] leading-relaxed text-muted layout-lg:mx-6">
-        <LocaleHrefLink path="/legal" className="text-navy underline">
-          {t("legalLink")}
-        </LocaleHrefLink>
-        <span aria-hidden="true"> · </span>
-        <LocaleHrefLink path="/privacy" className="text-navy underline">
-          {t("privacyLink")}
-        </LocaleHrefLink>
-        <span aria-hidden="true"> · </span>
-        <LocaleHrefLink path="/accessibility" className="text-navy underline">
-          {t("a11yLink")}
-        </LocaleHrefLink>
-        <span aria-hidden="true"> · </span>
-        <LocaleHrefLink path="/resources" className="text-navy underline">
-          {t("resourcesLink")}
-        </LocaleHrefLink>
-      </p>
     </div>
   );
 }
@@ -315,6 +469,7 @@ function AnatomyBranch({
   topics,
   open,
   locale,
+  chrome,
   onToggle,
 }: {
   id: AnatomyHomeBranchId;
@@ -323,9 +478,13 @@ function AnatomyBranch({
   topics: Topic[];
   open: boolean;
   locale: Locale;
+  chrome: HomeChrome;
   onToggle: () => void;
 }) {
   const listId = `anatomy-topics-${id}`;
+  const toggleLabel = open
+    ? chrome.collapseBranch(title)
+    : chrome.expandBranch(title, topics.length);
   return (
     <div
       id={`anatomy-branch-${id}`}
@@ -341,9 +500,14 @@ function AnatomyBranch({
             size={48}
             className="home-cat-emblem shrink-0"
           />
-          <span className="min-w-0">
-            <span className="block font-semibold">{title}</span>
-            <span className="mt-0.5 block text-[0.78rem] text-paper/70">{subtitle}</span>
+          <span className="min-w-0 flex-1">
+            <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="font-semibold">{title}</span>
+              <span className="inline-flex items-center rounded-full bg-paper/15 px-2 py-0.5 text-[0.7rem] font-semibold tabular-nums text-paper">
+                {chrome.topicCount(topics.length)}
+              </span>
+            </span>
+            <span className="mt-0.5 block text-[0.78rem] text-paper/75">{subtitle}</span>
           </span>
         </LocaleHrefLink>
         <button
@@ -351,10 +515,10 @@ function AnatomyBranch({
           className="grid w-12 shrink-0 place-items-center text-paper/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
           aria-expanded={open}
           aria-controls={listId}
-          aria-label={title}
+          aria-label={toggleLabel}
           onClick={onToggle}
         >
-          <ChevronRight className={open ? "size-5 rotate-90" : "size-5"} />
+          <ChevronRight className={open ? "size-5 rotate-90" : "size-5"} aria-hidden />
         </button>
       </div>
       {topics.length > 0 ? (

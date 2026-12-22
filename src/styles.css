@@ -173,6 +173,13 @@ html[data-theme="dark"] .topic-logo {
 }
 
 /* Topic reading UX: progress, callouts, key points, myth/fact, quiz. */
+.topic-heading,
+h2#topic-refs {
+  scroll-margin-top: calc(var(--header-h, 6.5rem) + 0.75rem);
+}
+section[aria-labelledby="topic-refs"] {
+  overflow-wrap: anywhere;
+}
 .topic-read-progress {
   position: sticky;
   z-index: 20;
@@ -236,6 +243,35 @@ section[aria-labelledby="topic-key-points-title"] h2 {
 .topic-myth-summary::-webkit-details-marker {
   display: none;
 }
+.topic-myth-cue-close {
+  display: none;
+}
+.topic-myth-card[open] .topic-myth-cue-open {
+  display: none;
+}
+.topic-myth-card[open] .topic-myth-cue-close {
+  display: inline;
+}
+.topic-myth-chevron {
+  transition: transform 160ms ease;
+}
+.topic-myth-card[open] .topic-myth-chevron {
+  transform: rotate(180deg);
+}
+.topic-back-to-top {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+  z-index: 25;
+  box-shadow:
+    0 2px 6px color-mix(in srgb, var(--color-navy) 14%, transparent),
+    0 8px 18px color-mix(in srgb, var(--color-navy) 10%, transparent);
+}
+html[data-theme="dark"] .topic-back-to-top {
+  box-shadow:
+    0 2px 6px color-mix(in srgb, #000 45%, transparent),
+    0 8px 18px color-mix(in srgb, #000 35%, transparent);
+}
 .topic-myth-kicker,
 .topic-fact-kicker {
   display: block;
@@ -254,6 +290,9 @@ section[aria-labelledby="topic-key-points-title"] h2 {
 }
 @media (prefers-reduced-motion: reduce) {
   .topic-read-progress-fill {
+    transition: none;
+  }
+  .topic-myth-chevron {
     transition: none;
   }
 }
@@ -639,6 +678,24 @@ html[data-theme="dark"] .home-tool-card {
   section[aria-labelledby="topic-key-points-title"] {
     box-shadow: none !important;
     transform: none !important;
+  }
+  .topic-myth-card {
+    break-inside: avoid;
+    border: 1px solid #d8d2c6 !important;
+    background: #fffdf8 !important;
+  }
+  .topic-myth-card::details-content {
+    content-visibility: visible;
+    display: block;
+  }
+  .topic-myth-fact {
+    display: block !important;
+    border-top: 1px solid #d8d2c6 !important;
+    background: #fffdf8 !important;
+    color: #1a2433 !important;
+  }
+  .topic-myth-toggle {
+    display: none !important;
   }
   main {
     padding: 0 !important;
