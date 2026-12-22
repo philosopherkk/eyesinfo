@@ -28,18 +28,9 @@ const LANG_LABEL: Record<AudioLang, UiKey> = {
   ja: "audioLangJa",
 };
 
-const SCRIPT_MODULES = import.meta.glob<{ text?: string; default?: { text?: string } }>(
+const SCRIPT_LOADERS = import.meta.glob<{ text?: string; default?: { text?: string } }>(
   "../data/audio-scripts/*/*.json",
-  { eager: true },
 );
-
-function transcriptFor(topicId: string, lang: AudioLang): string | null {
-  const key = `../data/audio-scripts/${lang}/${topicId}.json`;
-  const mod = SCRIPT_MODULES[key];
-  if (!mod) return null;
-  const text = (mod.text ?? mod.default?.text ?? "").trim();
-  return text || null;
-}
 
 function isAudioSpeed(v: number): v is AudioSpeed {
   return (AUDIO_SPEEDS as readonly number[]).includes(v);
@@ -110,6 +101,7 @@ export function TopicAudioPlayer({
   const [current, setCurrent] = useState(0);
   const [duration, setDuration] = useState(0);
   const [transcriptOpen, setTranscriptOpen] = useState(false);
+  const [transcript, setTranscript] = useState<string | null>(null);
 
   useEffect(() => {
     setLangOverride(null);
@@ -124,7 +116,30 @@ export function TopicAudioPlayer({
       ? langOverride
       : localeLang;
   const src = lang && tracks ? playableSrc(tracks[lang]) : null;
-  const transcript = lang ? transcriptFor(topicId, lang) : null;
+
+  useEffect(() => {
+    let cancelled = false;
+    setTranscript(null);
+
+    if (!transcriptOpen || !lang) return;
+
+    const loader = SCRIPT_LOADERS[`../data/audio-scripts/${lang}/${topicId}.json`];
+    if (!loader) return;
+
+    void loader()
+      .then((mod) => {
+        if (cancelled) return;
+        const text = (mod.text ?? mod.default?.text ?? "").trim();
+        setTranscript(text || null);
+      })
+      .catch(() => {
+        if (!cancelled) setTranscript(null);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [topicId, lang, transcriptOpen]);
 
   useEffect(() => {
     const el = audioRef.current;
@@ -297,6 +312,23 @@ export function TopicAudioPlayer({
           {formatAudioClock(current)} / {formatAudioClock(duration)}
         </p>
       </div>
+
+      <input
+        type="range"
+        min={0}
+        max={duration > 0 ? duration : 0}
+        step={0.5}
+        value={Math.min(current, duration > 0 ? duration : 0)}
+        disabled={!(duration > 0)}
+        aria-label={t("audioTrackClock")}
+        onChange={(event) => {
+          const next = Number(event.target.value);
+          const clamped = clampSeek(0, next, duration);
+          if (audioRef.current) audioRef.current.currentTime = clamped;
+          setCurrent(clamped);
+        }}
+        className="mt-2 h-8 w-full cursor-pointer accent-navy disabled:cursor-not-allowed disabled:opacity-40"
+      />
 
       <div
         className="mt-2 flex flex-wrap gap-1.5"

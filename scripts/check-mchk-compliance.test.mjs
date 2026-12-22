@@ -134,6 +134,17 @@ describe("check-mchk-compliance", () => {
     );
   });
 
+  it("allows JA 保証すること…行いません disclaimers", () => {
+    const line =
+      'w("治癒を保証すること、成功率を比較すること、予約を受け付けること、診療所を宣伝することは行いません。");';
+    const hits = findViolationsInText("x.ts", `${line}\n`);
+    assert.equal(hits.length, 0);
+    assert.equal(
+      isNegatedAt(normalizeForMatch(line), normalizeForMatch(line).indexOf("保証"), 2),
+      true,
+    );
+  });
+
   it("flags drug, drop, IOL, and device brand names", () => {
     const hits = findViolationsInText(
       "x.ts",
