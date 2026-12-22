@@ -20,6 +20,15 @@ import {
   YagLogo,
 } from "./batch-2";
 import {
+  EntropionLogo,
+  EpiblepharonLogo,
+  PresbyopiaLogo,
+  PtosisLogo,
+  PtkLogo,
+  RetinalDetachmentLogo,
+  TacrolimusLidLogo,
+} from "./batch-3";
+import {
   D1Logo,
   D2Logo,
   D3Logo,
@@ -123,6 +132,20 @@ function topicArtFor(
       return MultifocalLogo;
     case "t-octm":
       return OctMaculaLogo;
+    case "t-presbyopia":
+      return PresbyopiaLogo;
+    case "t-tacrolimus-eyelid":
+      return TacrolimusLidLogo;
+    case "t-ptk":
+      return PtkLogo;
+    case "t-rd":
+      return RetinalDetachmentLogo;
+    case "t-entropion":
+      return EntropionLogo;
+    case "t-epiblepharon":
+      return EpiblepharonLogo;
+    case "t-ptosis":
+      return PtosisLogo;
     default:
       return undefined;
   }
