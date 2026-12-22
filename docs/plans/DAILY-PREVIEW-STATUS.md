@@ -3,42 +3,51 @@
 > **PREVIEW ONLY — DO NOT MERGE OR PUBLISH.**
 > For review by KK and the Grok Bot team. Canonical `main` (`b5a86cb`, `CONTENT_VERSION = 1.85`) is untouched.
 > Guarded files vs `origin/main` are empty: `src/data/topics.ts`, `src/data/extra-topics.ts`, `src/data/procedure-day-topics.ts`, `src/lib/site.ts`.
+> KK-approved 繁 edits still queued (not yet on any workstream): `t-cataract` `，不能` (`C1B`) and `ui.ts` `影片說法與本站立場不同。` (`M-HANS-POLISH-FIX`).
 
-- **Refreshed:** 2026-12-22 08:45 HKT
-- **Queue snapshot:** 2026-12-22T00:43:32.631Z (`node ~/.eyesinfo-orchestrator/queue-tool.mjs status`)
+- **Refreshed:** 2026-12-22 11:50 HKT
+- **Queue snapshot:** 2026-12-22T03:49:25.144Z (`node ~/.eyesinfo-orchestrator/queue-tool.mjs status`)
 - **Branch:** `feat/eyesinfo-daily-preview` (Draft PR #139, targeting `main`)
-- **Last Preview Sync:** merged `origin/feat/ui-2000-logos` (`3e0bf29`), `origin/feat/compliance-and-audio-ui` (`2b9df73`), `origin/feat/mistral-i18n-and-audio-pilot` (`a550983`) with `--no-ff`
-- **Merge note:** `src/routes/t.$topicId.tsx` auto-merged (topic logo + audio player). `src/data/audio-manifest.json` add/add kept the filled d1–d10 tracks over the empty stub.
+- **Last Preview Sync:** merged `origin/feat/ui-2000-logos` (`9662f44`), `origin/feat/compliance-and-audio-ui` (`68d0411`), `origin/feat/mistral-i18n-and-audio-pilot` (`b564c09`) with `--no-ff`
+- **Merge note:** PR #140 myth-card, 999-parity, and audio-resync fixes are now on this preview branch. `package.json` kept both `topic-audio.test.ts` and `myth-facts.test.ts`. Compliance test kept the audited EN/JA notice cases plus the trailing-reminder case. `scripts/audio-script-review.test.mjs` kept the compliance skip-safe / JA-notice version. Filled `src/data/audio-manifest.json` (d1–d10, 40 tracks) was preserved.
 
 ## Progress Snapshot
 
-Queue totals: **40/78** tasks done. Active lock at snapshot: EyesInfo Local = mistral.
+Queue totals: **53/92** tasks done. Active lock at snapshot: EyesInfo Local = mistral.
 
 | Workstream | Progress | Branch | Notes |
 |---|---:|---|---|
-| **Topic Logos (Grok 4.7)** | `17 / 71` | `feat/ui-2000-logos` | Queue `grok-ui:logos` 2 done / 8 pending (10) |
-| **UI 2000% Overhaul (Grok 4.7)** | `2 / 2` | `feat/ui-2000-logos` | Queue `grok-ui:ui` done |
-| **HK Compliance & Audio Tooling (Grok 4.7)** | `3 / 3` tooling · QA `1 / 5` | `feat/compliance-and-audio-ui` | Scanner, TTS script, and `<TopicAudioPlayer />` done. `grok-compliance:qa` 1 done / 4 pending |
-| **Audio Pilot (`d1`–`d10`, Mistral + TTS)** | `10 / 10` scripts · `40 / 40` `.m4a` | `feat/mistral-i18n-and-audio-pilot` | Remaining 61 topics locked at `awaiting_pilot_approval` |
-| **`zh-Hans` Naturalization (Mistral 24/7)** | `71 / 71` topics | `feat/mistral-i18n-and-audio-pilot` | Replaces raw OpenCC Cantonese conversions |
-| **`en` Readability Polish (Mistral 24/7)** | `65 / 71` topics | `feat/mistral-i18n-and-audio-pilot` | Queue `mistral:en` 13 done / 1 in progress / 1 pending |
-| **`ja` Readability Polish (Mistral 24/7)** | `0 / 71` topics | `feat/mistral-i18n-and-audio-pilot` | Queue `mistral:ja` 0 done / 15 pending |
+| **Topic Logos (Grok 4.7)** | `31 / 71` | `feat/ui-2000-logos` | Queue `grok-ui:logos` 4 done / 6 pending (10). `U5` and `U6` landed in this sync |
+| **UI 2000% Overhaul (Grok 4.7)** | `2 / 2` | `feat/ui-2000-logos` | Queue `grok-ui:ui` 2 done / 1 pending (`U13`) |
+| **HK Compliance & Audio Tooling (Grok 4.7)** | `3 / 3` tooling · QA `2 / 12` | `feat/compliance-and-audio-ui` | Scanner now includes standalone `check-999-parity.mjs`. `C1B` still in progress |
+| **Audio Pilot (`d1`–`d10`, Mistral + TTS)** | `10 / 10` scripts · `40 / 40` `.m4a` | `feat/mistral-i18n-and-audio-pilot` | Remaining 61 topics locked at `awaiting_pilot_approval`. TTS clean queued as `M-AUDIO-PILOT-TTS-CLEAN` |
+| **`zh-Hans` Naturalization (Mistral 24/7)** | `71 / 71` topics | `feat/mistral-i18n-and-audio-pilot` | Follow-up polish queued as `M-HANS-POLISH-FIX` |
+| **`en` Readability Polish (Mistral 24/7)** | `71 / 71` topics | `feat/mistral-i18n-and-audio-pilot` | Queue `mistral:en` 15/15 done |
+| **`ja` Readability Polish (Mistral 24/7)** | `30 / 71` topics | `feat/mistral-i18n-and-audio-pilot` | Queue `mistral:ja` 6 done / 1 in progress / 8 pending. `M-JA-06` done; `M-JA-999-FIX` pending |
 | **`zh-Hant` Proposals (Mistral 24/7)** | `0 / 71` drafted | `feat/mistral-i18n-and-audio-pilot` | Staged ONLY in `docs/plans/zh-hant-readability-drafts/`. Canonical 繁 untouched |
 
 ## Gate (this sync)
 
 | Step | Result |
 |---|---|
-| `npm run check:compliance` | Pass. 164 files, 0 banned phrases, 2 soft warnings (`t-child`, `t-gca` literature-rate without `refs[]`) |
+| `npm run check:compliance` | Pass. 166 files, 0 banned phrases, 2 soft warnings (`t-child`, `t-gca` literature-rate without `refs[]`) |
 | `npm run typecheck` | Pass |
 | `npm run build` | Pass |
-| `npm test` | 13 failures, all pre-existing on the Day 0 commit: missing `.grok/app-env.json` and `.grok/skills/og/*`, plus grok.me title-fallback tests that read the live 護眼學堂 title. EN exact-phrase locks were updated to the polished wording and those two tests pass |
-| `npm run lint` | Fail, 1261 errors. Almost all are vendored `public/**/three*.js` already present at `6e621b4`. Merged app sources were not in the error file list |
+| `npm run test:eyesinfo` | Not present yet (`C1B` still in progress) |
+| `node scripts/check-999-parity.mjs` | Standalone report: 10 drifts. JA `d6`/`d7` inject 999 (`M-JA-999-FIX`). Also EN/JA/zh-Hans `t-early`/`t-rd` and EN/zh-Hans `d8` drop 999. Compliance gate itself still passed |
 
-Audio-notice alignment for this merge (scanner left able to accept the audited spoken lines, so transcripts stay matched to the existing `.m4a` files):
+Audio-notice alignment kept from the previous preview sync:
 
 - EN authority also accepts `governed by the Traditional Chinese`.
 - JA disclaimer also accepts `登録医師に代わるものではありません`.
+
+## Queued follow-ups
+
+- `M-JA-999-FIX` — remove injected 999 clauses on JA `d6`/`d7` and verify parity
+- `M-HANS-POLISH-FIX` — zh-Hans polish, including KK-approved `ui.ts` Exact-jargon replacement
+- `M-AUDIO-PILOT-TTS-CLEAN` — clean 40 pilot scripts and resynth `.m4a`
+- `C1B` — split body/audio 999 parity, TTS hygiene gates, `test:eyesinfo`, approved `t-cataract` fix
+- `U5`–`U13` — remaining logo batches and TopicQuiz / audio-guide badges (`U5` and `U6` logos landed this sync)
 
 ## Daily Refresh Schedule (HKT)
 - `06:15` — Overnight QA & compliance audit
