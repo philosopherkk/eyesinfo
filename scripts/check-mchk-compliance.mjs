@@ -42,6 +42,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { findAudio999Violations, loadCanonical999 } from "./check-999-parity.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_ROOT = join(__dirname, "..");
@@ -403,11 +404,11 @@ export const AUDIO_NOTICE_RULES = {
     disclaimer:
       /(?:cannot|can't|does not|do not|not a)\s+(?:replace|substitute(?:\s+for)?).{0,40}registered doctor|registered doctor.{0,40}(?:cannot|not a substitute)/i,
     authority:
-      /Traditional Chinese.{0,80}(?:prevails|authoritative|takes precedence)|zh-Hant.{0,40}prevails/i,
+      /Traditional Chinese.{0,80}(?:prevails|authoritative|takes precedence)|zh-Hant.{0,40}prevails|governed by the Traditional Chinese/i,
   },
   ja: {
     lang: "ja",
-    disclaimer: /登録医(?:師|师)?(?:の)?(?:個別評価の)?(?:代わりにはなりません|代替にはなりません|対面(?:診察|診療)?の代わりにはなりません)/,
+    disclaimer: /登録医(?:師|师)?(?:の)?(?:個別評価の)?(?:代わりにはなりません|代替にはなりません|対面(?:診察|診療)?の代わりにはなりません)|登録医(?:師|师)?に代わるものではありません/,
     authority: /繁体字中国語|繁體中文|zh-Hant/,
   },
 };
@@ -594,6 +595,34 @@ export function audioScriptLangFromPath(relPath) {
   return m ? m[1] : null;
 }
 
+/** Repeated closing authority lines. The opening sentence may say 為準 twice. */
+export const TRAILING_AUTHORITY_REMINDERS = [
+  "再提醒一次：",
+  "再次提醒：",
+  "To repeat:",
+  "繰り返しますが、",
+];
+
+/**
+ * @param {string} filePath
+ * @param {string} text
+ */
+export function findTrailingAuthorityReminders(filePath, text) {
+  /** @type {{ file: string, line: number, phrase: string, snippet: string }[]} */
+  const hits = [];
+  const hay = normalizeForMatch(text);
+  for (const marker of TRAILING_AUTHORITY_REMINDERS) {
+    if (!hay.includes(normalizeForMatch(marker))) continue;
+    hits.push({
+      file: filePath,
+      line: 1,
+      phrase: "repeated authority reminder",
+      snippet: `audio script repeats the authority notice (${marker})`,
+    });
+  }
+  return hits;
+}
+
 /**
  * Fail closed when an audio script omits the registered-doctor disclaimer
  * or the Traditional Chinese authority notice in its language.
@@ -632,6 +661,7 @@ export function findAudioScriptNoticeViolations(filePath, text) {
       snippet: `audio script (${lang}) omits the Traditional Chinese authority notice`,
     });
   }
+  hits.push(...findTrailingAuthorityReminders(filePath, text));
   return hits;
 }
 
@@ -664,10 +694,12 @@ export function runComplianceCheck(root = DEFAULT_ROOT) {
   }
 
   const audioFiles = listAudioScriptFiles(root);
+  const canonical999 = audioFiles.length > 0 ? loadCanonical999(root) : new Map();
   for (const abs of audioFiles) {
     const text = readFileSync(abs, "utf8");
     const rel = relative(root, abs);
     violations.push(...findAudioScriptNoticeViolations(rel, text));
+    violations.push(...findAudio999Violations(rel, text, canonical999));
   }
 
   return {

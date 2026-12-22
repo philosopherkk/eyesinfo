@@ -9,6 +9,26 @@
 
 This is a legal and clinical education QA of the spoken pilot. It is not Cap. 231 certification and not Medical Council advice.
 
+## Superseded — 22 Dec 2026 preview review (PR #140)
+
+EyesInfo, Evidence, and Cap reviewed the daily preview after this C4 note. The rulings below replace the C4 assumption that every d1–d10 track should add 「無法前往就致電 999」.
+
+1. **999 parity.** Teaching-page red flags point back to `/urgent`. Do not add a separate 999 line when the visible canonical zh-Hant page does not state `999` and is not `isAcuteEmergency: true`. Keep 「立即急症室」 where the page already says that. In the pilot, 999 stays only on **d4, d8, and d9**. It comes off **d1, d2, d3, d5, d6, d7, and d10**. The homepage emergency banner and `/urgent` stay as they are. The C4 table below that marks 999 on all ten topics as aligned is **withdrawn**.
+2. **OTC / home care vs prescription.** On d2, preservative-free artificial tears are a symptom-relieving lubricant, and a warm compress plus lid massage/cleaning is common MGD home care. “Decided by a registered doctor” stays for prescription anti-inflammatory drops, steroids, punctal plugs, laser, or surgery.
+3. **One opening authority notice.** `不能代替註冊醫生` and `以本站繁體中文版為準` are said once, at the opening. Drop `再提醒一次：`, `再次提醒：`, `To repeat:`, and `繰り返しますが、`. The opening sentence may contain 為準 twice; that is still one statement.
+4. **Myth cards.** A card may only restate a belief the same clause already rejects. Do not invent a claim, and do not label a bare disease name, mnemonic, exam label, or emergency instruction as a myth.
+
+PR #140 (`cursor/preview-review-fixes-5ada`) updates the 40 transcripts to those rules. This worktree does not copy those scripts or the spoken files. The `.m4a` files and `src/data/audio-manifest.json` still match the older scripts until Mistral resynthesises them on this Mac under queue task **`M-AUDIO-PILOT-RESYNC`**. Do not hand-edit manifest hashes.
+
+The scanner on this branch now accepts the audited English line (`governed by the Traditional Chinese`) and the audited Japanese line (`登録医師に代わるものではありません`), rejects the trailing reminders, and fails closed if an audio script injects or drops 999 against the canonical visible-999 set. `scripts/check-999-parity.mjs` reports the same rule for EN / JA / zh-Hans packs. It is not wired into `npm run check:compliance`, because queued task `M-I18N-999-AUDIT-FIX` still has to clear existing locale drift. `src/i18n/topics-zh-hans.ts` is not in this worktree yet.
+
+On this worktree the parity script reports 32 visible-999 canonical topics and these locale drifts (audio scripts absent, so no audio failures):
+
+- `src/i18n/topics-en.ts`: drops 999 on `d8`, `t-early`, `t-rd`
+- `src/i18n/topics-ja.ts`: drops 999 on `d8`, `t-early`, `t-rd`; injects 999 on `t-drops`
+
+That is the drift in the copy on this branch. It is not the 19 English and 10 zh-Hans injections queued against the Mistral branch.
+
 ## Verdict
 
 | Gate | Result |
@@ -163,10 +183,11 @@ No diagnosis, prescription, booking, purchase, or referral language. Every track
 
 ## Findings to carry forward
 
-1. **Merge gate:** align EN/JA notice strings with `AUDIO_NOTICE_RULES`, or widen those two regexes, before these 40 scripts land on this branch. Until then `npm run check:compliance` would fail closed.
-2. **Optional wording (not a content fail):** EN “governed by” and JA 「に代わるものではありません」 are clear to listeners. If the scanner is left unchanged, the safer content fix is to add the already-accepted phrases (“Traditional Chinese … prevails”; 「登録医師の代わりにはなりません」) while keeping the canonical 繁體 lines.
-3. **d10 A&E line** is extra relative to the short d10 page and matches the site-wide emergency banner. Keep it if KK wants every spoken track to carry a cannot-travel 999 fallback.
-4. This audit did **not** listen-check pronunciation, Cantonese colloquial accuracy, or TTS glitches. File integrity and script text only.
+The 22 Dec 2026 addendum at the top supersedes items 1–3 below. They are kept so the original C4 reading stays visible.
+
+1. **Notice wording (done on this branch):** `AUDIO_NOTICE_RULES` now accepts EN “governed by the Traditional Chinese” and JA 「登録医師に代わるものではありません」. A second trailing reminder still fails the scanner.
+2. **999 on every track (withdrawn):** C4 treated a cannot-travel 999 line on d1–d10 as aligned. Cap’s later ruling does not. Only d4, d8, and d9 keep 999. d10’s extra 999 line is not kept.
+3. This audit did **not** listen-check pronunciation, Cantonese colloquial accuracy, or TTS glitches. File integrity and script text only. Spoken files still need `M-AUDIO-PILOT-RESYNC` after the PR #140 transcripts are the synthesis source.
 
 ## Out of scope / not done
 
