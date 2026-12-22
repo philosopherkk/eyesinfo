@@ -175,6 +175,8 @@ function distractorPool(topicId: string, locale: Locale, avoid: Set<string>): st
   for (const id of QUIZ_TOPIC_IDS) {
     if (id === topicId) continue;
     for (const point of localizedKeyPoints(id, locale)) {
+      // Another topic’s 999 line is not a callout on this page.
+      if (/999/.test(point)) continue;
       if (!avoid.has(point)) pool.push(point);
     }
   }
