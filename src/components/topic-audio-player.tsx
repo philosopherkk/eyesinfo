@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronUp, Pause, Play, Volume2 } from "lucide-react";
+import { ChevronDown, ChevronUp, Pause, Play, RotateCcw, RotateCw, Volume2 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import audioManifest from "@/data/audio-manifest.json";
 import { useI18n } from "@/i18n";
@@ -63,15 +63,14 @@ export function TopicAudioToggleButton({
       aria-controls={controlsId}
       aria-label={t("audioPlayerLabel")}
       className={cn(
-        "inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[0.85rem] font-semibold no-print transition-colors sm:px-3.5",
-        expanded ? "bg-navy text-paper" : "border-2 border-navy bg-card text-navy",
+        "inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-4 text-[1rem] font-semibold no-print transition-colors",
+        "bg-navy text-paper shadow-sm",
+        expanded ? "ring-2 ring-navy ring-offset-2 ring-offset-paper" : "border-2 border-navy",
         className,
       )}
     >
-      <Volume2 className="size-4" aria-hidden />
-      <span aria-hidden="true" className="hidden sm:inline">
-        {t("audioPlayerLabel")}
-      </span>
+      <Volume2 className="size-5 shrink-0" aria-hidden />
+      <span>{t("audioPlayerLabel")}</span>
     </button>
   );
 }
@@ -273,38 +272,43 @@ export function TopicAudioPlayer({
 
       <audio ref={audioRef} preload="metadata" className="hidden" />
 
-      <div className="mt-3 flex flex-wrap items-center gap-2">
+      <div className="mt-3 grid grid-cols-2 gap-2">
         <button
           type="button"
           onClick={() => seekBy(-AUDIO_SEEK_SECONDS)}
-          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-line bg-paper px-2.5 text-[0.78rem] font-semibold text-navy"
+          className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl border-2 border-navy bg-paper px-3 text-[0.9rem] font-semibold text-navy"
           aria-label={t("audioSeekBack")}
         >
-          −10s
-        </button>
-        <button
-          type="button"
-          onClick={() => void togglePlay()}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-navy px-3.5 text-[0.85rem] font-semibold text-paper"
-          aria-label={playing ? t("audioPause") : t("audioPlay")}
-        >
-          {playing ? (
-            <Pause className="size-4" aria-hidden />
-          ) : (
-            <Play className="size-4" aria-hidden />
-          )}
-          {playing ? t("audioPause") : t("audioPlay")}
+          <RotateCcw className="size-5 shrink-0" aria-hidden />
+          {t("audioSeekBack")}
         </button>
         <button
           type="button"
           onClick={() => seekBy(AUDIO_SEEK_SECONDS)}
-          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-line bg-paper px-2.5 text-[0.78rem] font-semibold text-navy"
+          className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl border-2 border-navy bg-paper px-3 text-[0.9rem] font-semibold text-navy"
           aria-label={t("audioSeekForward")}
         >
-          +10s
+          {t("audioSeekForward")}
+          <RotateCw className="size-5 shrink-0" aria-hidden />
+        </button>
+      </div>
+
+      <div className="mt-2 flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onClick={() => void togglePlay()}
+          className="inline-flex min-h-12 items-center gap-1.5 rounded-full bg-navy px-4 text-[0.95rem] font-semibold text-paper"
+          aria-label={playing ? t("audioPause") : t("audioPlay")}
+        >
+          {playing ? (
+            <Pause className="size-5" aria-hidden />
+          ) : (
+            <Play className="size-5" aria-hidden />
+          )}
+          {playing ? t("audioPause") : t("audioPlay")}
         </button>
         <p
-          className="ml-auto text-[0.75rem] tabular-nums text-muted"
+          className="ml-auto text-[0.8rem] tabular-nums text-muted"
           aria-live="off"
           aria-label={t("audioTrackClock")}
         >
@@ -327,7 +331,7 @@ export function TopicAudioPlayer({
           if (audioRef.current) audioRef.current.currentTime = clamped;
           setCurrent(clamped);
         }}
-        className="mt-2 h-8 w-full cursor-pointer accent-navy disabled:cursor-not-allowed disabled:opacity-40"
+        className="topic-audio-seek mt-2"
       />
 
       <div

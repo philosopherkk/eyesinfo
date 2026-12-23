@@ -199,12 +199,6 @@ function TopicPage() {
           <div className="flex min-w-0 max-w-full flex-wrap items-center gap-1.5 sm:mt-0.5 sm:shrink-0">
             <SaveButton saveId={topicSaveKey(raw.id)} />
             <ShareButton path={path} pageTitle={topic.title} />
-            <TopicAudioToggleButton
-              topicId={raw.id}
-              expanded={audioOpen}
-              onToggle={() => setAudioOpen((open) => !open)}
-              controlsId={`topic-audio-panel-${raw.id}`}
-            />
             <button
               type="button"
               onClick={() => window.print()}
@@ -216,6 +210,13 @@ function TopicPage() {
             </button>
           </div>
         </div>
+        <TopicAudioToggleButton
+          topicId={raw.id}
+          expanded={audioOpen}
+          onToggle={() => setAudioOpen((open) => !open)}
+          controlsId={`topic-audio-panel-${raw.id}`}
+          className="mt-3"
+        />
         {topic.meta ? (
           <p className="mt-1 text-[0.85rem] text-muted layout-lg:text-[0.9rem]">{topic.meta}</p>
         ) : null}
