@@ -5,7 +5,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 import {
+  DEFAULT_CONCURRENCY,
   generateAudio,
+  generateAudioAsync,
   hashScriptText,
   loadCanonicalTopicIds,
   parseGenerateAudioArgs,
@@ -76,6 +78,16 @@ describe("generate-audio CLI", () => {
     const parsed = parseGenerateAudioArgs(["--everything"]);
     assert.match(parsed.error ?? "", /unexpected argument/);
   });
+
+  it("supports --concurrency and rejects invalid values", () => {
+    assert.equal(parseGenerateAudioArgs([]).concurrency, DEFAULT_CONCURRENCY);
+    assert.equal(DEFAULT_CONCURRENCY, 5);
+    assert.equal(parseGenerateAudioArgs(["--concurrency=4"]).concurrency, 4);
+    assert.equal(parseGenerateAudioArgs(["--concurrency", "6"]).concurrency, 6);
+    assert.match(parseGenerateAudioArgs(["--concurrency=0"]).error ?? "", /concurrency/i);
+    assert.match(parseGenerateAudioArgs(["--concurrency=99"]).error ?? "", /concurrency/i);
+    assert.match(parseGenerateAudioArgs(["--concurrency=abc"]).error ?? "", /concurrency/i);
+  });
 });
 
 describe("generate-audio hash skip", () => {
@@ -141,7 +153,7 @@ describe("generate-audio hash skip", () => {
     }
   });
 
-  it("dry-run skips unchanged hashes and reports would-synthesize otherwise", () => {
+  it("dry-run skips unchanged hashes and reports would-synthesize otherwise", async () => {
     const root = mkdtempSync(join(tmpdir(), "eyesinfo-audio-dry-"));
     try {
       mkdirSync(join(root, "src/data/audio-scripts/yue"), { recursive: true });
@@ -183,6 +195,20 @@ describe("generate-audio hash skip", () => {
       const en = results.find((r) => r.lang === "en");
       assert.equal(yue?.status, "skipped");
       assert.equal(en?.status, "would-synthesize");
+
+      const asyncRes = await generateAudioAsync(root, {
+        only: ["d1"],
+        dryRun: true,
+        concurrency: 3,
+      });
+      assert.deepEqual(
+        asyncRes.results.map((r) => r.lang),
+        ["yue", "cmn", "en", "ja"],
+      );
+      assert.deepEqual(
+        asyncRes.results.map((r) => r.status),
+        ["skipped", "would-synthesize", "would-synthesize", "would-synthesize"],
+      );
     } finally {
       rmSync(root, { recursive: true, force: true });
     }

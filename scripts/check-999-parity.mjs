@@ -9,6 +9,8 @@
  *
  * Spoken audio has no visual banner, so an audio script must carry 999 when
  * the canonical body contains the digits or sets isAcuteEmergency: true.
+ * d8 is the exception KK approved: spoken scripts may omit 999 and keep the
+ * A&E instruction. d4 and d9 still require spoken 999.
  * Homepage /urgent copy is not a topic.
  *
  * Audio scripts fail closed in check-mchk-compliance when they inject 999 on
@@ -164,18 +166,22 @@ export function topicBodyHas999(body) {
 
 /**
  * Spoken tracks have no EmergencyShell banner, so acute pages still need 999.
+ * d8 may omit spoken 999; the visible page still shows EmergencyShell.
  * @param {string} body
+ * @param {string} [topicId]
  */
-export function topicAudioRequires999(body) {
+export function topicAudioRequires999(body, topicId) {
+  if (topicId === "d8") return NINE_RE.test(body);
   return NINE_RE.test(body) || ACUTE_RE.test(body);
 }
 
 /**
  * @param {string} body
+ * @param {string} [topicId]
  * @deprecated Use topicAudioRequires999. Kept for older callers.
  */
-export function topicRequires999(body) {
-  return topicAudioRequires999(body);
+export function topicRequires999(body, topicId) {
+  return topicAudioRequires999(body, topicId);
 }
 
 /**
@@ -196,7 +202,7 @@ export function parseCanonicalTopics(source) {
     const id = match[1];
     if (!id || topics.has(id)) continue;
     const bodyHas999 = topicBodyHas999(body);
-    const audioRequires999 = topicAudioRequires999(body);
+    const audioRequires999 = topicAudioRequires999(body, id);
     topics.set(id, {
       bodyHas999,
       audioRequires999,

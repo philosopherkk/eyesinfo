@@ -56,7 +56,7 @@ describe("check-999-parity", () => {
     assert.equal(topics.get("d4")?.bodyHas999, true);
     assert.equal(topics.get("d4")?.audioRequires999, true);
     assert.equal(topics.get("d8")?.bodyHas999, false);
-    assert.equal(topics.get("d8")?.audioRequires999, true);
+    assert.equal(topics.get("d8")?.audioRequires999, false);
     assert.equal(topics.get("d9")?.bodyHas999, true);
     assert.equal(topics.get("d10")?.bodyHas999, false);
     assert.equal(topics.get("t-year")?.bodyHas999, false);
@@ -95,12 +95,18 @@ describe("check-999-parity", () => {
       map,
     );
     assert.ok(dropped.some((hit) => hit.phrase === "999 parity dropped"));
-    const acuteDropped = findAudio999Violations(
+    const d8Omitted = findAudio999Violations(
       "src/data/audio-scripts/yue/d8.json",
       "立即急症室。不能代替註冊醫生。",
       map,
     );
-    assert.ok(acuteDropped.some((hit) => hit.phrase === "999 parity dropped"));
+    assert.equal(d8Omitted.length, 0);
+    const d8Injected = findAudio999Violations(
+      "src/data/audio-scripts/yue/d8.json",
+      "立即急症室，無法前往就致電 999。不能代替註冊醫生。",
+      map,
+    );
+    assert.ok(d8Injected.some((hit) => hit.phrase === "999 parity injected"));
     const kept = findAudio999Violations(
       "src/data/audio-scripts/ja/d9.json",
       "999。登録医の代わりにはなりません。",
@@ -136,7 +142,7 @@ describe("check-999-parity", () => {
     }
   });
 
-  it("locks live d1–d10 body digits to d4 and d9, and spoken 999 to d4, d8 and d9", () => {
+  it("locks live d1–d10 body digits to d4 and d9, and spoken 999 to d4 and d9", () => {
     const canonical = loadCanonical999();
     for (const id of ["d4", "d9"]) {
       assert.equal(canonical.get(id)?.bodyHas999, true, id);
@@ -144,10 +150,10 @@ describe("check-999-parity", () => {
     for (const id of ["d1", "d2", "d3", "d5", "d6", "d7", "d8", "d10"]) {
       assert.equal(canonical.get(id)?.bodyHas999, false, id);
     }
-    for (const id of ["d4", "d8", "d9"]) {
+    for (const id of ["d4", "d9"]) {
       assert.equal(canonical.get(id)?.audioRequires999, true, id);
     }
-    for (const id of ["d1", "d2", "d3", "d5", "d6", "d7", "d10"]) {
+    for (const id of ["d1", "d2", "d3", "d5", "d6", "d7", "d8", "d10"]) {
       assert.equal(canonical.get(id)?.audioRequires999, false, id);
     }
     assert.equal(canonical.get("t-early")?.bodyHas999, false);
