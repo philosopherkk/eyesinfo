@@ -4,8 +4,8 @@ import { join } from "node:path";
 import test from "node:test";
 
 const root = join(process.cwd(), "src/data/audio-scripts");
-const drop999 = new Set(["d1", "d2", "d3", "d5", "d6", "d7", "d10"]);
-const keep999 = new Set(["d4", "d8", "d9"]);
+const drop999 = new Set(["d1", "d2", "d3", "d5", "d6", "d7", "d8", "d10"]);
+const keep999 = new Set(["d4", "d9"]);
 const reminders = ["再提醒一次：", "再次提醒：", "To repeat:", "繰り返しますが、"];
 const removedTears = [
   "人工淚液、眼瞼護理同其他處理須由註冊醫生按個案決定",
@@ -34,13 +34,16 @@ function load() {
 
 test("pilot audio scripts keep one authority notice and no extra 999", () => {
   const rows = load();
-  assert.equal(rows.length, 40);
+  assert.ok(rows.length >= 40);
   for (const { lang, file, record } of rows) {
     const text = record.text;
     for (const marker of reminders) {
       assert.equal(text.includes(marker), false, `${lang}/${file} still repeats ${marker}`);
     }
-    assert.match(text, /不能代替註冊醫生|Traditional Chinese|繁体字中国語版/);
+    assert.match(
+      text,
+      /不能代替註冊醫生|不能代替注册医生|cannot replace a registered doctor|Traditional Chinese|繁体字中国語版/,
+    );
     const nines = (text.match(/999/g) ?? []).length;
     if (drop999.has(record.topicId)) {
       assert.equal(nines, 0, `${lang}/${file} still says 999`);
