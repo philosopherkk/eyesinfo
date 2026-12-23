@@ -130,14 +130,19 @@ describe("topic structure polish", () => {
     assert.match(read("src/components/topic-related.tsx"), /relatedTopics/);
     assert.match(read("src/components/topic-related.tsx"), /relatedTools/);
     assert.match(read("src/lib/topic-mentions-core.ts"), /linkifyFirstMentions/);
-    assert.match(read("src/lib/topic-anchors.ts"), /TOC_MIN_SECTIONS\s*=\s*6/);
+    assert.match(read("src/lib/topic-anchors.ts"), /TOC_MIN_SECTIONS\s*=\s*4/);
     assert.match(read("src/lib/topic-related.ts"), /PRIMARY_TOPIC_CAP\s*=\s*5/);
   });
 
-  it("CONTENT_VERSION is 1.85", () => {
+  it("CONTENT_VERSION is 1.9", () => {
     const site = read("src/lib/site.ts");
-    assert.match(site, /CONTENT_VERSION\s*=\s*"1\.85"/);
-    assert.match(site, /CONTENT_UPDATED\s*=\s*"2026-10-06"/);
+    assert.match(site, /CONTENT_VERSION\s*=\s*"1\.9"/);
+    assert.match(site, /CONTENT_UPDATED\s*=\s*"2026-12-23"/);
+  });
+
+  it("topic pages do not render myth-and-fact cards", () => {
+    const src = read("src/components/topic-body.tsx");
+    assert.doesNotMatch(src, /MythFactCards|extractMythFacts|迷思與事實|Myth and fact|誤解と事実/);
   });
 
   it("ui keys include TOC and related group labels in all locales", () => {
@@ -250,7 +255,7 @@ describe("topic structure polish", () => {
     const tools = read("src/data/tools.ts");
     const route = read("src/routes/t.$topicId.tsx");
     const hkos = read("src/data/hkos-videos.ts");
-    assert.match(site, /CONTENT_VERSION\s*=\s*"1\.85"/);
+    assert.match(site, /CONTENT_VERSION\s*=\s*"1\.9"/);
     for (const id of ["t-macular-hole", "t-erm"]) {
       assert.match(extra, new RegExp(`id:\\s*"${id}"`));
       assert.match(en, new RegExp(`"${id}"\\s*:`));
@@ -276,7 +281,7 @@ describe("topic structure polish", () => {
     const viewer = read("src/components/eye-anatomy-viewer.tsx");
     const cat = read("src/routes/c.$catId.tsx");
     const site = read("src/lib/site.ts");
-    assert.match(site, /CONTENT_VERSION\s*=\s*"1\.85"/);
+    assert.match(site, /CONTENT_VERSION\s*=\s*"1\.9"/);
     assert.match(related, /macula:\s*\{[\s\S]*?kind:\s*"topics"/);
     for (const id of ["d5", "t-macular-hole", "t-erm", "t-high-myopia-pathology"]) {
       assert.match(related, new RegExp(`"${id}"`));
@@ -345,15 +350,15 @@ describe("topic structure polish", () => {
 
     assert.match(en, /Do you have to wait until it is “ripe”\?/);
     assert.match(en, /FACT \(Day et al\., Ophthalmology 2020\)/);
-    assert.match(en, /Why drops again and again still feel inadequate/);
+    assert.match(en, /Why using drops again and again may not be enough/);
     assert.match(en, /DREAM randomised trial/);
     assert.match(en, /Three care directions a doctor may discuss/);
 
     assert.match(ja, /「熟してから」手術？/);
     assert.match(ja, /FACT（Dayら、Ophthalmology 2020）/);
-    assert.match(ja, /なぜ「点しても点しても」楽にならないのか/);
+    assert.match(ja, /なぜ「点眼を繰り返しても」楽にならないのか/);
     assert.match(ja, /DREAM無作為試験/);
-    assert.match(ja, /医師が話し合う三大の対処方向/);
+    assert.match(ja, /医師が話し合う3つの対処方向/);
 
     for (const id of ["fact2020", "femcat2020", "dream2018"]) {
       assert.match(cites, new RegExp(`${id}:`));
@@ -409,28 +414,29 @@ describe("topic structure polish", () => {
     assert.match(cites, /pmid:\s*"30862377"/);
 
     assert.match(en, /where multifocals are not suitable/);
-    assert.match(en, /Not suitable/);
-    assert.match(en, /Post-op macular oedema can occur; higher with diabetes or posterior capsule rupture/);
+    assert.match(en, /Usually not suitable/);
+    assert.match(en, /Postoperative macular oedema can occur; higher with diabetes or posterior capsule rupture/);
     assert.doesNotMatch(en, /Not uncommon in the literature; higher with diabetes/);
     assert.doesNotMatch(en, /often peaks at 4–6 weeks/);
     assert.match(en, /seen in early literature/);
     assert.match(en, /Montesano et al\./);
     assert.match(en, /not a brand comparison/);
-    assert.match(en, /rejection risk varies by person and disease state — but is never zero/);
+    assert.match(en, /rejection risk varies between people and disease states/);
+    assert.match(en, /The rejection risk is never zero/);
     assert.doesNotMatch(en, /lower than for some solid organs/);
-    assert.match(en, /not a guarantee of “curing” nystagmus/);
-    assert.match(en, /not your personal prognosis and not a brand comparison/);
+    assert.match(en, /not a guarantee of curing nystagmus/);
+    assert.match(en, /not your personal prognosis, and they are not a brand comparison/);
 
-    assert.match(ja, /多焦点が不適な状況/);
-    assert.match(ja, /術後黄斑浮腫は起こり得る；糖尿病・後嚢破損では高め/);
+    assert.match(ja, /慎重な検討が必要な場合、または多焦点レンズに不向きな場合/);
+    assert.match(ja, /術後黄斑浮腫は起こり得ます。糖尿病や後嚢破損がある場合は高めです/);
     assert.doesNotMatch(ja, /文献上まれではない；糖尿病・後嚢破損で高め/);
     assert.doesNotMatch(ja, /術後4–6週にピークが多い/);
     assert.match(ja, /早期文献にみられ/);
     assert.match(ja, /Montesanoら/);
-    assert.match(ja, /拒絶リスクは人・病状により異なりますが、ゼロではありません/);
+    assert.match(ja, /拒絶のリスクは人や病状によって異なり、ゼロではありません/);
     assert.doesNotMatch(ja, /実質臓器移植より拒絶/);
-    assert.match(ja, /眼振の治癒」や視力正常化の保証ではありません/);
-    assert.match(ja, /個人予後でも、ブランド比較でもありません/);
+    assert.match(ja, /眼振を治癒する」ことや視力を正常化することを保証するものではありません/);
+    assert.match(ja, /個人の予後でもブランド比較でもありません/);
 
     assert.match(extra, /排斥風險因人／病情而異，但絕非零風險/);
     assert.doesNotMatch(extra, /低於部分實質器官移植/);
@@ -455,7 +461,7 @@ describe("topic structure polish", () => {
     assert.doesNotMatch(editorial, /法律頁所列更正聯絡方式/);
     assert.match(editorial, /ownership:\s*"本站由潘家健醫生創辦、出資及營運"/);
     assert.match(editorial, /funding:\s*"本站由潘家健醫生自資"/);
-    assert.match(editorial, /reviewedIso:\s*"2026-10-06"/);
+    assert.match(editorial, /reviewedIso:\s*"2026-12-23"/);
     assert.doesNotMatch(banner, /legal\.funding/);
     assert.match(legalPage, /ed\.ownership/);
     assert.match(legalPage, /ed\.funding/);

@@ -1,11 +1,14 @@
+import { useEffect, useState } from "react";
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Printer } from "lucide-react";
 import { getTopic, topicEditorial, TOPICS } from "@/data/topics";
 import { TOPIC_TOOLS } from "@/data/tools";
+import { TopicLogo } from "@/components/topic-logo";
 import { TopicBody } from "@/components/topic-body";
 import { TopicRefs } from "@/components/topic-refs";
 import { TopicRelated } from "@/components/topic-related";
 import { TopicToc } from "@/components/topic-toc";
+import { TopicAudioPlayer, TopicAudioToggleButton } from "@/components/topic-audio-player";
 import { HkosVideoCard } from "@/components/hkos-video-card";
 import { EditorialFooter } from "@/components/editorial-footer";
 import { EmergencyShell } from "@/components/emergency-shell";
@@ -16,9 +19,12 @@ import { ShareButton } from "@/components/share-button";
 import { SpaHref } from "@/components/locale-href";
 import { topicSaveKey } from "@/lib/saved";
 import { collectTocEntries } from "@/lib/topic-anchors";
-import { useI18n, useLocalizedTopic, hasTopicLocalePack, localizeTopic } from "@/i18n";
+import { useI18n, useLocalizedTopic, hasTopicLocalePack, localizeTopic, editorialBits } from "@/i18n";
+import type { Locale } from "@/i18n/locale";
 import type { UiKey } from "@/i18n/ui";
-import { pageHead } from "@/lib/page-seo";
+import { audioGuideLabel, hasTopicAudioGuide } from "@/lib/audio-badge";
+import { estimateReadingMinutes, formatReadingTime } from "@/lib/reading-time";
+import { pageHead, seoSiteName } from "@/lib/page-seo";
 import { hrefWithLang, localeFromMatch, localeFromSearch } from "@/lib/locale-path";
 import { uiText } from "@/lib/ui-text";
 import { seoDescriptionFor, seoTitleFor } from "@/lib/seo-description";
@@ -103,17 +109,45 @@ const CAT_TITLE: Record<string, UiKey> = {
   surface: "cat_surface",
 };
 
+function printLeafletLabel(locale: Locale): string {
+  switch (locale) {
+    case "zh-Hant":
+      return "列印單張";
+    case "zh-Hans":
+      return "打印单张";
+    case "en":
+      return "Print leaflet";
+    case "ja":
+      return "印刷";
+    default: {
+      const _never: never = locale;
+      return _never;
+    }
+  }
+}
+
 function TopicPage() {
   const { topicId } = Route.useParams();
   const raw = getTopic(topicId);
   const topic = useLocalizedTopic(raw ?? TOPICS[0]);
   const tools = TOPIC_TOOLS[raw?.id ?? ""] ?? [];
   const { t, legal, locale } = useI18n();
+  const [audioOpen, setAudioOpen] = useState(false);
+  useEffect(() => {
+    setAudioOpen(false);
+  }, [raw?.id]);
+  const path = raw ? `/t/${raw.id}` : `/t/${topicId}`;
+  useEffect(() => {
+    if (!raw) return;
+    const site = seoSiteName(locale);
+    const seoTitle = seoTitleFor(path, locale);
+    document.title =
+      seoTitle ?? (topic.title === site ? site : `${topic.title}｜${site}`);
+  }, [raw, path, locale, topic.title]);
   if (!raw) throw notFound();
   const tocEntries = collectTocEntries(topic.blocks);
   const hasRefs = (raw.refs?.length ?? 0) > 0;
   const showLocaleFallback = !hasTopicLocalePack(raw.id, locale);
-  const path = `/t/${raw.id}`;
   const jsonLdDescription = seoDescriptionFor(
     path,
     locale,
@@ -123,6 +157,12 @@ function TopicPage() {
   const seekCareLevel =
     topic.seekCareLevel ?? (raw.isAcuteEmergency ? "immediate" : undefined);
   const keyPoints = topic.keyPoints ?? [];
+  const readingTime = formatReadingTime(
+    estimateReadingMinutes(topic.blocks, keyPoints, locale),
+    locale,
+  );
+  const hasAudio = hasTopicAudioGuide(raw.id);
+  const printLabel = printLeafletLabel(locale);
 
   return (
     <article className="min-w-0">
@@ -146,24 +186,56 @@ function TopicPage() {
         <p className="text-[0.75rem] text-steel">
           {t(CAT_TITLE[raw.category])} · {topic.num}
         </p>
-        <div className="mt-1 flex items-start gap-2 sm:gap-3">
-          <h1 className="min-w-0 flex-1 text-[1.2rem] font-semibold leading-snug text-navy sm:text-[1.35rem] layout-lg:text-[1.5rem]">
+        <div className="mt-1 flex flex-wrap items-start gap-x-2.5 gap-y-2 sm:flex-nowrap sm:gap-3">
+          <TopicLogo
+            topicId={raw.id}
+            categoryId={raw.category}
+            size={84}
+            className="topic-logo-hero mt-0.5 shrink-0"
+          />
+          <h1 className="min-w-[10rem] flex-1 text-[1.2rem] font-semibold leading-snug text-navy sm:text-[1.35rem] layout-lg:text-[1.5rem]">
             {topic.title}
           </h1>
-          <div className="mt-0.5 flex shrink-0 items-center gap-1.5">
+          <div className="flex min-w-0 max-w-full flex-wrap items-center gap-1.5 sm:mt-0.5 sm:shrink-0">
             <SaveButton saveId={topicSaveKey(raw.id)} />
             <ShareButton path={path} pageTitle={topic.title} />
+            <button
+              type="button"
+              onClick={() => window.print()}
+              aria-label={printLabel}
+              className="no-print inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border-2 border-navy bg-card px-3 text-[0.78rem] font-semibold text-navy transition-colors sm:px-3.5 sm:text-[0.85rem]"
+            >
+              <Printer className="size-4 shrink-0" aria-hidden />
+              <span>{printLabel}</span>
+            </button>
           </div>
         </div>
+        <TopicAudioToggleButton
+          topicId={raw.id}
+          expanded={audioOpen}
+          onToggle={() => setAudioOpen((open) => !open)}
+          controlsId={`topic-audio-panel-${raw.id}`}
+          className="mt-3"
+        />
         {topic.meta ? (
           <p className="mt-1 text-[0.85rem] text-muted layout-lg:text-[0.9rem]">{topic.meta}</p>
         ) : null}
-        <p className="mt-1.5 text-[0.75rem] leading-snug text-faint">
-          {t("topicLastReviewed")}
-          {locale === "en" ? ": " : "："}
-          {editorial.lastReviewed}
-          {" · "}
-          {editorial.reviewer.name}
+        <p className="mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[0.75rem] leading-snug text-faint">
+          <span>
+            {t("topicLastReviewed")}
+            {locale === "en" ? ": " : "："}
+            {editorial.lastReviewed}
+            {" · "}
+            {editorialBits(locale).name}
+            {" · "}
+            {readingTime}
+          </span>
+          {hasAudio ? (
+            <span className="no-print inline-flex items-center gap-1 rounded-full border border-line bg-iris/55 px-2 py-0.5 text-[0.68rem] font-medium text-navy">
+              <span aria-hidden="true">🎧</span>
+              <span>{audioGuideLabel(locale)}</span>
+            </span>
+          ) : null}
         </p>
         {showLocaleFallback ? (
           <p
@@ -175,11 +247,20 @@ function TopicPage() {
         ) : null}
         <TopicToc entries={tocEntries} includeRefs={hasRefs} />
       </header>
+      {/* TopicAudioPlayer mounts here, directly below the topic header. */}
       {/* Exact A&E banner for acute topics (shared with home /urgent). */}
       {raw.isAcuteEmergency ? (
         <div className="mx-4 mb-4 layout-lg:mx-6">
           <EmergencyShell />
         </div>
+      ) : null}
+      {/* Collapsed until the header toggle opens it. Unmounting stops playback. */}
+      {audioOpen ? (
+        <TopicAudioPlayer
+          id={`topic-audio-panel-${raw.id}`}
+          topicId={raw.id}
+          onClose={() => setAudioOpen(false)}
+        />
       ) : null}
       <div className="min-w-0 px-4 pb-6 layout-lg:px-6">
         {/* Skip duplicate immediate callout when EmergencyShell already covers A&E. */}

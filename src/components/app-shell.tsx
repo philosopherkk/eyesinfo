@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { Bookmark, Home, LayoutGrid, List, Phone, Search } from "lucide-react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { usePrefs } from "@/lib/prefs";
 import { editorialBits, useI18n } from "@/i18n";
@@ -13,7 +13,7 @@ import { CONTENT_VERSION, COPYRIGHT_LINE, PUBLIC_ORIGIN } from "@/lib/site";
 import { LegalBanner } from "@/components/legal-banner";
 import { LegalShortLine } from "@/components/legal-short-line";
 import { ThemeControl } from "@/components/theme-control";
-import { LayoutControl } from "@/components/layout-control";
+import { FontControl } from "@/components/font-control";
 import { applyTheme, readThemePref } from "@/lib/theme";
 import { applyLayoutMode, readLayoutMode } from "@/lib/layout-mode";
 import { hrefWithLang, isLocaleHomePath, pathForLocale } from "@/lib/locale-path";
@@ -21,9 +21,15 @@ import { hrefWithLang, isLocaleHomePath, pathForLocale } from "@/lib/locale-path
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const fontPx = usePrefs((s) => s.fontPx);
+  const savedCount = usePrefs((s) => s.saved.length);
+  const [mounted, setMounted] = useState(false);
   const { t, locale } = useI18n();
   const isHome = isLocaleHomePath(pathname);
   const homeHref = pathForLocale(locale);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const tabs = [
     {
@@ -90,7 +96,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </a>
 
       <header
-        className="sticky top-0 z-30 border-b border-line/80 bg-brand text-paper no-print"
+        className="sticky top-0 z-30 border-b border-line/80 bg-brand text-[#f3f0e9] no-print"
         data-locale={locale}
         style={{ paddingTop: "max(0.35rem, env(safe-area-inset-top))" }}
       >
@@ -111,7 +117,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <span className="whitespace-nowrap text-[0.88rem] font-semibold tracking-tight sm:text-[0.95rem] layout-lg:text-[1rem]">
                 {t("brand")}
               </span>
-              <span className="hidden truncate text-[0.68rem] text-paper/80 sm:inline layout-lg:text-[0.72rem]">
+              <span className="hidden truncate text-[0.68rem] text-[#f3f0e9]/80 sm:inline layout-lg:text-[0.72rem]">
                 {t("brandSub")}
               </span>
             </span>
@@ -124,10 +130,10 @@ export function AppShell({ children }: { children: ReactNode }) {
             {t("urgent")}
           </SpaHref>
         </div>
-        {/* Row 2: theme + layout + language — chrome cluster only. */}
+        {/* Row 2: theme + text size + language — slimmer mobile header (layout lives in Display Options). */}
         <div className="flex flex-wrap items-center justify-end gap-1.5 border-t border-[#f3f0e9]/15 px-3 pb-1.5 pt-1 sm:gap-2 sm:px-4 sm:pb-2 layout-lg:px-6">
+          <FontControl compact surface="navy" />
           <ThemeControl compact surface="navy" />
-          <LayoutControl compact surface="navy" />
           {/* On home, language lives in 「顯示選項」; keep it here on other pages. */}
           {!isHome ? <LangSwitch compact /> : null}
         </div>
@@ -208,8 +214,21 @@ export function AppShell({ children }: { children: ReactNode }) {
                     active ? "font-semibold text-navy" : "text-muted",
                   )}
                 >
-                  <Icon className="size-5" strokeWidth={active ? 2.4 : 1.8} aria-hidden />
+                  <span className="relative inline-flex">
+                    <Icon className="size-5" strokeWidth={active ? 2.4 : 1.8} aria-hidden />
+                    {tab.path === "/saved" && mounted && savedCount > 0 ? (
+                      <span
+                        className="absolute -right-2.5 -top-1.5 inline-flex min-w-4 items-center justify-center rounded-full bg-navy px-1 text-[0.62rem] font-bold leading-4 tabular-nums text-paper"
+                        aria-hidden="true"
+                      >
+                        {savedCount > 99 ? "99+" : savedCount}
+                      </span>
+                    ) : null}
+                  </span>
                   {tab.label}
+                  {tab.path === "/saved" && mounted && savedCount > 0 ? (
+                    <span className="sr-only"> ({savedCount})</span>
+                  ) : null}
                 </LocaleHrefLink>
               </li>
             );

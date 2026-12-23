@@ -55,7 +55,7 @@ export function SeekCareCallout({ level, className, routineBodyKey }: Props) {
     return (
       <aside
         className={cn(
-          "mb-4 rounded-lg border border-[#c2410c]/40 bg-[#fff7ed] px-3.5 py-3 text-[#9a3412]",
+          "mb-4 rounded-lg seek-care-same-day px-3.5 py-3",
           className,
         )}
         aria-label={t("seekCareSameDayTitle")}

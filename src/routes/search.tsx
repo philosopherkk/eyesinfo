@@ -1,12 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ChevronRight, Search as SearchIcon } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { ChevronRight, Search as SearchIcon, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { TOPICS } from "@/data/topics";
 import { TOOLS } from "@/data/tools";
+import { EmergencyShell } from "@/components/emergency-shell";
 import { TopicRow } from "@/components/topic-row";
 import { EduLink } from "@/components/edu-link";
-import { searchSite } from "@/lib/site-search";
+import {
+  hasAcuteSearchRedFlag,
+  normalizeSearchText,
+  searchSite,
+} from "@/lib/site-search";
 import { useI18n, TOOL_TEXT, localizeTopic } from "@/i18n";
+import type { Locale } from "@/i18n/locale";
 import { pageHead } from "@/lib/page-seo";
 import { z } from "zod";
 import { localeFromMatch } from "@/lib/locale-path";
@@ -17,6 +23,66 @@ const searchSchema = z.object({
   q: z.string().optional().catch(undefined),
   lang: z.enum(["en", "ja", "zh-Hans", "zh-Hant"]).optional().catch(undefined),
 });
+
+const STARTER_CHIPS: Record<Locale, readonly string[]> = {
+  "zh-Hant": [
+    "眼乾",
+    "飛蚊",
+    "睇近矇",
+    "白內障",
+    "青光眼",
+    "眼紅",
+    "滴眼藥水",
+    "漸進鏡",
+  ],
+  "zh-Hans": [
+    "眼干",
+    "飞蚊",
+    "看近模糊",
+    "白内障",
+    "青光眼",
+    "眼红",
+    "滴眼药水",
+    "渐进镜",
+  ],
+  en: [
+    "Dry eye",
+    "Floaters",
+    "Presbyopia",
+    "Cataract",
+    "Glaucoma",
+    "Red eye",
+    "Eye drops",
+    "Progressive",
+  ],
+  ja: [
+    "ドライアイ",
+    "飛蚊症",
+    "老眼",
+    "白内障",
+    "緑内障",
+    "充血",
+    "点眼薬",
+    "累進レンズ",
+  ],
+};
+
+function starterHeading(locale: Locale): string {
+  switch (locale) {
+    case "zh-Hant":
+      return "常見搜尋";
+    case "zh-Hans":
+      return "常见搜索";
+    case "en":
+      return "Popular searches";
+    case "ja":
+      return "よく検索される語";
+    default: {
+      const _never: never = locale;
+      return _never;
+    }
+  }
+}
 
 export const Route = createFileRoute("/search")({
   validateSearch: searchSchema,
@@ -40,6 +106,7 @@ function SearchPage() {
   const { q: qParam } = Route.useSearch();
   const navigate = Route.useNavigate();
   const [q, setQ] = useState(qParam ?? "");
+  const inputRef = useRef<HTMLInputElement>(null);
   const { t, locale } = useI18n();
 
   useEffect(() => {
@@ -65,12 +132,17 @@ function SearchPage() {
   );
 
   const indexed = useMemo(
-    () => (q.trim() ? searchSite(q, locale, t, 40) : []),
+    () =>
+      q.trim()
+        ? searchSite(q, locale, t, TOPICS.length + TOOLS.length + 20)
+        : [],
     [q, locale, t],
   );
 
+  const showEmergency = useMemo(() => hasAcuteSearchRedFlag(q), [q]);
+
   const results = useMemo(() => {
-    const needle = q.trim().toLowerCase();
+    const needle = normalizeSearchText(q);
     if (!needle) return localized;
     const scoreById = new Map(
       indexed
@@ -79,12 +151,12 @@ function SearchPage() {
     );
     const matched = localized.filter((topic) => {
       if (scoreById.has(topic.id)) return true;
-      const hay = [topic.title, topic.tag, topic.meta, topic.num]
-        .join(" ")
-        .toLowerCase();
+      const hay = normalizeSearchText(
+        [topic.title, topic.tag, topic.meta, topic.num].join(" "),
+      );
       return hay.includes(needle);
     });
-    // Prefer searchSite ranking (exact title > title includes > synonyms > partial).
+    // Prefer searchSite ranking (exact title > title includes > synonyms > fields > content).
     return matched.sort((a, b) => {
       const sa = scoreById.get(a.id) ?? 0;
       const sb = scoreById.get(b.id) ?? 0;
@@ -95,7 +167,7 @@ function SearchPage() {
 
   const toolText = TOOL_TEXT[locale];
   const tools = useMemo(() => {
-    const needle = q.trim().toLowerCase();
+    const needle = normalizeSearchText(q);
     if (!needle) return TOOLS;
     const fromIndex = new Set(
       indexed
@@ -112,27 +184,78 @@ function SearchPage() {
     return TOOLS.filter((x) => {
       if (fromIndex.has(x.id)) return true;
       const loc = toolText[x.id];
-      return `${loc.title}${loc.blurb}${loc.canto}${x.id}`.toLowerCase().includes(needle);
+      return normalizeSearchText(
+        `${loc.title} ${loc.blurb} ${loc.canto} ${x.id}`,
+      ).includes(needle);
     });
   }, [q, toolText, indexed]);
+
+  const starterLabel = starterHeading(locale);
+  const starterChips = STARTER_CHIPS[locale];
 
   return (
     <div className="px-4 pt-5">
       <h1 className="text-[1.35rem] font-semibold text-navy">{t("search")}</h1>
-      <label htmlFor="site-search-q" className="relative mt-3 block">
-        <span className="sr-only">{t("searchLabel")}</span>
-        <SearchIcon className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-faint" aria-hidden />
+      <div className="relative mt-3">
+        <label htmlFor="site-search-q" className="sr-only">
+          {t("searchLabel")}
+        </label>
+        <SearchIcon
+          className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-faint"
+          aria-hidden
+        />
         <input
+          ref={inputRef}
           id="site-search-q"
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder={t("searchPh")}
-          className="h-12 w-full rounded-xl border border-line bg-card pl-10 pr-3 text-[0.95rem] outline-none"
+          className="h-12 w-full rounded-xl border border-line bg-card pl-10 pr-12 text-[0.95rem] outline-none [&::-webkit-search-cancel-button]:hidden"
           autoComplete="off"
           type="search"
           name="q"
         />
-      </label>
+        {q.length > 0 ? (
+          <button
+            type="button"
+            onClick={() => {
+              setQ("");
+              inputRef.current?.focus();
+            }}
+            aria-label={t("headerSearchClear")}
+            className="absolute right-1 top-1/2 inline-flex size-10 -translate-y-1/2 items-center justify-center rounded-lg text-muted transition-colors hover:bg-line/50 hover:text-navy"
+          >
+            <X className="size-4" aria-hidden />
+          </button>
+        ) : null}
+      </div>
+
+      {!q.trim() ? (
+        <section className="mt-3" aria-label={starterLabel}>
+          <p className="text-[0.76rem] font-semibold text-muted">
+            {starterLabel}
+          </p>
+          <div className="mt-1.5 flex flex-wrap gap-2">
+            {starterChips.map((chip) => (
+              <button
+                key={chip}
+                type="button"
+                onClick={() => setQ(chip)}
+                className="inline-flex min-h-10 items-center rounded-full border border-line bg-card px-3.5 py-1.5 text-[0.84rem] font-medium text-navy transition-colors hover:border-navy/45 hover:bg-iris/35"
+              >
+                {chip}
+              </button>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {showEmergency ? (
+        <div className="mt-3">
+          <EmergencyShell />
+        </div>
+      ) : null}
+
       <p className="mt-3 text-[0.78rem] text-muted">
         {q.trim()
           ? t("searchFound", { n: results.length + tools.length })

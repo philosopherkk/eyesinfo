@@ -6,7 +6,9 @@ import { TOOL_TEXT } from "@/i18n/catalog";
 import type { Locale } from "@/i18n/locale";
 import type { UiKey } from "@/i18n/ui";
 import {
+  collectTopicIndexTexts,
   normalizeSearchText,
+  scoreContentRank,
   scoreFieldRank,
   scoreSynonymRank,
   scoreTitleRank,
@@ -65,8 +67,8 @@ function resolveBlurb(entry: SearchEntry, locale: Locale, t: (k: UiKey) => strin
 
 /**
  * Client-side education search. Ranking:
- * exact title > title includes > SEARCH_SYNONYMS boost > keyword / field partial.
- * Synonym index still drives discovery; title matches outrank synonym-only hits.
+ * exact title > title includes > SEARCH_SYNONYMS boost > tag/meta field > topic keyPoints / h headings.
+ * Both query and indexed fields normalize via toHans() for TC/SC cross-script matching across locales.
  */
 export function searchSite(
   query: string,
@@ -109,7 +111,12 @@ export function searchSite(
       [loc.tag, loc.meta, topic.tag, topic.meta],
       needle,
     );
-    const score = Math.max(titleScore, fieldScore);
+    const contentTexts =
+      loc === topic
+        ? collectTopicIndexTexts(topic)
+        : [...collectTopicIndexTexts(loc), ...collectTopicIndexTexts(topic)];
+    const contentScore = scoreContentRank(contentTexts, needle);
+    const score = Math.max(titleScore, fieldScore, contentScore);
     if (score <= 0) continue;
     upsert({
       id: `topic:${topic.id}`,
@@ -194,4 +201,4 @@ export function searchSite(
     .slice(0, limit);
 }
 
-export { normalizeSearchText } from "@/lib/search-rank";
+export { hasAcuteSearchRedFlag, normalizeSearchText } from "@/lib/search-rank";

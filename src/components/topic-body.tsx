@@ -1,12 +1,15 @@
-import { useMemo, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { ArrowUp } from "lucide-react";
 import type { Block } from "@/data/topics";
 import { TOPICS } from "@/data/topics";
 import { TOOLS } from "@/data/tools";
 import { EduLink } from "@/components/edu-link";
 import { PalStairsSim } from "@/components/pal-stairs-sim";
 import { ProcedureFrames } from "@/components/procedure-frames";
+import { TopicQuiz } from "@/components/topic-quiz";
 import { useI18n, localizeTopic } from "@/i18n";
 import { toHans } from "@/i18n/hans";
+import type { Locale } from "@/i18n/locale";
 import { TOOL_TEXT } from "@/i18n/catalog";
 import { resolveHeadingId } from "@/lib/topic-anchors";
 import {
@@ -60,6 +63,156 @@ function linkText(
   return renderParts(linkifyFirstMentions(text, mentions, usedHrefs, selfHref));
 }
 
+type BodyChrome = {
+  progress: string;
+  warnKicker: string;
+  noteKicker: string;
+  backToTop: string;
+};
+
+const BODY_CHROME_HANT: BodyChrome = {
+  progress: "閱讀進度",
+  warnKicker: "注意",
+  noteKicker: "說明",
+  backToTop: "回到頂部",
+};
+
+const BODY_CHROME: Record<Locale, BodyChrome> = {
+  "zh-Hant": BODY_CHROME_HANT,
+  "zh-Hans": {
+    progress: toHans(BODY_CHROME_HANT.progress),
+    warnKicker: toHans(BODY_CHROME_HANT.warnKicker),
+    noteKicker: toHans(BODY_CHROME_HANT.noteKicker),
+    backToTop: toHans(BODY_CHROME_HANT.backToTop),
+  },
+  en: {
+    progress: "Reading progress",
+    warnKicker: "Caution",
+    noteKicker: "Note",
+    backToTop: "Back to top",
+  },
+  ja: {
+    progress: "読了の進み",
+    warnKicker: "注意",
+    noteKicker: "説明",
+    backToTop: "先頭へ戻る",
+  },
+};
+
+function bodyChromeFor(locale: Locale): BodyChrome {
+  switch (locale) {
+    case "zh-Hant":
+    case "zh-Hans":
+    case "en":
+    case "ja":
+      return BODY_CHROME[locale];
+    default: {
+      const _never: never = locale;
+      return _never;
+    }
+  }
+}
+
+function ReadingProgressBar({
+  target,
+  label,
+}: {
+  target: HTMLElement | null;
+  label: string;
+}) {
+  const [pct, setPct] = useState(0);
+  const [headerH, setHeaderH] = useState(0);
+
+  useEffect(() => {
+    const header =
+      document.querySelector<HTMLElement>("header.sticky") ??
+      document.querySelector<HTMLElement>("header");
+    const measureHeader = () => {
+      const h = Math.round(header?.getBoundingClientRect().height ?? 0);
+      setHeaderH(h);
+      if (h > 0) {
+        document.documentElement.style.setProperty("--header-h", `${h}px`);
+      }
+    };
+    measureHeader();
+
+    let ro: ResizeObserver | null = null;
+    if (header && typeof ResizeObserver !== "undefined") {
+      ro = new ResizeObserver(() => measureHeader());
+      ro.observe(header);
+    }
+
+    const update = () => {
+      if (!target) {
+        setPct(0);
+        return;
+      }
+      const rect = target.getBoundingClientRect();
+      const view = window.innerHeight;
+      if (rect.height <= view) {
+        setPct(rect.bottom <= view ? 100 : 0);
+        return;
+      }
+      const traveled = Math.min(Math.max(-rect.top, 0), rect.height - view);
+      setPct(Math.round((traveled / (rect.height - view)) * 100));
+    };
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    window.addEventListener("resize", measureHeader);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      window.removeEventListener("resize", measureHeader);
+    };
+  }, [target]);
+
+  return (
+    <div
+      className="topic-read-progress no-print"
+      style={{ top: headerH }}
+      role="progressbar"
+      aria-label={label}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={pct}
+    >
+      <div className="topic-read-progress-fill" style={{ width: `${pct}%` }} />
+    </div>
+  );
+}
+
+function BackToTopButton({ label }: { label: string }) {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setVisible(window.scrollY > 600);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  if (!visible) return null;
+
+  return (
+    <button
+      type="button"
+      className="topic-back-to-top no-print inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-card/95 px-3.5 text-[0.8rem] font-semibold text-navy backdrop-blur-xs"
+      aria-label={label}
+      onClick={() => {
+        const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      }}
+    >
+      <ArrowUp className="size-4 shrink-0" aria-hidden />
+      <span>{label}</span>
+    </button>
+  );
+}
 export function TopicBody({
   blocks,
   topicId,
@@ -69,6 +222,13 @@ export function TopicBody({
   topicId?: string;
 }) {
   const { locale } = useI18n();
+  const chrome = bodyChromeFor(locale);
+  const articleRef = useRef<HTMLDivElement>(null);
+  const [articleEl, setArticleEl] = useState<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    setArticleEl(articleRef.current);
+  }, [topicId, blocks]);
 
   const mentions = useMemo(() => {
     const topicTitles = TOPICS.map((t) => {
@@ -106,7 +266,7 @@ export function TopicBody({
         const heading = (
           <h2
             id={id}
-            className="scroll-mt-20 pt-1 text-[0.95rem] font-semibold tracking-tight text-navy layout-lg:text-[1.05rem]"
+            className="topic-heading pt-1 text-[0.95rem] font-semibold tracking-tight text-navy layout-lg:text-[1.05rem]"
           >
             {block.text}
           </h2>
@@ -126,7 +286,7 @@ export function TopicBody({
           <h2
             key={i}
             id={id}
-            className="scroll-mt-20 pt-1 text-[0.95rem] font-semibold tracking-tight text-navy layout-lg:text-[1.05rem]"
+            className="topic-heading pt-1 text-[0.95rem] font-semibold tracking-tight text-navy layout-lg:text-[1.05rem]"
           >
             {block.text}
           </h2>
@@ -141,21 +301,17 @@ export function TopicBody({
       }
       if (block.type === "warn") {
         return (
-          <div
-            key={i}
-            className="rounded-lg border border-danger/30 bg-danger-bg px-3.5 py-3 text-[0.9rem] leading-relaxed text-danger"
-          >
-            {rich(block.text)}
+          <div key={i} className="topic-callout topic-callout-warn">
+            <p className="topic-callout-kicker">{chrome.warnKicker}</p>
+            <div className="text-[0.9rem] leading-relaxed">{rich(block.text)}</div>
           </div>
         );
       }
       if (block.type === "note") {
         return (
-          <div
-            key={i}
-            className="rounded-lg border border-line bg-line/25 px-3.5 py-3 text-[0.88rem] leading-relaxed text-muted"
-          >
-            {rich(block.text)}
+          <div key={i} className="topic-callout topic-callout-note">
+            <p className="topic-callout-kicker">{chrome.noteKicker}</p>
+            <div className="text-[0.88rem] leading-relaxed">{rich(block.text)}</div>
           </div>
         );
       }
@@ -216,19 +372,23 @@ export function TopicBody({
         </div>
       );
     });
-  }, [blocks, mentions, selfHref, topicId]);
+  }, [blocks, chrome.noteKicker, chrome.warnKicker, mentions, selfHref, topicId]);
 
   const articleMeasure = topicId ? ARTICLE_MEASURE_TOPICS.has(topicId) : false;
 
   return (
     <div
+      ref={articleRef}
       className={
         articleMeasure
           ? "proc-measure w-full min-w-0 max-w-none space-y-4 text-start"
-          : "max-w-prose space-y-4"
+          : "max-w-prose min-w-0 space-y-4"
       }
     >
+      <ReadingProgressBar target={articleEl} label={chrome.progress} />
       {nodes}
+      {topicId ? <TopicQuiz key={topicId} topicId={topicId} /> : null}
+      <BackToTopButton label={chrome.backToTop} />
     </div>
   );
 }

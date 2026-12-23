@@ -45,6 +45,9 @@
   --color-steel: #4d6d86;
   --color-danger: #8b1e2d;
   --color-danger-bg: #f8e8ea;
+  --color-same-day-bg: #fff7ed;
+  --color-same-day-ink: #9a3412;
+  --color-same-day-border: #e2a26d;
   --color-iris: #dce8ef;
   --color-amsler-dark: #0c0c0c;
   --color-amsler-light: #f6f4ee;
@@ -78,12 +81,281 @@ html[data-theme="dark"] {
   --color-steel: #8aa4b8;
   --color-danger: #d46a76;
   --color-danger-bg: #3a1c24;
+  --color-same-day-bg: #2e1f12;
+  --color-same-day-ink: #f6b888;
+  --color-same-day-border: #6f4c30;
   --color-iris: #2a4a5e;
 }
 
 /* Soft danger (#d46a76) needs dark ink — Cap 231 muted, not neon-on-white. */
 html[data-theme="dark"] .urgent-on-danger {
   color: #1a1012;
+}
+
+.seek-care-same-day {
+  border: 1px solid var(--color-same-day-border);
+  background: var(--color-same-day-bg);
+  color: var(--color-same-day-ink);
+}
+
+/* Eyeball Buddy topic logos — brand palette, daylight + dark. */
+.topic-logo {
+  --logo-ink: #003153;
+  --logo-sclera: #fffdf8;
+  --logo-paper: #f3f0e9;
+  --logo-iris: #dce8ef;
+  --logo-gold: #e0c27a;
+  --logo-blush: #f3d6d4;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+.topic-logo-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.topic-logo.topic-logo-hero {
+  width: 48px !important;
+  height: 48px !important;
+}
+@media (width >= 40rem) {
+  .topic-logo.topic-logo-hero {
+    width: 84px !important;
+    height: 84px !important;
+  }
+}
+html[data-theme="dark"] .topic-logo {
+  --logo-ink: #d5e6f2;
+  --logo-sclera: #1b3346;
+  --logo-paper: #132736;
+  --logo-iris: #2a4a5e;
+  --logo-gold: #e0c27a;
+  --logo-blush: #4a3034;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .topic-logo .logo-idle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: topic-logo-idle 4.8s ease-in-out infinite;
+  }
+  a:hover .topic-logo .logo-idle,
+  .topic-logo:hover .logo-idle {
+    animation: topic-logo-hover 0.55s ease-in-out;
+  }
+}
+@keyframes topic-logo-idle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.4px);
+  }
+}
+@keyframes topic-logo-hover {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  40% {
+    transform: rotate(-4deg);
+  }
+  70% {
+    transform: rotate(3deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .topic-logo .logo-idle {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Topic reading UX: progress, callouts, key points, myth/fact, quiz. */
+.topic-heading,
+h2#topic-refs {
+  scroll-margin-top: calc(var(--header-h, 6.5rem) + 0.75rem);
+}
+section[aria-labelledby="topic-refs"] {
+  overflow-wrap: anywhere;
+}
+.topic-read-progress {
+  position: sticky;
+  z-index: 20;
+  height: 3px;
+  margin: 0 0 0.35rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-line) 85%, transparent);
+}
+.topic-read-progress-fill {
+  height: 100%;
+  background: var(--color-navy);
+}
+.topic-callout {
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 0.9rem 0.85rem 0.95rem;
+}
+.topic-callout-kicker {
+  margin: 0 0 0.3rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.topic-callout-warn {
+  border: 1px solid color-mix(in srgb, var(--color-danger) 35%, transparent);
+  border-left: 3px solid var(--color-danger);
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+.topic-callout-warn .topic-callout-kicker {
+  color: var(--color-danger);
+}
+.topic-callout-note {
+  border: 1px solid var(--color-line);
+  border-left: 3px solid var(--color-steel);
+  background: color-mix(in srgb, var(--color-line) 28%, var(--color-card));
+  color: var(--color-muted);
+}
+.topic-callout-note .topic-callout-kicker {
+  color: var(--color-steel);
+}
+section[aria-labelledby="topic-key-points-title"] {
+  border-color: color-mix(in srgb, var(--color-navy) 22%, var(--color-line));
+  border-left: 3px solid var(--color-navy);
+  background: var(--color-card);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--color-navy) 8%, transparent);
+}
+section[aria-labelledby="topic-key-points-title"] h2 {
+  letter-spacing: 0.04em;
+}
+.topic-refs,
+.topic-cite-source {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.topic-audio-seek {
+  height: 2.75rem;
+  width: 100%;
+  cursor: pointer;
+  accent-color: var(--color-navy);
+}
+.topic-audio-seek:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+.topic-back-to-top {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+  z-index: 25;
+  box-shadow:
+    0 2px 6px color-mix(in srgb, var(--color-navy) 14%, transparent),
+    0 8px 18px color-mix(in srgb, var(--color-navy) 10%, transparent);
+}
+html[data-theme="dark"] .topic-back-to-top {
+  box-shadow:
+    0 2px 6px color-mix(in srgb, #000 45%, transparent),
+    0 8px 18px color-mix(in srgb, #000 35%, transparent);
+}
+.topic-audio-seek::-webkit-slider-runnable-track {
+  height: 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-navy) 28%, var(--color-line));
+}
+.topic-audio-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1.55rem;
+  height: 1.55rem;
+  margin-top: -0.5rem;
+  border-radius: 999px;
+  border: 2px solid var(--color-paper);
+  background: var(--color-navy);
+}
+.topic-audio-seek::-moz-range-track {
+  height: 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-navy) 28%, var(--color-line));
+}
+.topic-audio-seek::-moz-range-thumb {
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 999px;
+  border: 2px solid var(--color-paper);
+  background: var(--color-navy);
+}
+.topic-quiz {
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--color-navy) 8%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .topic-read-progress-fill {
+    transition: none;
+  }
+  .topic-myth-chevron {
+    transition: none;
+  }
+}
+
+/* Home 2000%: tactile education cards, chips, daily fact. Tokens follow theme. */
+.home-fact-card {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+  padding: 0.9rem 0.95rem 1rem;
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--color-navy) 8%, transparent),
+    0 8px 18px color-mix(in srgb, var(--color-navy) 7%, transparent);
+}
+.home-chip,
+.home-tool-card,
+.home-cat-card {
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--color-navy) 10%, transparent);
+  transition:
+    transform 140ms ease,
+    box-shadow 140ms ease,
+    border-color 140ms ease;
+}
+.home-chip:hover,
+.home-tool-card:hover,
+.home-cat-card:hover {
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--color-navy) 12%, transparent),
+    0 10px 20px color-mix(in srgb, var(--color-navy) 10%, transparent);
+}
+.home-chip:active,
+.home-tool-card:active,
+.home-cat-card:active {
+  transform: translateY(1px);
+}
+.home-cat-emblem {
+  filter: drop-shadow(0 1px 0 color-mix(in srgb, #000 18%, transparent));
+}
+.home-tool-thumb {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-navy) 12%, transparent);
+}
+html[data-theme="dark"] .home-fact-card,
+html[data-theme="dark"] .home-chip,
+html[data-theme="dark"] .home-tool-card {
+  box-shadow:
+    0 1px 0 color-mix(in srgb, #000 35%, transparent),
+    0 10px 22px color-mix(in srgb, #000 28%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-chip,
+  .home-tool-card,
+  .home-cat-card {
+    transition: none;
+  }
+  .home-chip:active,
+  .home-tool-card:active,
+  .home-cat-card:active {
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -383,7 +655,18 @@ html[data-theme="dark"] .urgent-on-danger {
     --color-steel: #4d6d86;
     --color-danger: #8b1e2d;
     --color-danger-bg: #f8e8ea;
+    --color-same-day-bg: #fff7ed;
+    --color-same-day-ink: #9a3412;
+    --color-same-day-border: #e2a26d;
     --color-iris: #dce8ef;
+  }
+  .topic-logo {
+    --logo-ink: #003153;
+    --logo-sclera: #fffdf8;
+    --logo-paper: #f3f0e9;
+    --logo-iris: #dce8ef;
+    --logo-gold: #e0c27a;
+    --logo-blush: #f3d6d4;
   }
   header,
   nav,
@@ -393,6 +676,33 @@ html[data-theme="dark"] .urgent-on-danger {
   }
   .print-only {
     display: block !important;
+  }
+  .home-fact-card,
+  .home-chip,
+  .home-tool-card,
+  .home-cat-card,
+  .topic-quiz,
+  section[aria-labelledby="topic-key-points-title"] {
+    box-shadow: none !important;
+    transform: none !important;
+  }
+  .topic-myth-card {
+    break-inside: avoid;
+    border: 1px solid #d8d2c6 !important;
+    background: #fffdf8 !important;
+  }
+  .topic-myth-card::details-content {
+    content-visibility: visible;
+    display: block;
+  }
+  .topic-myth-fact {
+    display: block !important;
+    border-top: 1px solid #d8d2c6 !important;
+    background: #fffdf8 !important;
+    color: #1a2433 !important;
+  }
+  .topic-myth-toggle {
+    display: none !important;
   }
   main {
     padding: 0 !important;

@@ -120,11 +120,9 @@ function AmslerPage() {
 
   if (testing) {
     const onDark = inverted;
-    const fg = onDark ? "text-paper" : "text-navy";
-    const muted = onDark ? "text-paper/80" : "text-navy/75";
-    const ghostBtn = onDark
-      ? "border border-paper/35 text-paper"
-      : "border border-navy/30 text-navy";
+    const fg = onDark ? "text-[#f6f4ee]" : "text-[#003153]";
+    const muted = onDark ? "text-[#f6f4ee]/80" : "text-[#003153]/75";
+    const ghostBtn = onDark ? "border border-[#f6f4ee]/35 text-[#f6f4ee]" : "border border-[#003153]/30 text-[#003153]";
     return (
       <div
         className="fixed inset-0 z-50 flex flex-col px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-[max(0.75rem,env(safe-area-inset-top))]"
@@ -188,15 +186,15 @@ function AmslerPage() {
 
   return (
     <div className="amsler-page pb-[max(2rem,env(safe-area-inset-bottom))]">
-      <div className="flex items-center gap-1 px-2 pt-3">
+      <div className="flex flex-wrap items-center gap-1.5 px-2 pt-3">
         <SpaHref
           href={pathForLocale(locale)}
-          className="grid size-11 place-items-center rounded-md text-navy no-underline no-print"
+          className="grid size-11 shrink-0 place-items-center rounded-md text-navy no-underline no-print"
           aria-label={t("back")}
         >
           <ArrowLeft className="size-5" aria-hidden />
         </SpaHref>
-        <h1 className="min-w-0 flex-1 text-[1.25rem] font-semibold text-navy">
+        <h1 className="min-w-[8rem] flex-1 text-[1.25rem] font-semibold text-navy">
           {t("amslerTitle")}
         </h1>
         <SaveButton saveId={toolSaveKey("amsler")} />
