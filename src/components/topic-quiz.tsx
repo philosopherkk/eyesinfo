@@ -4,7 +4,6 @@ import { getTopic, type Block } from "@/data/topics";
 import { hasTopicLocalePack, localizeTopic, useI18n } from "@/i18n";
 import { toHans } from "@/i18n/hans";
 import type { Locale } from "@/i18n/locale";
-import { extractMythFacts } from "@/lib/myth-facts";
 
 /** Everyday hub topics that carry the optional comprehension quiz. */
 const QUIZ_TOPIC_IDS = [
@@ -29,10 +28,7 @@ type QuizChrome = {
   fromKeyPoints: string;
   start: string;
   questionOf: string;
-  mythPrompt: string;
   sectionPrompt: string;
-  optMatches: string;
-  optRejected: string;
   next: string;
   seeResult: string;
   retry: string;
@@ -50,13 +46,10 @@ const CHROME_HANT: QuizChrome = {
   notice: "學習小測驗，並非醫療診斷",
   fallbackNotice:
     "本專題暫無完整英／日譯文，小測驗題目以繁體中文顯示（本站以繁體為準）。",
-  fromKeyPoints: "題目只取材自本頁已覆核重點、段落與迷思澄清，不是新的醫學主張。",
+  fromKeyPoints: "題目只取材自本頁已覆核重點與段落，不是新的醫學主張。",
   start: "開始小測驗",
   questionOf: "第 {n} 題，共 {total} 題",
-  mythPrompt: "以下說法是否符合本頁重點？",
   sectionPrompt: "本頁以下這句內容，最切合哪一個部分？",
-  optMatches: "與本頁重點相符",
-  optRejected: "本頁已指出並非如此",
   next: "下一題",
   seeResult: "查看結果",
   retry: "再做一次",
@@ -78,10 +71,7 @@ const CHROME: Record<Locale, QuizChrome> = {
     fromKeyPoints: toHans(CHROME_HANT.fromKeyPoints),
     start: toHans(CHROME_HANT.start),
     questionOf: toHans(CHROME_HANT.questionOf),
-    mythPrompt: toHans(CHROME_HANT.mythPrompt),
     sectionPrompt: toHans(CHROME_HANT.sectionPrompt),
-    optMatches: toHans(CHROME_HANT.optMatches),
-    optRejected: toHans(CHROME_HANT.optRejected),
     next: toHans(CHROME_HANT.next),
     seeResult: toHans(CHROME_HANT.seeResult),
     retry: toHans(CHROME_HANT.retry),
@@ -99,13 +89,10 @@ const CHROME: Record<Locale, QuizChrome> = {
     fallbackNotice:
       "This topic has no full English pack yet. Quiz lines stay in Traditional Chinese, the source language.",
     fromKeyPoints:
-      "Every check comes strictly from this page’s own reviewed key points, sections, and myth notes — not a new medical claim.",
+      "Every check comes strictly from this page’s own reviewed key points and sections — not a new medical claim.",
     start: "Start the learning check",
     questionOf: "Question {n} of {total}",
-    mythPrompt: "Does this statement match what this page says?",
     sectionPrompt: "Which section of this page covers this reviewed point?",
-    optMatches: "Matches this page",
-    optRejected: "This page points out this is not true",
     next: "Next question",
     seeResult: "See result",
     retry: "Try again",
@@ -123,13 +110,10 @@ const CHROME: Record<Locale, QuizChrome> = {
     fallbackNotice:
       "この解説にはまだ完全な日本語訳がありません。設問は正本の繁体字中国語で表示します。",
     fromKeyPoints:
-      "設問はこの頁の確認済み要点・本文・誤解の整理のみから作られており、新しい医学的主張ではありません。",
+      "設問はこの頁の確認済み要点と本文のみから作られており、新しい医学的主張ではありません。",
     start: "ミニテストを始める",
     questionOf: "第 {n} 問／全 {total} 問",
-    mythPrompt: "次の考え方は、この頁の内容と一致しますか？",
     sectionPrompt: "この頁の次の内容は、どの節にあたりますか？",
-    optMatches: "この頁の内容と一致する",
-    optRejected: "この頁ではそうではないと説明している",
     next: "次の問題",
     seeResult: "結果を見る",
     retry: "もう一度",
@@ -215,18 +199,6 @@ function splitSentences(text: string): string[] {
   return out;
 }
 
-function collectApprovedSentences(blocks: Block[], keyPoints: string[]): string[] {
-  const sentences = [...keyPoints];
-  for (const block of blocks) {
-    if (block.type === "p" || block.type === "warn" || block.type === "note") {
-      sentences.push(block.text);
-    } else if (block.type === "ul" || block.type === "ol") {
-      sentences.push(...block.items);
-    }
-  }
-  return sentences;
-}
-
 type TopicSection = {
   heading: string;
   items: string[];
@@ -275,7 +247,7 @@ function pickReadableLine(items: string[], used: Set<string>): string | null {
 
 type QuizQuestion = {
   promptKey: string;
-  kind: "myth" | "fact" | "section";
+  kind: "section";
   prompt: string;
   statement: string;
   correct: string;
@@ -288,48 +260,12 @@ function buildQuestions(topicId: string, locale: Locale, chrome: QuizChrome): Qu
   const raw = getTopic(topicId);
   if (!raw) return [];
   const localized = localizeTopic(raw, locale);
-  const keyPoints = localized.keyPoints ?? [];
-  const allSentences = collectApprovedSentences(localized.blocks, keyPoints);
-  const myths = extractMythFacts(allSentences);
   const sections = extractSections(localized.blocks);
 
   const questions: QuizQuestion[] = [];
   const usedSentences = new Set<string>();
 
-  // 1) Myth vs. page fact (only from beliefs this page itself already rejects).
-  const firstMyth = myths[0];
-  if (firstMyth) {
-    usedSentences.add(firstMyth.fact);
-    questions.push({
-      promptKey: `${topicId}-myth-0`,
-      kind: "myth",
-      prompt: chrome.mythPrompt,
-      statement: firstMyth.myth,
-      correct: chrome.optRejected,
-      options: [chrome.optMatches, chrome.optRejected],
-      approvedSentence: firstMyth.fact,
-    });
-
-    // Pair a rejected myth with an approved key point from the SAME topic so
-    // the reader genuinely distinguishes true page statements from myths.
-    const matchingKeyPoint =
-      keyPoints.find((kp) => !usedSentences.has(kp) && !/999/.test(kp)) ??
-      keyPoints.find((kp) => !usedSentences.has(kp));
-    if (matchingKeyPoint) {
-      usedSentences.add(matchingKeyPoint);
-      questions.push({
-        promptKey: `${topicId}-fact-0`,
-        kind: "fact",
-        prompt: chrome.mythPrompt,
-        statement: matchingKeyPoint,
-        correct: chrome.optMatches,
-        options: [chrome.optMatches, chrome.optRejected],
-        approvedSentence: matchingKeyPoint,
-      });
-    }
-  }
-
-  // 2) Same-topic section comprehension from this topic's own headings & blocks.
+  // Same-topic section comprehension from this topic's own headings & blocks.
   if (sections.length >= 2) {
     const allHeadings = sections.map((s) => s.heading);
     let cursor = 0;
