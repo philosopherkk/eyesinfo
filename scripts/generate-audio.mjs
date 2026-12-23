@@ -12,7 +12,7 @@
  * Default selection is the d1–d10 pilot. --all selects every canonical topic.
  * --only accepts any canonical topic id and rejects unknown ids such as d11.
  */
-import { spawnSync } from "node:child_process";
+import { execFile, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
   existsSync,
@@ -23,11 +23,14 @@ import {
   statSync,
   writeFileSync,
 } from "node:fs";
-import { tmpdir } from "node:os";
+import { homedir, tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { promisify } from "node:util";
 import { runComplianceCheck } from "./check-mchk-compliance.mjs";
 import { loadCanonical999 } from "./check-999-parity.mjs";
+
+const execFileAsync = promisify(execFile);
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_ROOT = join(__dirname, "..");
@@ -46,6 +49,8 @@ export const PILOT_TOPIC_IDS = [
 ];
 export const AUDIO_LANGS = ["yue", "cmn", "en", "ja"];
 export const MIN_AUDIO_BYTES = 5 * 1024;
+export const DEFAULT_CONCURRENCY = 5;
+export const MAX_CONCURRENCY = 12;
 
 export const EDGE_VOICES = {
   yue: "zh-HK-HiuGaaiNeural",
@@ -80,11 +85,34 @@ export function loadCanonicalTopicIds(root = DEFAULT_ROOT) {
 }
 
 /**
+ * @param {string} raw
+ * @returns {{ concurrency?: number, error?: string }}
+ */
+function parseConcurrency(raw) {
+  const s = String(raw ?? "").trim();
+  if (!/^\d+$/.test(s)) {
+    return { error: `invalid --concurrency value: ${raw} (expected integer 1..${MAX_CONCURRENCY})` };
+  }
+  const n = Number(s);
+  if (!Number.isInteger(n) || n < 1 || n > MAX_CONCURRENCY) {
+    return { error: `--concurrency out of range: ${n} (expected 1..${MAX_CONCURRENCY})` };
+  }
+  return { concurrency: n };
+}
+
+/**
  * @param {string[]} argv
  */
 export function parseGenerateAudioArgs(argv) {
-  /** @type {{ only: string[], dryRun: boolean, force: boolean, all: boolean, root: string | null, error?: string }} */
-  const out = { only: [...PILOT_TOPIC_IDS], dryRun: false, force: false, all: false, root: null };
+  /** @type {{ only: string[], dryRun: boolean, force: boolean, all: boolean, concurrency: number, root: string | null, error?: string }} */
+  const out = {
+    only: [...PILOT_TOPIC_IDS],
+    dryRun: false,
+    force: false,
+    all: false,
+    concurrency: DEFAULT_CONCURRENCY,
+    root: null,
+  };
   /** @type {string | null} */
   let onlySpec = null;
   for (let i = 0; i < argv.length; i++) {
@@ -105,6 +133,20 @@ export function parseGenerateAudioArgs(argv) {
       const next = argv[++i];
       if (!next) return { ...out, error: "--root requires a directory" };
       out.root = next;
+      continue;
+    }
+    if (arg.startsWith("--concurrency=")) {
+      const parsed = parseConcurrency(arg.slice("--concurrency=".length));
+      if (parsed.error) return { ...out, error: parsed.error };
+      out.concurrency = parsed.concurrency ?? DEFAULT_CONCURRENCY;
+      continue;
+    }
+    if (arg === "--concurrency") {
+      const next = argv[++i];
+      if (!next) return { ...out, error: `--concurrency requires an integer 1..${MAX_CONCURRENCY}` };
+      const parsed = parseConcurrency(next);
+      if (parsed.error) return { ...out, error: parsed.error };
+      out.concurrency = parsed.concurrency ?? DEFAULT_CONCURRENCY;
       continue;
     }
     if (arg.startsWith("--only=")) {
@@ -241,6 +283,31 @@ export function assertOutputSize(file) {
   return bytes;
 }
 
+/** @type {{ cmd: string, prefixArgs: string[] } | null} */
+let cachedEdgeTts = null;
+
+/**
+ * Prefer a direct pre-installed edge-tts binary (~/.local/bin/edge-tts or PATH)
+ * to avoid uvx startup overhead on every track.
+ * @returns {{ cmd: string, prefixArgs: string[] }}
+ */
+export function resolveEdgeTtsBinary() {
+  if (cachedEdgeTts) return cachedEdgeTts;
+  const localBin = join(homedir(), ".local/bin/edge-tts");
+  if (existsSync(localBin)) {
+    cachedEdgeTts = { cmd: localBin, prefixArgs: [] };
+    return cachedEdgeTts;
+  }
+  const which = spawnSync("which", ["edge-tts"], { encoding: "utf8" });
+  const found = (which.stdout || "").trim();
+  if (which.status === 0 && found) {
+    cachedEdgeTts = { cmd: found, prefixArgs: [] };
+    return cachedEdgeTts;
+  }
+  cachedEdgeTts = { cmd: "uvx", prefixArgs: ["--quiet", "edge-tts"] };
+  return cachedEdgeTts;
+}
+
 /**
  * @param {string} file
  */
@@ -251,6 +318,19 @@ export function probeDurationSec(file) {
   return m ? Number(m[1]) : null;
 }
 
+/**
+ * @param {string} file
+ */
+export async function probeDurationSecAsync(file) {
+  try {
+    const { stdout } = await execFileAsync("afinfo", [file], { encoding: "utf8" });
+    const m = String(stdout || "").match(/estimated duration:\s*([0-9.]+)/i);
+    return m ? Number(m[1]) : null;
+  } catch {
+    return null;
+  }
+}
+
 function run(cmd, args, opts = {}) {
   const result = spawnSync(cmd, args, { encoding: "utf8", ...opts });
   if (result.status !== 0) {
@@ -258,6 +338,21 @@ function run(cmd, args, opts = {}) {
     throw new Error(err);
   }
   return result;
+}
+
+async function runAsync(cmd, args, opts = {}) {
+  try {
+    return await execFileAsync(cmd, args, {
+      encoding: "utf8",
+      maxBuffer: 10 * 1024 * 1024,
+      ...opts,
+    });
+  } catch (err) {
+    const stderr = err && typeof err === "object" && "stderr" in err ? String(err.stderr || "") : "";
+    const stdout = err && typeof err === "object" && "stdout" in err ? String(err.stdout || "") : "";
+    const detail = (stderr || stdout || "").trim() || (err instanceof Error ? err.message : String(err));
+    throw new Error(detail);
+  }
 }
 
 /**
@@ -273,11 +368,11 @@ export function synthesizeToMedia(opts) {
   const textFile = join(workDir, "script.txt");
   writeFileSync(textFile, text, "utf8");
   const mp3Path = join(workDir, "speech.mp3");
+  const bin = resolveEdgeTtsBinary();
 
   try {
-    run("uvx", [
-      "--quiet",
-      "edge-tts",
+    run(bin.cmd, [
+      ...bin.prefixArgs,
       "--voice",
       edgeVoice,
       "--file",
@@ -298,12 +393,58 @@ export function synthesizeToMedia(opts) {
 }
 
 /**
+ * @param {{ text: string, lang: string, workDir: string }} opts
+ * @returns {Promise<{ mediaPath: string, engine: "edge-tts" | "say" }>}
+ */
+export async function synthesizeToMediaAsync(opts) {
+  const { text, lang, workDir } = opts;
+  const edgeVoice = EDGE_VOICES[lang];
+  const sayVoice = SAY_VOICES[lang];
+  if (!edgeVoice || !sayVoice) throw new Error(`unsupported language: ${lang}`);
+
+  const textFile = join(workDir, "script.txt");
+  writeFileSync(textFile, text, "utf8");
+  const mp3Path = join(workDir, "speech.mp3");
+  const bin = resolveEdgeTtsBinary();
+
+  try {
+    await runAsync(bin.cmd, [
+      ...bin.prefixArgs,
+      "--voice",
+      edgeVoice,
+      "--file",
+      textFile,
+      "--write-media",
+      mp3Path,
+    ]);
+    if (existsSync(mp3Path) && statSync(mp3Path).size > 0) {
+      return { mediaPath: mp3Path, engine: "edge-tts" };
+    }
+  } catch {
+    // Offline or edge-tts unavailable — fall through to macOS say.
+  }
+
+  const aiffPath = join(workDir, "speech.aiff");
+  await runAsync("say", ["-v", sayVoice, "-o", aiffPath, "-f", textFile]);
+  return { mediaPath: aiffPath, engine: "say" };
+}
+
+/**
  * @param {string} mediaPath
  * @param {string} destM4a
  */
 export function convertToM4a(mediaPath, destM4a) {
   mkdirSync(dirname(destM4a), { recursive: true });
   run(AFCONVERT, [...AFCONVERT_ARGS, mediaPath, destM4a]);
+}
+
+/**
+ * @param {string} mediaPath
+ * @param {string} destM4a
+ */
+export async function convertToM4aAsync(mediaPath, destM4a) {
+  mkdirSync(dirname(destM4a), { recursive: true });
+  await runAsync(AFCONVERT, [...AFCONVERT_ARGS, mediaPath, destM4a]);
 }
 
 /**
@@ -381,7 +522,124 @@ export function generateAudio(root, opts) {
   return { results, manifest };
 }
 
-function main(argv = process.argv.slice(2)) {
+/**
+ * Parallel async audio synthesis with bounded concurrency and deterministic result/manifest order.
+ * @param {string} root
+ * @param {{ only: string[], dryRun?: boolean, force?: boolean, concurrency?: number }} opts
+ */
+export async function generateAudioAsync(root, opts) {
+  const compliance = runComplianceCheck(root);
+  if (compliance.violations.length > 0) {
+    const first = compliance.violations[0];
+    throw new Error(
+      `compliance check failed (${compliance.violations.length}): ${first.file}:${first.line} ${first.phrase}`,
+    );
+  }
+
+  const manifest = readManifest(root);
+  /** @type {{ index: number, topicId: string, lang: string, script: { text: string, hash: string }, dest: string }[]} */
+  const toSynthesize = [];
+  /** @type {{ topicId: string, lang: string, status: string, hash?: string, bytes?: number }[]} */
+  const results = [];
+
+  let index = 0;
+  for (const topicId of opts.only) {
+    if (!manifest.tracks[topicId]) manifest.tracks[topicId] = {};
+    for (const lang of AUDIO_LANGS) {
+      const src = scriptPath(root, lang, topicId);
+      if (!existsSync(src)) {
+        throw new Error(`missing audio script: ${src}`);
+      }
+      const script = readScriptRecord(src);
+      const dest = outputPath(root, lang, topicId);
+      const prev = manifest.tracks[topicId][lang];
+      if (
+        shouldSkipUnchanged({
+          hash: script.hash,
+          force: opts.force,
+          manifestEntry: prev,
+          outputFile: dest,
+        })
+      ) {
+        results.push({ topicId, lang, status: "skipped", hash: script.hash, bytes: prev?.bytes });
+        index++;
+        continue;
+      }
+      if (opts.dryRun) {
+        results.push({ topicId, lang, status: "would-synthesize", hash: script.hash });
+        index++;
+        continue;
+      }
+      results.push({ topicId, lang, status: "pending", hash: script.hash });
+      toSynthesize.push({ index, topicId, lang, script, dest });
+      index++;
+    }
+  }
+
+  if (toSynthesize.length > 0) {
+    const requested = Number(opts.concurrency ?? DEFAULT_CONCURRENCY);
+    const workers = Math.max(
+      1,
+      Math.min(MAX_CONCURRENCY, Number.isFinite(requested) ? Math.floor(requested) : DEFAULT_CONCURRENCY, toSynthesize.length),
+    );
+    let cursor = 0;
+    /** @type {unknown} */
+    let firstError = null;
+    let hasError = false;
+
+    const runWorker = async () => {
+      while (!hasError) {
+        const myIdx = cursor++;
+        if (myIdx >= toSynthesize.length) break;
+        const job = toSynthesize[myIdx];
+        const workDir = mkdtempSync(join(tmpdir(), "eyesinfo-audio-"));
+        try {
+          const { mediaPath, engine } = await synthesizeToMediaAsync({
+            text: job.script.text,
+            lang: job.lang,
+            workDir,
+          });
+          await convertToM4aAsync(mediaPath, job.dest);
+          const bytes = assertOutputSize(job.dest);
+          const durationSec = await probeDurationSecAsync(job.dest);
+          manifest.tracks[job.topicId][job.lang] = {
+            src: `/audio/${job.lang}/${job.topicId}.m4a`,
+            hash: job.script.hash,
+            bytes,
+            durationSec,
+            engine,
+          };
+          results[job.index] = {
+            topicId: job.topicId,
+            lang: job.lang,
+            status: "wrote",
+            hash: job.script.hash,
+            bytes,
+          };
+        } catch (err) {
+          if (!hasError) {
+            hasError = true;
+            firstError = err;
+          }
+        } finally {
+          rmSync(workDir, { recursive: true, force: true });
+        }
+      }
+    };
+
+    await Promise.all(Array.from({ length: workers }, () => runWorker()));
+    if (hasError) throw firstError;
+  }
+
+  if (!opts.dryRun) {
+    manifest.generatedAt = new Date().toISOString();
+    writeManifest(root, manifest);
+  }
+
+  return { results, manifest };
+}
+
+async function main(argv = process.argv.slice(2)) {
   const parsed = parseGenerateAudioArgs(argv);
   if (parsed.error) {
     console.error(`[generate-audio] ${parsed.error}`);
@@ -390,7 +648,7 @@ function main(argv = process.argv.slice(2)) {
   }
   const root = parsed.root || DEFAULT_ROOT;
   try {
-    const { results } = generateAudio(root, parsed);
+    const { results } = await generateAudioAsync(root, parsed);
     for (const row of results) {
       console.log(
         `[generate-audio] ${row.status} ${row.lang}/${row.topicId}` +
@@ -400,7 +658,7 @@ function main(argv = process.argv.slice(2)) {
     const wrote = results.filter((r) => r.status === "wrote").length;
     const skipped = results.filter((r) => r.status === "skipped").length;
     console.log(
-      `[generate-audio] done — ${wrote} wrote, ${skipped} skipped, ${results.length} track(s)` +
+      `[generate-audio] done — ${wrote} wrote, ${skipped} skipped, ${results.length} track(s) (concurrency=${parsed.concurrency})` +
         (parsed.dryRun ? " (dry-run)" : ""),
     );
   } catch (err) {
@@ -410,4 +668,4 @@ function main(argv = process.argv.slice(2)) {
 }
 
 const isMain = process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url;
-if (isMain) main();
+if (isMain) await main();
