@@ -217,6 +217,14 @@ function TopicPage() {
           controlsId={`topic-audio-panel-${raw.id}`}
           className="mt-3"
         />
+        {/* Player directly under the toggle so phones see it without scrolling past TOC / emergency. */}
+        {audioOpen ? (
+          <TopicAudioPlayer
+            id={`topic-audio-panel-${raw.id}`}
+            topicId={raw.id}
+            onClose={() => setAudioOpen(false)}
+          />
+        ) : null}
         {topic.meta ? (
           <p className="mt-1 text-[0.85rem] text-muted layout-lg:text-[0.9rem]">{topic.meta}</p>
         ) : null}
@@ -247,20 +255,11 @@ function TopicPage() {
         ) : null}
         <TopicToc entries={tocEntries} includeRefs={hasRefs} />
       </header>
-      {/* TopicAudioPlayer mounts here, directly below the topic header. */}
       {/* Exact A&E banner for acute topics (shared with home /urgent). */}
       {raw.isAcuteEmergency ? (
         <div className="mx-4 mb-4 layout-lg:mx-6">
           <EmergencyShell />
         </div>
-      ) : null}
-      {/* Collapsed until the header toggle opens it. Unmounting stops playback. */}
-      {audioOpen ? (
-        <TopicAudioPlayer
-          id={`topic-audio-panel-${raw.id}`}
-          topicId={raw.id}
-          onClose={() => setAudioOpen(false)}
-        />
       ) : null}
       <div className="min-w-0 px-4 pb-6 layout-lg:px-6">
         {/* Skip duplicate immediate callout when EmergencyShell already covers A&E. */}

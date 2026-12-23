@@ -218,7 +218,7 @@ export function TopicAudioPlayer({
   return (
     <section
       id={id}
-      className="no-print mx-4 mb-4 rounded-lg border border-line bg-card px-3.5 py-3 layout-lg:mx-6"
+      className="no-print mb-4 mt-2 rounded-lg border border-line bg-card px-3.5 py-3"
       aria-label={t("audioPlayerLabel")}
       aria-describedby={`topic-audio-authority-${topicId}`}
     >
