@@ -1650,7 +1650,157 @@
         "durationSec": 109.032,
         "engine": "edge-tts"
       }
+    },
+    "t-steroid-sparing": {
+      "yue": {
+        "src": "/audio/yue/t-steroid-sparing.m4a",
+        "hash": "a03a693db01e001bd04699a4cd52ea057cc0f6c865b7337464ba85187e93e02f",
+        "bytes": 350258,
+        "durationSec": 110.952,
+        "engine": "edge-tts"
+      },
+      "cmn": {
+        "src": "/audio/cmn/t-steroid-sparing.m4a",
+        "hash": "6239de2c93e125889febbb3123c4c6bd0b88c4745d0ec2184a2916c80d7c65db",
+        "bytes": 269092,
+        "durationSec": 84.672,
+        "engine": "edge-tts"
+      },
+      "en": {
+        "src": "/audio/en/t-steroid-sparing.m4a",
+        "hash": "c14c3d2bc5e9b86d7f82fa7cd8cc09dcc418b2ea1cf2d7b5767bab72e3a7d71b",
+        "bytes": 302502,
+        "durationSec": 96.024,
+        "engine": "edge-tts"
+      },
+      "ja": {
+        "src": "/audio/ja/t-steroid-sparing.m4a",
+        "hash": "73d046ad3fdb4e570f1882ccbf3ecb002ea640dc0cbb3042888f984666aeb27a",
+        "bytes": 367885,
+        "durationSec": 116.664,
+        "engine": "edge-tts"
+      }
+    },
+    "t-glaucoma-monitor": {
+      "yue": {
+        "src": "/audio/yue/t-glaucoma-monitor.m4a",
+        "hash": "3ac9f5718299e98fcddd2db17106986d73370c959124fd11d020ac56064c80e0",
+        "bytes": 336311,
+        "durationSec": 105.6,
+        "engine": "edge-tts"
+      },
+      "cmn": {
+        "src": "/audio/cmn/t-glaucoma-monitor.m4a",
+        "hash": "48c4ec183dd032b345e7312badce679abc3f9a25433bacdb938eae192a78f46b",
+        "bytes": 305217,
+        "durationSec": 96.552,
+        "engine": "edge-tts"
+      },
+      "en": {
+        "src": "/audio/en/t-glaucoma-monitor.m4a",
+        "hash": "449f8b4afeb4ff236d9b0fd884acacb39f0c002c6c0e082e5ecea7b583c66186",
+        "bytes": 336941,
+        "durationSec": 106.752,
+        "engine": "edge-tts"
+      },
+      "ja": {
+        "src": "/audio/ja/t-glaucoma-monitor.m4a",
+        "hash": "11d8b4b57cba1d56cc16ea86f3110274df5d92802d5a5063b8951961e78ef1e9",
+        "bytes": 349916,
+        "durationSec": 110.928,
+        "engine": "edge-tts"
+      }
+    },
+    "t-optic-neuritis": {
+      "yue": {
+        "src": "/audio/yue/t-optic-neuritis.m4a",
+        "hash": "635b4cdf56059eefe2ec242b7cb2e26e6cc99cade13c4a6bc88528f1ac53d9a9",
+        "bytes": 383501,
+        "durationSec": 121.464,
+        "engine": "edge-tts"
+      },
+      "cmn": {
+        "src": "/audio/cmn/t-optic-neuritis.m4a",
+        "hash": "a086bd0803b30faae1f89501afe98b7c3ea246346d75fcf8db8dc0087b160b79",
+        "bytes": 297470,
+        "durationSec": 93.936,
+        "engine": "edge-tts"
+      },
+      "en": {
+        "src": "/audio/en/t-optic-neuritis.m4a",
+        "hash": "370d7f15e369ff2b33b716b5a08c14c06855024a41cc5a152fc04825ee9d05b6",
+        "bytes": 334180,
+        "durationSec": 105.648,
+        "engine": "edge-tts"
+      },
+      "ja": {
+        "src": "/audio/ja/t-optic-neuritis.m4a",
+        "hash": "e4743bf09af61549da9f5d4bd3286a530c0019c0da16660d71b42c3020ff5d48",
+        "bytes": 367967,
+        "durationSec": 117,
+        "engine": "edge-tts"
+      }
+    },
+    "t-corneal-transplant": {
+      "yue": {
+        "src": "/audio/yue/t-corneal-transplant.m4a",
+        "hash": "94360f30d3d24ed99e9a31cc855c8006fb27edce4391e6d548167494d737fc4e",
+        "bytes": 318823,
+        "durationSec": 101.448,
+        "engine": "edge-tts"
+      },
+      "cmn": {
+        "src": "/audio/cmn/t-corneal-transplant.m4a",
+        "hash": "4682ba0219dd6c18242b2714a6007feb1db93e9b1349f27f06e13b429f1e811b",
+        "bytes": 321972,
+        "durationSec": 101.664,
+        "engine": "edge-tts"
+      },
+      "en": {
+        "src": "/audio/en/t-corneal-transplant.m4a",
+        "hash": "b3109ba5a18a7475d300457b157b7ed1a52d864bea467f99bcfbd6e1812d4c48",
+        "bytes": 344774,
+        "durationSec": 110.352,
+        "engine": "edge-tts"
+      },
+      "ja": {
+        "src": "/audio/ja/t-corneal-transplant.m4a",
+        "hash": "db6ec49ec34ff4a697ce5bd1b7146d67254d6a37d5361e1c48965cebbaa495b6",
+        "bytes": 322448,
+        "durationSec": 102.696,
+        "engine": "edge-tts"
+      }
+    },
+    "t-nystagmus": {
+      "yue": {
+        "src": "/audio/yue/t-nystagmus.m4a",
+        "hash": "dc7503599d1688457cdeee56e2630dd6d0a60f47161cfdad7d82cc470b4a7d6f",
+        "bytes": 371054,
+        "durationSec": 117.528,
+        "engine": "edge-tts"
+      },
+      "cmn": {
+        "src": "/audio/cmn/t-nystagmus.m4a",
+        "hash": "dbe55a1252d1675ce651ce351715d064e809cc5c67981e2de1027606bf633de9",
+        "bytes": 331207,
+        "durationSec": 104.592,
+        "engine": "edge-tts"
+      },
+      "en": {
+        "src": "/audio/en/t-nystagmus.m4a",
+        "hash": "fcf8a4ee63681242a048c541648448035aef27f8689adb804ef6813ec4cea927",
+        "bytes": 390209,
+        "durationSec": 124.056,
+        "engine": "edge-tts"
+      },
+      "ja": {
+        "src": "/audio/ja/t-nystagmus.m4a",
+        "hash": "0b457ba998bd64da35a48afb1387ed667a1158f6cf161f7b10c2f870652b878a",
+        "bytes": 359229,
+        "durationSec": 113.976,
+        "engine": "edge-tts"
+      }
     }
   },
-  "generatedAt": "2026-12-23T00:10:09.230Z"
+  "generatedAt": "2026-12-23T00:33:24.301Z"
 }
