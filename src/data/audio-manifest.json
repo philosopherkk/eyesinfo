@@ -1800,7 +1800,187 @@
         "durationSec": 113.976,
         "engine": "edge-tts"
       }
+    },
+    "t-ocular-tumours": {
+      "yue": {
+        "src": "/audio/yue/t-ocular-tumours.m4a",
+        "hash": "62b4ca3885960cf5c451ff4d87d08d0bda57ebe62d2a638d1379bc3385eadfb1",
+        "bytes": 326807,
+        "durationSec": 104.4,
+        "engine": "edge-tts"
+      },
+      "cmn": {
+        "src": "/audio/cmn/t-ocular-tumours.m4a",
+        "hash": "50a8c46c7f5ff3a6d264efe447c50dd6a0a407c7b0ca5873e1a5798ef36f6a3c",
+        "bytes": 249875,
+        "durationSec": 78.408,
+        "engine": "edge-tts"
+      },
+      "en": {
+        "src": "/audio/en/t-ocular-tumours.m4a",
+        "hash": "146d3a195d4d2a463217c0ae8f8f4c2649fbbfb2c3aecbb2468d3ea1051266b3",
+        "bytes": 277101,
+        "durationSec": 87.984,
+        "engine": "edge-tts"
+      },
+      "ja": {
+        "src": "/audio/ja/t-ocular-tumours.m4a",
+        "hash": "66045cb627ede713adb47d3520b3091689e32b5bd6fbe0e59414477bb514de64",
+        "bytes": 321091,
+        "durationSec": 102.528,
+        "engine": "edge-tts"
+      }
+    },
+    "t-macular-hole": {
+      "yue": {
+        "src": "/audio/yue/t-macular-hole.m4a",
+        "hash": "f4fcde86c9e8e2c4b933c1ab730a4a287ece6e938600f0e15df2e6ffc5a02b6d",
+        "bytes": 318384,
+        "durationSec": 101.064,
+        "engine": "edge-tts"
+      },
+      "cmn": {
+        "src": "/audio/cmn/t-macular-hole.m4a",
+        "hash": "9aa322c5ac2541ed3eb93a5dff3a2700798746f11203f2d018e8aa412969b8d3",
+        "bytes": 243826,
+        "durationSec": 76.512,
+        "engine": "edge-tts"
+      },
+      "en": {
+        "src": "/audio/en/t-macular-hole.m4a",
+        "hash": "bafc4c2f90097c446409a9a1171587ddb1bf6b8eb3e244417bac63708a566772",
+        "bytes": 285494,
+        "durationSec": 90.552,
+        "engine": "edge-tts"
+      },
+      "ja": {
+        "src": "/audio/ja/t-macular-hole.m4a",
+        "hash": "b27c4402758938d100c00f98b9e517f41be619e0448368bb72ef2ba42207820f",
+        "bytes": 339572,
+        "durationSec": 108.024,
+        "engine": "edge-tts"
+      }
+    },
+    "t-erm": {
+      "yue": {
+        "src": "/audio/yue/t-erm.m4a",
+        "hash": "dca331d09978735597083418083cc0fb66bba294064c9bdd817b20d96b95ff8e",
+        "bytes": 315892,
+        "durationSec": 100.104,
+        "engine": "edge-tts"
+      },
+      "cmn": {
+        "src": "/audio/cmn/t-erm.m4a",
+        "hash": "e350569c070b5276271d21721f83d06165b4e6437a84cf3a1fc7bc9eae05f0d8",
+        "bytes": 242903,
+        "durationSec": 75.984,
+        "engine": "edge-tts"
+      },
+      "en": {
+        "src": "/audio/en/t-erm.m4a",
+        "hash": "af25281a2f4eb14713c9b707d49afde45f1cf548c96c12e80186b1fb723f67ac",
+        "bytes": 280161,
+        "durationSec": 89.808,
+        "engine": "edge-tts"
+      },
+      "ja": {
+        "src": "/audio/ja/t-erm.m4a",
+        "hash": "fcd4743280a23a314b9b4f1400d1092ee5071146be2950b9c6d17fa66e462f19",
+        "bytes": 349648,
+        "durationSec": 111.072,
+        "engine": "edge-tts"
+      }
+    },
+    "t-mlt": {
+      "yue": {
+        "src": "/audio/yue/t-mlt.m4a",
+        "hash": "d03689b1a48c2bac015fd2f0195beb942006bf461f6919fc4e8e1ca48f7538ff",
+        "bytes": 290285,
+        "durationSec": 92.136,
+        "engine": "edge-tts"
+      },
+      "cmn": {
+        "src": "/audio/cmn/t-mlt.m4a",
+        "hash": "805513159f0d4da15f9ccdf5a045bdaaba899505672a1ec4d8f04a68bbbcc857",
+        "bytes": 225697,
+        "durationSec": 70.392,
+        "engine": "edge-tts"
+      },
+      "en": {
+        "src": "/audio/en/t-mlt.m4a",
+        "hash": "1f46c0b35680147a5b3140503fd567e0661994a80634e219919b9387bfe9c806",
+        "bytes": 256989,
+        "durationSec": 81.408,
+        "engine": "edge-tts"
+      },
+      "ja": {
+        "src": "/audio/ja/t-mlt.m4a",
+        "hash": "bc3ef1564fe81e00b3ab49cb6ce5957a17f85fe7dcd3764dbb7ba14536611d7e",
+        "bytes": 308146,
+        "durationSec": 98.208,
+        "engine": "edge-tts"
+      }
+    },
+    "t-elt-migs": {
+      "yue": {
+        "src": "/audio/yue/t-elt-migs.m4a",
+        "hash": "8135b292b940db430afd58ddd34161eee2d2f10ca0dc91cacff048e4ce09206f",
+        "bytes": 318291,
+        "durationSec": 101.28,
+        "engine": "edge-tts"
+      },
+      "cmn": {
+        "src": "/audio/cmn/t-elt-migs.m4a",
+        "hash": "ce2e7e36b9775f5d06adb2a02a3d5ab72e180250946bb3bbaafcd4e92b90af28",
+        "bytes": 244904,
+        "durationSec": 76.8,
+        "engine": "edge-tts"
+      },
+      "en": {
+        "src": "/audio/en/t-elt-migs.m4a",
+        "hash": "4560c0489a980f693cfa6124354e9e1474dad33cbb9d1c22446414e1a749e165",
+        "bytes": 285740,
+        "durationSec": 91.152,
+        "engine": "edge-tts"
+      },
+      "ja": {
+        "src": "/audio/ja/t-elt-migs.m4a",
+        "hash": "56a45a1b61d2391ead2ece6144ed219bf9c9bbea9e32ffdbb0e0892ce7d4bfcd",
+        "bytes": 343525,
+        "durationSec": 108.624,
+        "engine": "edge-tts"
+      }
+    },
+    "t-pal-stairs": {
+      "yue": {
+        "src": "/audio/yue/t-pal-stairs.m4a",
+        "hash": "deb6596b5b90820eb86e9a8140f32df787209bfcce0f83c14288ab7bc11e2fc6",
+        "bytes": 259617,
+        "durationSec": 82.104,
+        "engine": "edge-tts"
+      },
+      "cmn": {
+        "src": "/audio/cmn/t-pal-stairs.m4a",
+        "hash": "9579abf7fe380b19ddda858205c4f6e15b210344c1840fd027546769e9aa1d54",
+        "bytes": 230215,
+        "durationSec": 72.144,
+        "engine": "edge-tts"
+      },
+      "en": {
+        "src": "/audio/en/t-pal-stairs.m4a",
+        "hash": "78b585fc0e66e5f165f373498ba8f42643ad137af9892710412040a59b8a03c4",
+        "bytes": 254058,
+        "durationSec": 80.592,
+        "engine": "edge-tts"
+      },
+      "ja": {
+        "src": "/audio/ja/t-pal-stairs.m4a",
+        "hash": "63fd5a13eab3e55d2a77bb9a32267c55ed94d7ffcf689b37178857971c844fd6",
+        "bytes": 293715,
+        "durationSec": 93.504,
+        "engine": "edge-tts"
+      }
     }
   },
-  "generatedAt": "2026-12-23T00:33:24.301Z"
+  "generatedAt": "2026-12-23T00:52:10.664Z"
 }
