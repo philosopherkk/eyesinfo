@@ -186,15 +186,15 @@ function AmslerPage() {
 
   return (
     <div className="amsler-page pb-[max(2rem,env(safe-area-inset-bottom))]">
-      <div className="flex items-center gap-1 px-2 pt-3">
+      <div className="flex flex-wrap items-center gap-1.5 px-2 pt-3">
         <SpaHref
           href={pathForLocale(locale)}
-          className="grid size-11 place-items-center rounded-md text-navy no-underline no-print"
+          className="grid size-11 shrink-0 place-items-center rounded-md text-navy no-underline no-print"
           aria-label={t("back")}
         >
           <ArrowLeft className="size-5" aria-hidden />
         </SpaHref>
-        <h1 className="min-w-0 flex-1 text-[1.25rem] font-semibold text-navy">
+        <h1 className="min-w-[8rem] flex-1 text-[1.25rem] font-semibold text-navy">
           {t("amslerTitle")}
         </h1>
         <SaveButton saveId={toolSaveKey("amsler")} />

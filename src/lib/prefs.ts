@@ -31,8 +31,10 @@ type Prefs = {
 };
 
 const MIN = 16;
-const MAX = 24;
+const MAX = 26;
 const DEF = 17;
+
+export const FONT_PRESETS = [17, 20, 24] as const;
 
 function todayKey() {
   const d = new Date();

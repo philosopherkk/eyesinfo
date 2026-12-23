@@ -130,7 +130,7 @@ describe("topic structure polish", () => {
     assert.match(read("src/components/topic-related.tsx"), /relatedTopics/);
     assert.match(read("src/components/topic-related.tsx"), /relatedTools/);
     assert.match(read("src/lib/topic-mentions-core.ts"), /linkifyFirstMentions/);
-    assert.match(read("src/lib/topic-anchors.ts"), /TOC_MIN_SECTIONS\s*=\s*6/);
+    assert.match(read("src/lib/topic-anchors.ts"), /TOC_MIN_SECTIONS\s*=\s*4/);
     assert.match(read("src/lib/topic-related.ts"), /PRIMARY_TOPIC_CAP\s*=\s*5/);
   });
 

@@ -117,6 +117,7 @@ export const SEARCH_SYNONYMS: SearchEntry[] = [
       "近用區",
       "稜鏡",
       "老花鏡",
+      "累進レンズ",
     ],
   },
   {
@@ -134,6 +135,7 @@ export const SEARCH_SYNONYMS: SearchEntry[] = [
       "稜鏡",
       "stairs",
       "downstairs",
+      "累進レンズ",
     ],
   },
   {
@@ -436,7 +438,41 @@ export const SEARCH_SYNONYMS: SearchEntry[] = [
     kind: "topic",
     href: "/t/d7",
     titleFallback: "紅眼與結膜炎",
-    keywords: ["紅眼", "結膜炎", "眼紅", "pink eye", "conjunctivitis"],
+    keywords: ["紅眼", "結膜炎", "眼紅", "red eye", "pink eye", "conjunctivitis", "充血"],
+  },
+  // —— Eye drops technique ——
+  {
+    id: "t-drops",
+    kind: "topic",
+    href: "/t/t-drops",
+    titleFallback: "正確使用眼藥水",
+    keywords: [
+      "滴眼藥水",
+      "滴藥水",
+      "眼藥水",
+      "點眼藥水",
+      "eye drops",
+      "using eye drops",
+      "点眼",
+      "点眼薬",
+      "目薬",
+    ],
+  },
+  {
+    id: "drops",
+    kind: "tool",
+    href: "/tools/drops",
+    titleFallback: "滴藥水步驟",
+    keywords: [
+      "滴眼藥水",
+      "滴藥水",
+      "眼藥水",
+      "點眼藥水",
+      "eye drops",
+      "点眼",
+      "点眼薬",
+      "目薬",
+    ],
   },
   {
     id: "urgent",
