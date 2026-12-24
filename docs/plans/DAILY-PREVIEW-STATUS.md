@@ -1,40 +1,41 @@
 # EyesInfo 2000% — Daily Preview Status
 
 > **PREVIEW ONLY — DO NOT MERGE OR PUBLISH.**
-> For review by KK and the Grok Bot team. Canonical `main` (`b5a86cb`, `CONTENT_VERSION = 1.85`) is untouched.
-> Guarded files vs `origin/main`: `src/data/extra-topics.ts`, `src/data/procedure-day-topics.ts`, and `src/lib/site.ts` are empty. `src/data/topics.ts` has only KK's approved 1-line `t-cataract` `，不能` fix.
-> KK-approved `ui.ts` `影片說法與本站立場不同。` remains on this preview branch via `feat/mistral-i18n-and-audio-pilot`.
+> For review by KK and the Grok Bot team. This integrator did not touch `main`.
+> `origin/main` is now `d8009e3` (`CONTENT_VERSION = 1.9`) after KK merged PR #139, then PR #143 and PR #144.
+> Guarded files on this preview HEAD vs `origin/main`: `src/data/extra-topics.ts`, `src/data/procedure-day-topics.ts`, `src/lib/site.ts`, `src/data/topics.ts`, and `src/i18n/ui.ts` are empty (three-dot). KK-approved `ui.ts` `影片說法與本站立場不同。` remains 7/7. `t-cataract` keeps `不能把飛秒寫成「標準升級」`.
 
-- **Refreshed:** 2026-12-23 08:48 HKT
-- **Queue snapshot:** 2026-12-23T00:36:29.126Z (`node ~/.eyesinfo-orchestrator/queue-tool.mjs status`)
-- **Branch:** `feat/eyesinfo-daily-preview` (Draft PR #139, targeting `main`)
-- **Last Preview Sync:** merged `origin/feat/ui-2000-logos` (`0fdfe21`), `origin/feat/compliance-and-audio-ui` (`be8341a`), `origin/feat/mistral-i18n-and-audio-pilot` (`a5d5bae`) with `--no-ff`
-- **Merge note:** Resolved `package.json` so `test` / `test:eyesinfo` keep `topic-audio.test.ts` and add `search-rank.test.ts`. Resolved `src/routes/t.$topicId.tsx` keeping both `TopicAudioToggleButton` and the new print action. Filled `src/data/audio-manifest.json` now has 60 topics / 240 tracks. Logo batches 8–9 complete the 71/71 topic-logo set. UI `U13`–`U15` landed: TopicQuiz / home search / myth-TOC-print UX, 26px font presets and header A-/A+, forgiving TC/SC search with keyPoint/heading index. Compliance added EN readability QA 1–15 and expanded-audio QA for batches 01–06. Audio batches `M-AUDIO-05`–`M-AUDIO-10` landed.
+- **Refreshed:** 2026-12-24 08:46 HKT
+- **Queue snapshot:** 2026-12-23T02:44:55.953Z (`node ~/.eyesinfo-orchestrator/queue-tool.mjs status`)
+- **Branch:** `feat/eyesinfo-daily-preview` (PR #139, **already merged** by KK at 2026-12-23 13:23 HKT; this run did not merge or mark it ready)
+- **HEAD:** `cf1e208` — ancestor of `origin/main`; preview is 6 commits behind current `main` (`d8009e3`)
+- **Last Preview Sync:** no new workstream commits ahead of HEAD. Tips unchanged: `origin/feat/ui-2000-logos` (`0fdfe21`), `origin/feat/compliance-and-audio-ui` (`eebb5ba`), `origin/feat/mistral-i18n-and-audio-pilot` (`049ea6a`)
+- **Merge note:** Nothing merged this run. Three-dot canonical diffs on all three workstream tips vs `origin/main` are empty. Two-dot diffs vs current `main` only show those tips lagging later `main` commits (PR #139 / #143 / #144), not new unauthorized 繁 edits. Filled `src/data/audio-manifest.json` still has 71 topics / 284 tracks.
 
 ## Progress Snapshot
 
-Queue totals: **97/108** tasks done. Active lock at refresh: `mistral` (11.3m) on `M-AUDIO-11`.
+Queue totals: **108/108** tasks done. Active locks at refresh: free.
 
 | Workstream | Progress | Branch | Notes |
 |---|---:|---|---|
-| **Topic Logos (Grok 4.7)** | `71 / 71` | `feat/ui-2000-logos` | Queue `grok-ui:logos` 10/10 done. Batches 8–9 (`93cfa4c`, `425b299`) complete the set |
-| **UI 2000% Overhaul + Preview Audit Fixes** | `5 / 5` | `feat/ui-2000-logos` | `0fdfe21`: `U13`–`U15` landed (quiz/search/print UX, accessibility font presets, forgiving TC/SC search, Saved actions) |
-| **HK Compliance & Audio Tooling** | `3 / 3` tooling · QA `5 / 14` | `feat/compliance-and-audio-ui` | `be8341a`: EN readability QA 1–15 and expanded audio batches 01–06 QA audit |
-| **Audio (`d1`–`d10` pilot + expansion)** | Pilot `10 / 10` · expanded `50 / 61` · total `60 / 71` topics (`240 / 284` `.m4a`) | `feat/mistral-i18n-and-audio-pilot` | Four-language audio batches 01–10 landed; `M-AUDIO-11` in progress, `M-AUDIO-12` pending |
-| **`zh-Hans` Naturalization (Mistral 24/7)** | `72 / 71` topics | `feat/mistral-i18n-and-audio-pilot` | Queue `mistral:zh-hans` 17/17 done, including polish |
+| **Topic Logos (Grok 4.7)** | `71 / 71` | `feat/ui-2000-logos` | Queue `grok-ui:logos` 10/10 done. Tip `0fdfe21` already in this preview HEAD |
+| **UI 2000% Overhaul + Preview Audit Fixes** | `5 / 5` | `feat/ui-2000-logos` | Queue `grok-ui:ui` 5/5 done |
+| **HK Compliance & Audio Tooling** | `3 / 3` tooling · QA `14 / 14` | `feat/compliance-and-audio-ui` | Queue `grok-compliance:qa` 14/14 done. Tip `eebb5ba` already in this preview HEAD |
+| **Audio (`d1`–`d10` pilot + expansion)** | Pilot `10 / 10` · expanded `61 / 61` · total `71 / 71` topics (`284 / 284` `.m4a`) | `feat/mistral-i18n-and-audio-pilot` | Queue `mistral:audio-batch` 12/12 done. Tip `049ea6a` already in this preview HEAD |
+| **`zh-Hans` Naturalization (Mistral 24/7)** | `72 / 71` topics | `feat/mistral-i18n-and-audio-pilot` | Queue `mistral:zh-hans` 17/17 done |
 | **`en` Readability Polish (Mistral 24/7)** | `71 / 71` topics | `feat/mistral-i18n-and-audio-pilot` | Queue `mistral:en` 15/15 done |
 | **`ja` Readability Polish (Mistral 24/7)** | `71 / 71` topics | `feat/mistral-i18n-and-audio-pilot` | Queue `mistral:ja` 15/15 done. `M-JA-999-FIX` done |
-| **`zh-Hant` Proposals (Mistral 24/7)** | `71 / 71` drafted | `feat/mistral-i18n-and-audio-pilot` | Staged ONLY in `docs/plans/zh-hant-readability-drafts/` batches 01–08. Canonical 繁 untouched except the approved `t-cataract` line |
+| **`zh-Hant` Proposals (Mistral 24/7)** | `71 / 71` drafted | `feat/mistral-i18n-and-audio-pilot` | Staged ONLY in `docs/plans/zh-hant-readability-drafts/`. Canonical 繁 on this HEAD matches `origin/main` |
 
 ## Gate (this sync)
 
 | Step | Result |
 |---|---|
-| `npm run check:compliance` | Pass. 372 files, 0 banned phrases, 2 soft warnings (`t-child`, `t-gca` literature-rate without `refs[]`) |
-| `node scripts/check-999-parity.mjs` | Pass. No 999 drift in present locale packs or audio scripts |
+| `npm run check:compliance` | Pass. 416 files, 0 banned phrases, 2 soft warnings (`t-child`, `t-gca` literature-rate without `refs[]`) |
+| `node scripts/check-999-parity.mjs` | Pass. No 999 drift in present locale packs or audio scripts. No Mistral `topics-ja.ts` d6/d7 999 drift |
 | `npm run typecheck` | Pass |
-| `npm run test:eyesinfo` | Pass. **317 / 317** script tests + **112 / 112** `src/lib` tests (**0 fail**), including new `search-rank.test.ts` |
-| `npm run build` | Pass (240 audio transcripts split into individual lazy chunks) |
+| `npm run test:eyesinfo` | Pass. **319 / 319** script tests + **97 / 97** `src/lib` tests (**0 fail**) |
+| `npm run build` | Pass |
 
 Audio-notice alignment kept from the previous preview sync:
 
@@ -43,8 +44,8 @@ Audio-notice alignment kept from the previous preview sync:
 
 ## Queued follow-ups
 
-- Remaining expanded audio batches (`mistral:audio-batch`: `M-AUDIO-11` in progress, `M-AUDIO-12` pending)
-- Compliance QA remainder (`grok-compliance:qa` 9 pending: `C4D`, `C5B`, `C5C`, `C6B`, `C6C`, `C7`, `C7B`, `C7C`, `C8`)
+- None in the orchestrator queue (`108/108` done).
+- This preview branch still lags `origin/main` by the post-merge PR #143 / #144 commits. This run did not fast-forward or merge `main`.
 
 ## Daily Refresh Schedule (HKT)
 - `06:15` — Overnight QA & compliance audit
