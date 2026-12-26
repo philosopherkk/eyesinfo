@@ -5,10 +5,10 @@
 > `origin/main` is `d8009e3` (`CONTENT_VERSION = 1.9`) after KK merged PR #139, then PR #143 and PR #144.
 > Guarded files on this preview HEAD vs `origin/main`: `src/data/extra-topics.ts`, `src/data/procedure-day-topics.ts`, `src/lib/site.ts`, `src/data/topics.ts`, and `src/i18n/ui.ts` are empty (two-dot and three-dot). KK-approved `ui.ts` `影片說法與本站立場不同。` remains 7/7. `t-cataract` keeps `不能把飛秒寫成「標準升級」`.
 
-- **Refreshed:** 2026-12-25 08:47 HKT
+- **Refreshed:** 2026-12-26 08:47 HKT
 - **Queue snapshot:** 2026-12-23T02:44:55.953Z (`node ~/.eyesinfo-orchestrator/queue-tool.mjs status`)
 - **Branch:** `feat/eyesinfo-daily-preview` (PR #139, **already merged** by KK at 2026-12-23 13:23 HKT; this run did not merge or mark it ready)
-- **HEAD:** `4c456a7` — 1 docs commit ahead of merge-base `cf1e208`; preview is 6 commits behind current `main` (`d8009e3`)
+- **HEAD:** `e7098f7` — 2 docs commits ahead of merge-base `cf1e208`; preview is 6 commits behind current `main` (`d8009e3`)
 - **Last Preview Sync:** no new workstream commits ahead of HEAD. Tips unchanged: `origin/feat/ui-2000-logos` (`0fdfe21`), `origin/feat/compliance-and-audio-ui` (`eebb5ba`), `origin/feat/mistral-i18n-and-audio-pilot` (`049ea6a`)
 - **Merge note:** Nothing merged this run. Three-dot canonical diffs on all three workstream tips vs `origin/main` are empty. Two-dot diffs vs current `main` only show those tips lagging later `main` commits (PR #139 / #143 / #144), including older `CONTENT_VERSION = 1.85` and, on `ui-2000-logos` / `mistral-i18n-and-audio-pilot`, the pre-approval `t-cataract` wording. Those lags are not new unauthorized 繁 edits. Filled `src/data/audio-manifest.json` still has 71 topics / 284 tracks.
 
